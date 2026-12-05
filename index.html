@@ -590,6 +590,10 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .rt .tag.up{background:#2e7d32}.rt .tag.dn{background:#b71c1c}
 .rt .pc{position:absolute;z-index:3;left:3px;right:3px;bottom:3px;display:flex;flex-wrap:wrap;justify-content:center;gap:0}
 .rt .pc i{width:clamp(16px,2.2vw,30px);aspect-ratio:1;margin:0 -2px;filter:drop-shadow(0 1px 1px #000)}
+.rt .pc i.rhid{visibility:hidden}
+.rgrid{position:relative}.rfly{position:absolute;left:0;top:0;z-index:6;pointer-events:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.7)) drop-shadow(0 0 6px rgba(255,255,255,.5));will-change:transform}
+.rfly.land{animation:rland .25s ease-out}
+@keyframes rland{0%{filter:drop-shadow(0 0 0 #fff)}50%{filter:drop-shadow(0 0 14px #fff)}100%{filter:drop-shadow(0 4px 4px rgba(0,0,0,.7))}}
 .rt .dir{position:absolute;bottom:3px;right:6px;font-size:15px;color:rgba(0,0,0,.45);font-weight:700}
 @media(max-width:560px){.rboard{grid-template-columns:repeat(3,minmax(0,1fr))!important}.rt .lb{font-size:13px}}
 @media(max-width:760px){.rjump{display:none}.rboard{grid-template-columns:repeat(4,minmax(0,1fr))}.rt{grid-row:auto!important;grid-column:auto!important}.rt .dir{display:none}}
@@ -1843,12 +1847,13 @@ function renderRace(){
  $("rStatus").textContent=!on?"This race has ended. The board shows the final positions.":team<0?"Pick your team, complete your tile, race to the finish.":`Racing as ${cfg.teams[team].name}.`;
  $("rTeams").innerHTML=cfg.teams.map((t,i)=>`<button class="chip" style="--c:${color(t.color)}" data-rt="${i}" aria-pressed="${i===team}"><i class="helm"></i>${esc(t.name)}${t.pw&&!unlocked(i)?`<svg aria-label="locked"><use href="#i-lock"/></svg>`:""}</button>`).join("");
  const mine=team>=0?rT(team):null;
- $("rBoard").innerHTML=race.tiles.map((t,i)=>{const p=rPlace(i),here=cfg.teams.map((tm,k)=>rT(k).pos===i&&!rT(k).finished?tm:null).filter(Boolean);
+ $("rBoard").innerHTML=race.tiles.map((t,i)=>{const p=rPlace(i),here=cfg.teams.map((tm,k)=>rT(k).pos===i&&!rT(k).finished?{tm,k}:null).filter(Boolean);
   const dir=(i%8===7)?"↑":(Math.floor(i/8)%2?"←":"→");
   const tag=t.kind==="skip"?`+${t.n||2}`:t.kind==="back"?`-${t.n||2}`:t.jump?(t.jump-1>i?`▲${t.jump}`:`▼${t.jump}`):"";
   return `<div class="rt c-${t.color}${mine&&mine.pos===i&&!mine.finished?" mine":""}${mine&&(mine.finished||i<mine.pos)?" done":""}" style="grid-row:${p.row};grid-column:${p.col}" data-ri="${i}" title="${i+1}. ${esc(t.label)}">
    <span class="no${t.tier>=0?" d"+(t.tier>>1):""}">${i+1}</span>${tag?`<span class="tag${t.jump?(t.jump-1>i?" up":" dn"):""}">${tag}</span>`:""}<span class="lb">${esc(t.label)}</span><span class="ic">${rIcon(t)}</span>
-   <span class="pc">${here.slice(0,5).map(tm=>`<i class="helm" style="--c:${color(tm.color)}" title="${esc(tm.name)}"></i>`).join("")}</span>${i<RL()?`<span class="dir">${dir}</span>`:""}</div>`}).join("");
+   <span class="pc">${here.slice(0,5).map(({tm,k})=>`<i class="helm${rAnim.has(k)?" rhid":""}" data-tk="${k}" style="--c:${color(tm.color)}" title="${esc(tm.name)}"></i>`).join("")}</span>${i<RL()?`<span class="dir">${dir}</span>`:""}</div>`}).join("");
+ rMoves();
  // current panel
  if(team<0)$("rCur").innerHTML=`<h3>Your tile</h3><p style="margin:0;color:var(--mute)">Pick your team above to see your tile and mark it done.</p>`;
  else{const m=rT(team),t=race.tiles[m.pos],prev=m.pos>0?race.tiles[m.pos-1]:null;
@@ -1885,6 +1890,31 @@ function drawJumps(){const bd=$("rBoard");if(!bd||bd.offsetParent===null)return;
   }});
  sv.innerHTML=out}
 const rbRO=new ResizeObserver(()=>drawJumps());rbRO.observe($("rBoard"));
+
+/* ---------- tile race piece animation ---------- */
+var rAnim=new Set(),rPrev=null,rQ=new Map();
+var rReduce=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}})();
+function rMoves(){const now=cfg.teams.map((_,k)=>({pos:rT(k).pos,fin:rT(k).finished}));
+ if(!rPrev||rPrev.length!==now.length){rPrev=now;return}
+ const bd=$("rBoard"),vis=bd&&bd.offsetParent!==null&&!rReduce;
+ now.forEach((n,k)=>{const p=rPrev[k];if(p.pos===n.pos&&p.fin===n.fin)return;if(!vis)return;
+  const last=rT(k).log.at(-1),roll=last&&last.from===p.pos&&!last.admin?last.roll:0,args=[k,p.pos,n.fin?RL():n.pos,roll,n.fin];
+  if(rAnim.has(k))rQ.set(k,args);else rFly(...args)});
+ rPrev=now}
+function rSpot(bd,i){const el=bd.querySelector(`.rt[data-ri="${i}"]`);if(!el)return null;const B=bd.parentElement.getBoundingClientRect(),r=el.getBoundingClientRect(),pc=el.querySelector(".pc"),sz=pc?Math.max(16,Math.min(30,r.width*.22)):24;
+ return{x:r.left-B.left+r.width/2-sz/2,y:r.bottom-B.top-sz-4,sz}}
+function rFly(k,from,to,roll,fin){const bd=$("rBoard");const tm=cfg.teams[k];if(!tm)return;
+ const pts=[];if(roll&&to!==from){const land=Math.min(RL(),from+roll);for(let i=from+1;i<=land;i++)pts.push({i,hop:true});if(land!==to)pts.push({i:to,hop:false})}else pts.push({i:to,hop:false});
+ const start=rSpot(bd,from);if(!start)return;const sp=[start,...pts.map(q=>({...rSpot(bd,q.i),hop:q.hop}))].filter(x=>x.x!=null);if(sp.length<2)return;
+ rAnim.add(k);bd.querySelectorAll(`.helm[data-tk="${k}"]`).forEach(h=>h.classList.add("rhid"));
+ const f=document.createElement("i");f.className="helm rfly";f.style.cssText=`--c:${color(tm.color)};width:${start.sz}px;height:${start.sz}px;transform:translate(${start.x}px,${start.y}px)`;bd.parentElement.append(f);
+ const frames=[],durs=[];for(let j=1;j<sp.length;j++){const a=sp[j-1],b=sp[j];
+  if(b.hop){frames.push([{transform:`translate(${a.x}px,${a.y}px) scale(1)`},{transform:`translate(${(a.x+b.x)/2}px,${Math.min(a.y,b.y)-a.sz*1.1}px) scale(1.25)`,offset:.5},{transform:`translate(${b.x}px,${b.y}px) scale(1)`}]);durs.push(300)}
+  else{frames.push([{transform:`translate(${a.x}px,${a.y}px) scale(1)`},{transform:`translate(${(a.x+b.x)/2}px,${(a.y+b.y)/2-a.sz}px) scale(1.45) rotate(${b.y<a.y?-12:12}deg)`,offset:.5},{transform:`translate(${b.x}px,${b.y}px) scale(1)`}]);durs.push(Math.min(1100,450+Math.hypot(b.x-a.x,b.y-a.y)*1.2))}}
+ let j=0;const step=()=>{if(j>=frames.length){f.classList.add("land");setTimeout(()=>{f.remove();rAnim.delete(k);if(fin)rSay(`${tm.name} reached the finish!`);
+   const q=rQ.get(k);if(q){rQ.delete(k);rFly(...q);return}$("rBoard").querySelectorAll(`.helm[data-tk="${k}"]`).forEach(h=>h.classList.remove("rhid"))},260);return}
+  const a=f.animate(frames[j],{duration:durs[j],easing:frames[j].length&&durs[j]===300?"ease-in-out":"cubic-bezier(.45,0,.3,1)",fill:"forwards"});j++;a.onfinish=step};
+ setTimeout(step,120)}
 function rSay(m){const p=$("rMsg");if(p)p.textContent=m}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;const t=+b.dataset.rt;
  if(unlocked(t))return selectTeam(t);
