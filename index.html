@@ -1641,10 +1641,16 @@ $("rkEvForm").addEventListener("submit",e=>{e.preventDefault();if(!adminOnly())r
 function rkXLSX(){return window.XLSX?Promise.resolve(window.XLSX):new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=()=>window.XLSX?ok(window.XLSX):no();s.onerror=no;document.head.appendChild(s)})}
 function rkFmtD(d){if(!d)return"";const x=new Date(d+"T00:00");return isNaN(x)?d:`${x.getDate()}-${x.toLocaleString("en",{month:"short"})}-${x.getFullYear()}`}
 function rkRows(){const wom=rkWom();return rkData.members.map(m=>{const i=rkInfo(m,wom);return{"Name":m.n,"Joined":rkFmtD(m.j),"Events (logged)":m.e,"Events (BOTW/SOTW)":i.auto,"Events (total)":i.ev,"Previous Rank":m.p?RK[m.p].l:"","Current Rank":RK[i.cur].l,"Next Rank":i.elig?`Eligible: ${RK[i.elig].l}`:i.next?`${RK[i.next].l} (${i.need} more)`:"","Tags":m.t.map(k=>RK[k].l).join(", "),"Note":m.x}})}
+async function rkSaveFile(filename,blob){let dl=null;try{dl=window.claude&&await window.claude.use("downloads")}catch(e){}
+ if(dl){await dl.save({filename,data:blob});return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove()}
 $("rkExport").addEventListener("click",async()=>{if(!adminOnly())return;const rows=rkRows(),name=`Dragonkins ranks ${new Date().toISOString().slice(0,10)}`;
- try{const X=await rkXLSX();const ws=X.utils.json_to_sheet(rows),wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,"Members");X.writeFile(wb,name+".xlsx");rkSay("Exported the tracker as an Excel file.")}
+ let blob,fn,note;
+ try{const X=await rkXLSX();const ws=X.utils.json_to_sheet(rows),wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,"Members");
+  blob=new Blob([X.write(wb,{type:"array",bookType:"xlsx"})],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});fn=name+".xlsx";note="Exported the tracker as an Excel file."}
  catch(e){const cols=Object.keys(rows[0]||{Name:""}),csv=[cols.join(","),...rows.map(r=>cols.map(c=>`"${String(r[c]).replace(/"/g,'""')}"`).join(","))].join("\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=name+".csv";a.click();rkSay("Excel isn't available here, so it was exported as a CSV file (opens in Excel).")}});
+  blob=new Blob([csv],{type:"text/csv"});fn=name+".csv";note="Excel isn't available here, so it was exported as a CSV file (opens in Excel)."}
+ try{await rkSaveFile(fn,blob);rkSay(note)}catch(e){rkSay("The download was cancelled.")}});
 $("rkImport").addEventListener("click",()=>{if(adminOnly())$("rkFile").click()});
 function rkKey(label){const l=rkNorm(label).replace(/\(.*?\)/g,"").trim();if(!l)return"";for(const k in RK){if(rkNorm(RK[k].l)===l||rkNorm(k)===l)return k}const alias={"gold key":"owner","silver key":"deputy_owner","owner":"owner","deputy owner":"deputy_owner","general":"general","captain":"captain","senior administrator":"general","administrator":"captain"};return alias[l]||""}
 function rkParseDate(v){if(v==null||v==="")return"";if(typeof v==="number"){const d=new Date(Math.round((v-25569)*864e5));return d.toISOString().slice(0,10)}
