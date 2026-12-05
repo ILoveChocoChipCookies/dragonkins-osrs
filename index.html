@@ -123,6 +123,17 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
     </div>
     <ol class="top3 rtop" id="hrTop"></ol>
   </div>
+  <div class="live hsays" id="homeSays" hidden>
+    <div>
+      <span class="badge">Live now</span>
+      <h3>Nella Says</h3>
+      <p style="margin:0;color:#d9ccb1">Every player gets their own random task from Nella. Only do it if Nella says so, or you lose points.</p>
+      <div class="stats"><div><b id="hsPlayers">0</b><span>players</span></div><div><b id="hsDone">0</b><span>tasks done</span></div><div><b id="hsSpot">0</b><span>tricks spotted</span></div><div><b id="hsFool">0</b><span>players tricked</span></div></div>
+      <p class="hrlast" id="hsLast" hidden></p>
+      <div class="ctas" style="justify-content:flex-start;margin-top:0"><a class="cta1" href="#says">Get your task</a></div>
+    </div>
+    <ol class="top3 stop" id="hsTop"></ol>
+  </div>
   <ol class="evlist hlive" id="homeOthers"></ol>
 </div>
 
@@ -435,6 +446,12 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .feat.race{margin-top:22px;border-color:#3aa0c8}.feat.race:hover{border-color:#7fd8ff}
 .feat.race .art{background:linear-gradient(90deg,rgba(0,0,0,0) 60%,#20170f),url(race-thumb.jpg) center/cover no-repeat}
 @media(max-width:760px){.feat.race .art{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,#20170f),url(race-thumb.jpg) center/cover no-repeat}}
+.feat.says{border-color:#a8322a}
+.feat.says .art{background:url(nella-says.png) center 30%/auto 118% no-repeat,radial-gradient(circle at 50% 45%,#7a1d14,#2a0d08 70%,#20170f)}
+@media(max-width:760px){.feat.says .art{min-height:220px;background:url(nella-says.png) center 30%/auto 115% no-repeat,radial-gradient(circle at 50% 45%,#7a1d14,#2a0d08 75%)}}
+.hsays{margin-top:16px;border-color:#8a2a22;background:rgba(38,14,11,.92)}
+.stop li{background:#33160f}.stop li:first-child{background:#4a1c12;box-shadow:inset 0 0 0 2px #c9483a}
+.hsays .hrlast{border-left-color:#e0584a;background:rgba(224,88,74,.1);color:#f6dcd5}
 .crumb{max-width:1260px;margin:0 auto;padding:12px 16px 0;font-size:15px;color:var(--mute)}
 .crumb a{color:var(--gold2);text-decoration:none;font-weight:700}.crumb a:hover{text-decoration:underline}
 </style>
@@ -455,6 +472,13 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
       <span class="go" id="rfGo">Open the tile race</span></div>
   </a>
   <div class="liveadm" id="rLiveAdm" hidden><span id="rLiveTxt"></span><button class="btn" type="button" id="rLiveBtn2"></button></div>
+  <a class="feat says" href="#says">
+    <div class="art" aria-hidden="true"></div>
+    <div class="tx"><span class="badge" id="sfBadge">Live now</span><h3>Nella Says</h3>
+      <p>Up to 20 players, each with their own random task. Do it only when Nella says so. If she didn't say it, call her out.</p>
+      <span class="go" id="sfGo">Get your task</span></div>
+  </a>
+  <div class="liveadm" id="sLiveAdm" hidden><span id="sLiveTxt"></span><button class="btn" type="button" id="sLiveBtn2"></button></div>
   <div class="evhead"><h3>Weekly competitions</h3><a class="btn" href="#leaderboards" style="text-decoration:none;display:inline-flex;align-items:center;color:var(--ink)">See clan hiscores</a></div>
   <div class="wk">
     <article class="wkc" id="botw"></article>
@@ -549,6 +573,57 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
         <li>Red skull tiles are extra-hard tasks. First team to complete the last tile wins.</li></ul></section>
       <section class="rpanel"><h3>Race log</h3><ol class="rlog" id="rLog"></ol></section>
       <section class="rpanel" id="rAdmin" hidden><h3>Admin</h3><div class="rbtns"><button class="btn" id="rLiveBtn"></button><button class="btn" id="rEditBtn" aria-pressed="false">Edit tiles</button><button class="btn gold" id="rRandBtn">Randomise board</button><button class="btn danger" id="rResetBtn">Reset race</button></div><p style="font-size:13px;color:var(--mute);margin:10px 0 0">Move a team by picking a tile next to its name in Standings.</p></section>
+    </aside>
+  </div>
+</div>
+</div>
+
+<div id="v-says" hidden>
+<nav class="crumb" aria-label="Breadcrumb"><a href="#events">Events</a> › Nella Says</nav>
+<style>
+#v-says{min-height:calc(100vh - 66px);background:radial-gradient(ellipse at 30% 0%,rgba(140,30,20,.55),rgba(0,0,0,0) 60%),linear-gradient(180deg,#1d0b07,#120e09 60%)}
+.swrap{max-width:1280px;margin:0 auto;padding:14px 16px 60px}
+.shead h2{font:700 clamp(34px,5vw,58px)/1 'Pixelify Sans',monospace;margin:8px 0 0;background:linear-gradient(#fff1d6,#ffb05a 45%,#d8322a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #3a0a05) drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.shead p{margin:6px 0 14px;color:#f1e4d8}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.scard{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:center;gap:8px;border-radius:20px;border:3px solid #a8322a;background:radial-gradient(circle at 28% 55%,#6e1a12,#2a0d08 62%,#1a0c08);box-shadow:0 20px 50px rgba(0,0,0,.55);padding:clamp(12px,2vw,24px);min-height:420px}
+@media(max-width:620px){.scard{grid-template-columns:minmax(0,1fr)}.scard .nella{max-width:260px;margin:0 auto}}
+.scard .nella{width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.7))}
+.bubble{position:relative;background:#fff6e4;color:#2a1606;border-radius:18px;padding:20px 22px;box-shadow:0 8px 0 #c9a24a,0 16px 30px rgba(0,0,0,.45)}
+.bubble::before{content:"";position:absolute;left:-16px;top:46px;border:12px solid transparent;border-right:18px solid #fff6e4;border-left:0}
+@media(max-width:620px){.bubble::before{left:50%;top:-24px;border:12px solid transparent;border-bottom:16px solid #fff6e4;border-top:0;transform:translateX(-50%)}}
+.bubble .ns{display:block;font:700 clamp(22px,2.4vw,30px)/1.1 'Pixelify Sans',monospace;color:#b3261a;margin-bottom:8px}
+.bubble q{display:block;font-size:clamp(19px,1.9vw,24px);font-weight:700;line-height:1.3;quotes:none}
+.bubble .who{display:flex;align-items:center;gap:8px;font-size:14px;color:#6b5236;margin-bottom:10px}.bubble .who i{width:24px;height:24px}
+.bubble .pts{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:#fff;background:#6a4a1e;border-radius:6px;padding:2px 8px}
+.bubble .proof{font-size:13px;color:#6b5236;margin:10px 0 0}
+.sbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sbtns .btn{min-height:48px;font-size:16px}
+.btn.no{background:#8a1f16;border-color:#d8483a;color:#fff}
+#sMsg{min-height:1.4em;margin:12px 0 0;font-weight:700;color:#8a1f16}
+.stand2 .ps{min-width:3ch;text-align:right}
+.stand2 .adm{display:flex;gap:4px;grid-column:3/-1}.stand2 .adm .btn{min-height:30px;font-size:13px;padding:2px 10px}
+.slog b{color:var(--c)}.slog .plus{color:#8fd16a;font-weight:700}.slog .minus{color:#ff8a7a;font-weight:700}
+.prow{display:grid;grid-template-columns:28px minmax(0,1fr) 46px;gap:8px;align-items:center;margin:6px 0}.prow span{color:var(--mute);font-size:13px;text-align:right}
+.prow input[type=color]{width:46px;height:36px;padding:0;border:1px solid #5b4632;border-radius:8px;background:none}
+#spList{max-height:55vh;overflow:auto;padding-right:4px}
+</style>
+<div class="swrap">
+  <div class="shead"><h2>Nella Says</h2><p id="sStatus">Pick your name, then do what Nella says.</p></div>
+  <nav class="rteams" id="sPlayers" aria-label="Choose your name"></nav>
+  <div class="sgrid">
+    <section class="scard"><img class="nella" src="nella-says.png" alt="Nella sitting on a throne of skulls"><div class="bubble" id="sCard"></div></section>
+    <aside class="rside">
+      <section class="rpanel"><h3>Scores</h3><ol class="rstand stand2" id="sStand"></ol></section>
+      <section class="rpanel"><h3>How it works</h3><ul class="rrules">
+        <li>Pick your name. Nella gives you your own random task. No two players get the same task at the same time.</li>
+        <li>If the task starts with <b>"Nella says"</b>, do it, then press <b>Done it</b> to score its points (1 to 3).</li>
+        <li>If it doesn't say "Nella says", it's a trick. Press <b>Nella didn't say!</b> for +1.</li>
+        <li>Pressing Done it on a trick costs 2 points. Calling out a real task costs 1.</li>
+        <li>You get a new random task after every answer. Post a screenshot in the Discord as proof.</li></ul></section>
+      <section class="rpanel"><h3>Recent calls</h3><ol class="rlog slog" id="sLog"></ol></section>
+      <section class="rpanel" id="sAdmin" hidden><h3>Admin</h3><div class="rbtns"><button class="btn" id="sLiveBtn"></button><button class="btn" id="sEditBtn">Edit players</button><button class="btn gold" id="sDealBtn">Deal new tasks to everyone</button><button class="btn danger" id="sResetBtn">Reset scores</button></div><p style="font-size:13px;color:var(--mute);margin:10px 0 0">Use Undo or New task next to a player in Scores to fix a mistake or swap a task.</p></section>
     </aside>
   </div>
 </div>
@@ -788,6 +863,8 @@ input[type=password]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;
   <p id="pwErr" role="alert"></p>
   <div class="row"><button class="btn" type="button" id="pwCancel">Cancel</button><button class="btn gold">Unlock team</button></div>
 </form></dialog>
+<dialog id="spDlg"><form id="spForm"><h3>Edit players</h3><p style="margin:0 0 8px;color:var(--mute);font-size:14px">Up to 20 players. Leave a name blank to remove that player. Pick a helm colour for each.</p><div id="spList"></div><div class="rbtns" style="justify-content:flex-end"><button class="btn" type="button" id="spCancel">Cancel</button><button class="btn gold" type="submit">Save players</button></div></form></dialog>
+<dialog id="sResetDlg"><form method="dialog"><h3>Reset Nella Says?</h3><p>Every player's score and history is cleared and everyone gets a fresh task. This can't be undone.</p><div class="rbtns" style="justify-content:flex-end"><button class="btn" value="no">Cancel</button><button class="btn danger" value="yes">Reset scores</button></div></form></dialog>
 <dialog id="liveDlg"><form method="dialog">
   <h3 id="liveDlgT">Stop the bingo event?</h3><p id="liveDlgP">Stamping will lock, the board keeps its final results, and the event leaves the Home page. You can start it again any time.</p>
   <div class="row"><button class="btn" value="no">Cancel</button><button class="btn gold" value="yes" id="liveDlgOk">Stop event</button></div>
@@ -882,7 +959,7 @@ $("aboutEdit").addEventListener("click",()=>{if(!adminOnly())return;$("aboutIn")
 $("aboutCancel").addEventListener("click",()=>$("aboutDlg").close());
 $("aboutForm").addEventListener("submit",e=>{e.preventDefault();$("aboutDlg").close();const next=structuredClone(cfg);next.about=$("aboutIn").value.trim().slice(0,1500);saveCfg(next)});
 function renderLive(){
- const on=isLive(), others=events.filter(e=>e.status==="live").length+(race.live?1:0);
+ const on=isLive(), others=events.filter(e=>e.status==="live").length+(race.live?1:0)+(says.live?1:0);
  $("homeLive").hidden=!on&&!others;$("homeBingo").hidden=!on;$("ledeLive").hidden=!on;$("ledeOff").hidden=on;
  $("homeLiveH").textContent=(on?1:0)+others>1?"Live events":"Live event";$("homeLiveSub").textContent=on?"Standings update as teams stamp tiles.":"Happening now in Dragonkins.";
  $("fBadge").textContent=on?"Live now":"Ended";$("fBadge").classList.toggle("off",!on);
@@ -944,7 +1021,7 @@ function renderHome(){
  $("sDrops").textContent=[...info.entries()].filter(([k,v])=>v.drop&&marks.has(k)).length;
  $("top3").innerHTML=rows.slice(0,3).map((r,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${color(r.t.color)}"></i><span class="nm">${esc(r.t.name)}</span><span class="pt">${fmt(r.pts)}</span></li>`).join("");
 }
-const VIEWS={home:"Dragonkins OSRS",race:"Tile Race · Events · Dragonkins OSRS",support:"Support the clan · Dragonkins OSRS",about:"Who are we · Dragonkins OSRS",events:"Events · Dragonkins OSRS",bingo:"Bingo · Events · Dragonkins OSRS",leaderboards:"Clan hiscores · Dragonkins OSRS",discord:"Discord · Dragonkins OSRS"};
+const VIEWS={home:"Dragonkins OSRS",race:"Tile Race · Events · Dragonkins OSRS",says:"Nella Says · Events · Dragonkins OSRS",support:"Support the clan · Dragonkins OSRS",about:"Who are we · Dragonkins OSRS",events:"Events · Dragonkins OSRS",bingo:"Bingo · Events · Dragonkins OSRS",leaderboards:"Clan hiscores · Dragonkins OSRS",discord:"Discord · Dragonkins OSRS"};
 const SKILLS=["Attack","Strength","Defence","Ranged","Prayer","Magic","Runecraft","Construction","Hitpoints","Agility","Herblore","Thieving","Crafting","Fletching","Slayer","Hunter","Mining","Smithing","Fishing","Cooking","Firemaking","Woodcutting","Farming","Sailing"];
 let wk={botw:cleanWk(null,true),sotw:cleanWk(null,false)};
 const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(+m[1],+m[2]-1,+m[3]):null};
@@ -1023,9 +1100,108 @@ $("lbForm").addEventListener("submit",async e=>{e.preventDefault();const boss=lb
  if(!db)return;
  try{await db.doc("board/"+lbId).set(data)}catch(x){wk[lbId]=prev;renderWeeks();say("Only admins can change the leaderboards.")}
 });
+
+/* ---------- Nella Says ---------- */
+const SAYS_TASKS=[
+["Kill 10 chickens in Lumbridge",1],["Catch 20 raw shrimp",1],["Chop 50 logs of any kind",1],["Bury 25 bones",1],["Light 20 fires",1],
+["Mine 30 iron ore",1],["Cook 30 pieces of food",1],["Pick 10 flax in Seers' Village",1],["Steal from a market stall 20 times",1],["Kill 5 cows and bank the cowhides",1],
+["Craft 100 runes of any kind",1],["Do one lap of any rooftop agility course",1],["Fletch 50 arrow shafts",1],["Smith 10 items at any anvil",1],["Kill 3 Moss Giants",1],
+["Kill a Hill Giant",1],["Get a beginner clue scroll from any source",1],["Do the Dance emote at the Grand Exchange",1],["Type \"All hail Nella\" in the clan chat",1],["Take a screenshot with a clanmate and post it in the Discord",1],
+["Bow to a clanmate at the Grand Exchange",1],["Trade a clanmate a cabbage",1],["Wear a chef's hat and cook something in the Lumbridge Castle kitchen",1],["Do the Jig emote on the roof of Lumbridge Castle",1],["Buy a beer at the Rising Sun Inn and do the Cheer emote",1],
+["Teleport to Varrock and shout \"Dragonkins!\" in public chat",1],["Take a screenshot standing next to a dragon",1],["Catch 3 implings of any kind",1],
+["Complete a game of Wintertodt with 500+ points",2],["Complete a Tempoross game",2],["Open a Barrows chest",2],["Complete a medium clue scroll",2],["Kill Obor or Bryophyta",2],
+["Kill 25 monsters on a Slayer task",2],["Make a sword at the Giants' Foundry",2],["Win a game of Castle Wars",2],["Complete a Guardians of the Rift game",2],["Kill the Giant Mole",2],
+["Kill Scurrius",2],["Gain 25,000 XP in any skill",2],["Complete floor 2 of the Hallowed Sepulchre",2],["Kill Sarachnis",2],["Complete a Volcanic Mine game",2],
+["Do 10 laps of any rooftop agility course",2],["Kill 10 blue dragons",2],["Complete a Mahogany Homes contract",2],["Track and harvest a Herbiboar",2],["Kill Brutus",2],
+["Complete a game of Pest Control",2],["Kill a Dagannoth King",2],["Kill Bryophyta and Obor back to back",2],
+["Kill the Royal Titans",3],["Kill Yama",3],["Complete a Chambers of Xeric raid",3],["Complete a Theatre of Blood raid (any mode)",3],["Complete a Tombs of Amascut raid at 150+ invocation",3],
+["Kill Zulrah",3],["Complete a hard clue scroll",3],["Complete the Corrupted Gauntlet",3],["Kill Vorkath",3],["Kill Phantom Muspah",3],
+["Kill the Kalphite Queen",3],["Kill Duke Sucellus",3],["Kill Cerberus",3],["Gain 100,000 XP in any skill",3],["Kill a wilderness boss",3],
+["Complete an elite clue scroll",3],["Kill any God Wars Dungeon boss",3],["Kill The Nightmare or Phosani's Nightmare",3],["Kill 5 Tormented Demons",3],["Kill Araxxor",3]];
+const SAYS_TRAP=.25;
+let says={live:true,players:[]},sp={},sMe=-1,sBusy=false;
+try{const v=localStorage.getItem("saysMe");if(v!==null)sMe=+v}catch(e){}
+function cleanSays(d){d=d&&typeof d==="object"?d:{};return{live:d.live!==false,players:Array.isArray(d.players)?d.players.slice(0,20).map(p=>({name:String(p?.name??"").trim().slice(0,24),color:color(p?.color)})).filter(p=>p.name):[]}}
+const sIdx=v=>{v=Math.floor(+v);return v>=0&&v<SAYS_TASKS.length?v:-1};
+function cleanSP(d){d=d&&typeof d==="object"?d:{};return{task:sIdx(d.task??-1),trap:!!d.trap,score:Math.max(-9999,Math.min(9999,Math.round(+d.score||0))),
+ used:Array.isArray(d.used)?d.used.map(sIdx).filter(v=>v>=0).slice(-80):[],
+ log:Array.isArray(d.log)?d.log.slice(-40).map(l=>({task:sIdx(l?.task??-1),trap:!!l?.trap,act:l?.act==="no"?"no":"do",pts:Math.max(-9,Math.min(9,Math.round(+l?.pts||0))),at:+l?.at||0})).filter(l=>l.task>=0):[]}}
+const sT=i=>sp[i]||cleanSP(null);
+function sDeal(i,extraUsed=[],taken=null){const cur=sT(i);taken=taken||new Set(says.players.map((_,k)=>k!==i?sT(k).task:-1).filter(v=>v>=0));
+ const used=new Set([...cur.used,...extraUsed,cur.task]);
+ let pool=SAYS_TASKS.map((_,k)=>k).filter(k=>!used.has(k)&&!taken.has(k));
+ if(!pool.length)pool=SAYS_TASKS.map((_,k)=>k).filter(k=>!taken.has(k)&&k!==cur.task);
+ if(!pool.length)pool=SAYS_TASKS.map((_,k)=>k);
+ return{task:pool[Math.floor(Math.random()*pool.length)],trap:Math.random()<SAYS_TRAP}}
+function sScoreFor(t,act){const p=SAYS_TASKS[t.task][1];return t.trap?(act==="no"?1:-2):(act==="do"?p:-1)}
+function sLine(l,name,col){const t=SAYS_TASKS[l.task][0],sg=l.pts>0?`<span class="plus">+${l.pts}</span>`:`<span class="minus">${l.pts}</span>`;
+ const what=l.trap?(l.act==="no"?`spotted Nella's trick: "${esc(t)}"`:`was tricked into "${esc(t)}"`):(l.act==="do"?`did "${esc(t)}"`:`ignored a real order: "${esc(t)}"`);
+ return `<b style="--c:${col}">${esc(name)}</b> ${what} ${sg}`}
+function sStandings(){return says.players.map((p,i)=>({p,i,...sT(i)})).sort((a,b)=>b.score-a.score||a.i-b.i)}
+function renderSays(){const on=says.live,P=says.players;if(sMe>=P.length)sMe=-1;
+ $("sfBadge").textContent=on?"Live now":"Ended";$("sfBadge").classList.toggle("off",!on);$("sfGo").textContent=on?"Get your task":"View final scores";
+ $("sLiveBtn").textContent=on?"Stop event":"Start event";$("sLiveBtn2").textContent=on?"Stop event":"Start event";
+ $("sLiveTxt").textContent=on?"Admin: Nella Says is live.":"Admin: Nella Says is stopped.";$("sLiveAdm").hidden=!isAdmin;$("sAdmin").hidden=!isAdmin;
+ $("sStatus").textContent=!on?"This event has ended. Scores below are final.":!P.length?"No players yet. An admin can add up to 20 players.":sMe<0?"Pick your name below to get your task from Nella.":`Playing as ${P[sMe].name}.`;
+ $("sPlayers").innerHTML=P.map((p,i)=>`<button class="chip" style="--c:${p.color}" data-sp="${i}" aria-pressed="${i===sMe}"><i class="helm"></i>${esc(p.name)}</button>`).join("");
+ const card=$("sCard");
+ if(!on)card.innerHTML=`<span class="ns">Nella has spoken.</span><q>This round of Nella Says is over. Thanks for playing!</q>`;
+ else if(sMe<0)card.innerHTML=`<span class="ns">Nella says…</span><q>${P.length?"Pick your name above and I'll give you a task.":"Wait for an admin to add the players."}</q>`;
+ else{const m=sT(sMe),me=P[sMe];
+  if(m.task<0)card.innerHTML=`<div class="who"><i class="helm" style="--c:${me.color}"></i>${esc(me.name)}</div><q>Nella is thinking of a task for you…</q><div class="sbtns"><button class="btn gold" data-sdeal>Get my task</button></div><p id="sMsg"></p>`;
+  else{const t=SAYS_TASKS[m.task];
+   card.innerHTML=`<div class="who"><i class="helm" style="--c:${me.color}"></i>${esc(me.name)}'s task</div>${m.trap?"":`<span class="ns">Nella says…</span>`}<q>${esc(t[0])}.</q><span class="pts">Worth ${t[1]} point${t[1]>1?"s":""}</span><p class="proof">Post a screenshot in the Discord as proof.</p><div class="sbtns"><button class="btn gold" data-sa="do">Done it</button><button class="btn no" data-sa="no">Nella didn't say!</button></div><p id="sMsg"></p>`}}
+ const st=sStandings();
+ $("sStand").innerHTML=st.length?st.map((r,k)=>`<li class="${k===0&&r.score>0?"win":""}"><span class="k">${k+1}</span><i class="helm" style="--c:${r.p.color}"></i><span class="nm">${esc(r.p.name)}<small>${r.log.filter(l=>l.act==="do"&&!l.trap).length} done · ${r.log.filter(l=>l.trap&&l.act==="no").length} tricks spotted</small></span><span class="ps">${r.score}</span>${isAdmin?`<span class="adm"><button class="btn" data-sx="undo" data-i="${r.i}"${r.log.length?"":" disabled"}>Undo</button><button class="btn" data-sx="new" data-i="${r.i}">New task</button></span>`:""}</li>`).join(""):`<li style="display:block;color:var(--mute)">No players yet.</li>`;
+ const all=P.flatMap((p,i)=>sT(i).log.map(l=>({...l,p}))).sort((a,b)=>b.at-a.at);
+ $("sLog").innerHTML=all.length?all.slice(0,15).map(l=>`<li>${sLine(l,l.p.name,l.p.color)}</li>`).join(""):`<li>No calls yet. Nella is waiting.</li>`;
+ // home card
+ $("homeSays").hidden=!on;
+ if(on){$("hsPlayers").textContent=P.length;$("hsDone").textContent=all.filter(l=>!l.trap&&l.act==="do").length;
+  $("hsSpot").textContent=all.filter(l=>l.trap&&l.act==="no").length;$("hsFool").textContent=all.filter(l=>l.trap&&l.act==="do").length;
+  $("hsLast").hidden=!all.length;if(all.length)$("hsLast").innerHTML=sLine(all[0],all[0].p.name,all[0].p.color);
+  $("hsTop").innerHTML=st.slice(0,3).map((r,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${r.p.color}"></i><span class="nm">${esc(r.p.name)}</span><span class="pt">${r.score}</span></li>`).join("")||`<li style="display:block;color:var(--mute)">Players appear here once an admin adds them.</li>`}
+}
+function sSay(m){const p=$("sMsg");if(p)p.textContent=m}
+async function saveSP(i,next){const prev=sp[i];sp[i]=cleanSP(next);renderSays();if(!db)return true;
+ try{await db.doc("says/p"+i).set(sp[i]);return true}catch(x){sp[i]=prev;renderSays();sSay(x&&x.code==="invalid_argument"?"You can view Nella Says but not play. Ask an admin for Contributor access.":"That didn't save. Try again.");return false}}
+async function saveSays(next){const prev=says;says=cleanSays(next);renderSays();renderLive();if(!db)return;try{await db.doc("board/says").set(says)}catch(x){says=prev;renderSays();renderLive();say("Only admins can change Nella Says.")}}
+document.addEventListener("click",async e=>{
+ const pick=e.target.closest("[data-sp]");
+ if(pick){sMe=+pick.dataset.sp;try{localStorage.setItem("saysMe",String(sMe))}catch(x){}renderSays();
+  if(says.live&&sT(sMe).task<0){const m=sT(sMe);await saveSP(sMe,{...m,...sDeal(sMe)})}return}
+ if(e.target.closest("[data-sdeal]")){if(!says.live||sMe<0)return;const m=sT(sMe);await saveSP(sMe,{...m,...sDeal(sMe)});return}
+ const a=e.target.closest("[data-sa]");
+ if(a){if(!says.live||sMe<0||sBusy)return;const m=sT(sMe);if(m.task<0)return;sBusy=true;
+  const act=a.dataset.sa,pts=sScoreFor(m,act),nx=sDeal(sMe);
+  const ok=await saveSP(sMe,{task:nx.task,trap:nx.trap,score:m.score+pts,used:[...m.used,m.task].slice(-80),log:[...m.log,{task:m.task,trap:m.trap,act,pts,at:Date.now()}].slice(-40)});
+  sBusy=false;
+  if(ok)sSay(m.trap?(act==="no"?"Sharp! Nella didn't say. +1":"Nella didn't say! −2"):(act==="do"?`Nice work. +${pts}`:"Nella did say! −1"));
+  return}
+ const x=e.target.closest("[data-sx]");
+ if(x){if(!adminOnly())return;const i=+x.dataset.i,m=sT(i);
+  if(x.dataset.sx==="new"){await saveSP(i,{...m,...sDeal(i)});say(`New task dealt to ${says.players[i].name}.`)}
+  else{const l=m.log.at(-1);if(!l)return;await saveSP(i,{...m,task:l.task,trap:l.trap,score:m.score-l.pts,log:m.log.slice(0,-1),used:m.used.filter((v,k)=>!(k===m.used.length-1&&v===l.task))})}
+ }
+});
+$("sDealBtn").addEventListener("click",async()=>{if(!adminOnly())return;const taken=new Set();
+ for(let i=0;i<says.players.length;i++){const d=sDeal(i,[],taken);taken.add(d.task);await saveSP(i,{...sT(i),...d})}say("Everyone has a new task.")});
+function askSLive(){if(!adminOnly())return;saveSays({...says,live:!says.live})}
+$("sLiveBtn").addEventListener("click",askSLive);$("sLiveBtn2").addEventListener("click",askSLive);
+$("sResetBtn").addEventListener("click",()=>{if(!adminOnly())return;$("sResetDlg").showModal()});
+$("sResetDlg").addEventListener("close",async()=>{if($("sResetDlg").returnValue!=="yes"||!isAdmin)return;const taken=new Set();
+ for(let i=0;i<says.players.length;i++){sp[i]=cleanSP(null);const d=sDeal(i,[],taken);taken.add(d.task);await saveSP(i,{task:d.task,trap:d.trap,score:0,used:[],log:[]})}say("Nella Says scores reset.")});
+$("sEditBtn").addEventListener("click",()=>{if(!adminOnly())return;
+ const list=[...says.players];while(list.length<20)list.push({name:"",color:PALETTE[list.length]});
+ $("spList").innerHTML=list.map((p,i)=>`<div class="prow"><span>${i+1}</span><input type="text" maxlength="24" value="${esc(p.name)}" aria-label="Player ${i+1} name" placeholder="Player name"><input type="color" value="${p.color}" aria-label="Player ${i+1} helm colour"></div>`).join("");
+ $("spDlg").showModal()});
+$("spCancel").addEventListener("click",()=>$("spDlg").close());
+$("spForm").addEventListener("submit",e=>{e.preventDefault();$("spDlg").close();
+ const players=[...$("spList").querySelectorAll(".prow")].map(r=>({name:r.querySelector("input[type=text]").value.trim(),color:r.querySelector("input[type=color]").value})).filter(p=>p.name);
+ saveSays({...says,players})});
 function route(){
  let v=location.hash.slice(1);if(!VIEWS[v])v="home";
- const tabOf=k=>k==="bingo"||k==="race"?"events":k;
+ const tabOf=k=>k==="bingo"||k==="race"||k==="says"?"events":k;
  for(const k in VIEWS)$("v-"+k).hidden=k!==v;
  for(const k of ["home","about","events","leaderboards","discord","support"]){const t=$("tab"+k[0].toUpperCase()+k.slice(1));if(k===tabOf(v))t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")}
  document.title=VIEWS[v];window.scrollTo(0,0);
@@ -1058,7 +1234,7 @@ function render(){
  if(team>=cfg.teams.length||(team>=0&&!unlocked(team)))team=-1;
  $("event").textContent=cfg.event||"";
  renderTeams();renderBoard();renderBoardLb();
- renderFeed();renderHome();renderDiscord();renderWeeks();renderRace();renderHiscores();renderStaff();renderEvents();renderLive();renderAbout();
+ renderFeed();renderHome();renderDiscord();renderWeeks();renderRace();renderSays();renderHiscores();renderStaff();renderEvents();renderLive();renderAbout();
  $("hint").textContent=!isLive()&&!editing?"This event has ended. The board shows the final results.":editing?"Editing: click a tile to change its name, icon and drops.":(team<0?"Pick your team to start stamping. Locked teams ask for a password.":`Stamping as ${cfg.teams[team].name}. Click a tile to mark it done, click again to undo.`);
 }
 
@@ -1307,11 +1483,13 @@ route();render();
 (async()=>{
  const timer=setTimeout(()=>{if(!live)$("status").textContent="The shared board can't be reached yet. You can still practise here."},10000);
  (async()=>{try{const u=window.claude&&await window.claude.use("user");isAdmin=!!(u&&await u.canEdit())}catch(e){isAdmin=false}
-  $("tools").hidden=!isAdmin;$("adminNote").hidden=isAdmin;$("dcAdmin").hidden=!isAdmin;if(isAdmin)$("dcIn").value=cfg.discord||"";renderWeeks();renderStaff();renderEvents();renderLive();renderAbout();renderHiscores();renderRace();if(!isAdmin&&editing){editing=false;render()}})();
+  $("tools").hidden=!isAdmin;$("adminNote").hidden=isAdmin;$("dcAdmin").hidden=!isAdmin;if(isAdmin)$("dcIn").value=cfg.discord||"";renderWeeks();renderStaff();renderEvents();renderLive();renderAbout();renderHiscores();renderRace();renderSays();if(!isAdmin&&editing){editing=false;render()}})();
  try{db=window.claude&&await window.claude.use("db")}catch(e){db=null}
  if(!db){clearTimeout(timer);$("status").innerHTML="<b>Practice mode</b> · stamps aren't shared here. Open the shared link to play with your clan.";return}
  db.doc("board/race").onSnapshot(s=>{race=cleanRace(s.exists?s.data():null);renderRace();renderLive()},()=>{});
  db.collection("race").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^t(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanRTeam(d.data())}rteams=n;renderRace()},()=>{});
+ db.doc("board/says").onSnapshot(s=>{says=cleanSays(s.exists?s.data():null);renderSays();renderLive()},()=>{});
+ db.collection("says").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^p(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanSP(d.data())}sp=n;renderSays()},()=>{});
  db.doc("board/history").onSnapshot(s=>{hist=cleanHist(s.exists?s.data():null);renderHiscores()},()=>{});
  db.doc("board/events").onSnapshot(s=>{events=cleanEvents(s.exists?s.data():null);renderEvents()},()=>{});
  for(const id of ["botw","sotw"])db.doc("board/"+id).onSnapshot(s=>{wk[id]=cleanWk(s.exists?s.data():null,id==="botw");renderWeeks()},()=>{});
