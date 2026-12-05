@@ -244,6 +244,11 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .archl .ai{width:44px;height:44px;border-radius:10px;background:#3a3248;display:grid;place-items:center;font-weight:700;color:var(--gold2)}
 .archl .ai img{width:36px;height:36px;object-fit:contain;image-rendering:pixelated}
 .archl b{color:#fff3d6}.archl span{color:#b9b3cc;font-size:14px}
+.archl a{color:var(--gold2)}
+.archl .ad{margin-top:6px}.archl .ad summary{cursor:pointer;color:var(--gold2);font-size:14px;font-weight:700}
+.archl .ad ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;max-height:320px;overflow:auto}
+.archl .ad li{display:grid;grid-template-columns:28px minmax(0,1fr) auto 56px;gap:8px;align-items:center;background:rgba(255,255,255,.04);border:0;border-radius:8px;padding:5px 10px;font-size:14px}
+.archl .ad li span{color:#b9b3cc;font-weight:700}.archl .ad li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.archl .ad li em{font-style:normal;color:#e9e4f5}.archl .ad li i{font-style:normal;color:var(--gold2);text-align:right}
 .archl .empty{display:block;background:none;border:2px dashed #3d3550;color:#a7a2b8;text-align:center}
 .lbs>h2{font:700 clamp(32px,4.4vw,48px)/1.1 'Pixelify Sans',monospace;color:var(--gold);margin:0}
 .lbs>.sub{color:#d9ccb1;margin:10px 0 26px}
@@ -292,6 +297,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
     <form class="womadm" id="womAdm" hidden>
       <label for="womQ">Admin: connect your Wise Old Man group</label>
       <div class="wrow"><input type="text" id="womQ" placeholder="Search by group name, or type the group ID"><button class="btn gold" type="submit">Search</button><button class="btn" type="button" id="womOff" hidden>Disconnect</button></div>
+      <div class="wrow" id="womImpRow" hidden><button class="btn gold" type="button" id="womImp">Import all past weeks</button><span class="wsub" id="womImpTxt"></span></div>
       <p class="wmsg" id="womMsg"></p><ol class="wres" id="womRes"></ol>
     </form>
   </section>
@@ -1148,14 +1154,15 @@ function renderHiscores(){
  let rank=0,prev=null;const ranked=all.map((r,i)=>{if(!prev||r.pts!==prev.pts)rank=i+1;prev=r;return{...r,rank}});
  const rows=q?ranked.filter(r=>r.name.toLowerCase().includes(q)):ranked;
  $("hsBody").innerHTML=rows.length?rows.slice(0,200).map(r=>`<tr class="${r.rank<=3?"t"+r.rank:""}"><td class="r rk"><span class="rkb">${r.rank}</span></td><td class="nm">${esc(r.name)}</td><td class="r pts">${r.pts}</td><td class="r">${r.g}</td><td class="r">${r.s}</td><td class="r">${r.b}</td><td class="r">${r.wk}</td></tr>`).join(""):`<tr class="none"><td colspan="7">${q?"No player matches that name.":"No finished weeks yet. Points appear here once an admin finishes a Boss or Skill of the Week."}</td></tr>`;
- const ws=[...hist].reverse();
- $("archList").innerHTML=ws.length?ws.slice(0,30).map(w=>{const top=[...w.entries].sort((a,b)=>b.score-a.score)[0];const s=pd(w.start),e=pd(w.end);
-  return `<li><span class="ai">${w.type==="botw"&&w.icon?`<img src="icons/${w.icon}.png" alt="">`:w.type==="sotw"&&skIcon(w.title)?skIcon(w.title):esc((w.title||"?").slice(0,2))}</span><div><b>${esc(w.title)}</b> <span>· ${w.type==="botw"?"Boss":"Skill"} of the week${s&&e?` · ${fd(s)} – ${fd(e)}`:""}</span><br><span>Winner: ${top?esc(top.name)+" ("+top.score.toLocaleString()+(w.type==="botw"?" kc":" xp")+")":"none"} · ${w.entries.length} player${w.entries.length===1?"":"s"}</span></div>${isAdmin?`<button class="btn" data-unfin="${esc(w.id)}">Remove</button>`:""}</li>`}).join(""):`<li class="empty">No finished weeks yet.</li>`;
+ const ws=[...hist].map((w,i)=>({w,i})).sort((a,b)=>(b.w.end||"").localeCompare(a.w.end||"")||b.i-a.i).map(x=>x.w);
+ $("archList").innerHTML=ws.length?ws.slice(0,120).map(w=>{const top=[...w.entries].sort((a,b)=>b.score-a.score)[0];const s=pd(w.start),e=pd(w.end);
+  return `<li><span class="ai">${w.type==="botw"&&w.icon?`<img src="icons/${w.icon}.png" alt="">`:w.type==="sotw"&&skIcon(w.title)?skIcon(w.title):esc((w.title||"?").slice(0,2))}</span><div><b>${esc(w.title)}</b> <span>· ${w.type==="botw"?"Boss":"Skill"} of the week${s&&e?` · ${fd(s)} – ${fd(e)}`:""}</span><br><span>Winner: ${top?esc(top.name)+" ("+top.score.toLocaleString()+(w.type==="botw"?" kc":" xp")+")":"none"} · ${w.entries.length} player${w.entries.length===1?"":"s"}${/^wom-\d+$/.test(w.id)?` · <a href="https://wiseoldman.net/competitions/${w.id.slice(4)}" target="_blank" rel="noopener">Wise Old Man</a>`:""}</span>${w.entries.length?`<details class="ad"><summary>Full results</summary><ol>${[...w.entries].sort((a,b)=>b.score-a.score).map((r,k)=>`<li><span>${k+1}</span><b>${esc(r.name)}</b><em>${r.score.toLocaleString()} ${w.type==="botw"?"kc":"xp"}</em><i>+${k===0?10:k===1?7:k===2?5:1} pts</i></li>`).join("")}</ol></details>`:""}</div>${isAdmin?`<button class="btn" data-unfin="${esc(w.id)}">Remove</button>`:""}</li>`}).join(""):`<li class="empty">No finished weeks yet.</li>`;
  document.querySelectorAll("[data-hs]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.hs===hsFilter));
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-hs]");if(!b)return;hsFilter=b.dataset.hs;renderHiscores()});
 $("hsFind").addEventListener("input",renderHiscores);
-async function saveHist(list){const prev=hist;hist=list;renderHiscores();if(!db)return true;try{await db.doc("board/history").set({weeks:list});return true}catch(x){hist=prev;renderHiscores();say("Only admins can change the hiscores.");return false}}
+var histSkip=new Set();
+async function saveHist(list){const prev=hist;hist=list;renderHiscores();if(!db)return true;try{await db.doc("board/history").set({weeks:list,skip:[...histSkip].slice(-500)});return true}catch(x){hist=prev;renderHiscores();say("Only admins can change the hiscores.");return false}}
 let finId="";
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fin]");if(!b||!adminOnly())return;finId=b.dataset.fin;const w=wk[finId],boss=finId==="botw";
  $("finT").textContent=`Finish ${boss?"Boss":"Skill"} of the week?`;
@@ -1168,7 +1175,7 @@ $("finDlg").addEventListener("close",async()=>{if($("finDlg").returnValue!=="yes
  if(db){try{await db.doc("board/"+finId).set(cleared)}catch(x){}}
  say(`${boss?"Boss":"Skill"} of the week finished and added to the hiscores.`)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-unfin]");if(!b||!adminOnly())return;
- const w=hist.find(x=>x.id===b.dataset.unfin);if(!w)return;saveHist(hist.filter(x=>x.id!==w.id));say(`Removed ${w.title||"that week"} from the hiscores.`)});
+ const w=hist.find(x=>x.id===b.dataset.unfin);if(!w)return;if(/^wom-\d+$/.test(w.id))histSkip.add(w.id);saveHist(hist.filter(x=>x.id!==w.id));say(`Removed ${w.title||"that week"} from the hiscores.`)});
 let lbId="botw";
 document.addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(!b||!adminOnly())return;lbId=b.dataset.edit;openLb()});
 function openLb(){const boss=lbId==="botw",w=wk[lbId];
@@ -1374,8 +1381,12 @@ function womLabel(c,kind){const m=womMetricsOf(c);
 function womDay(iso,end){const d=new Date(iso);if(isNaN(d))return"";if(end)d.setTime(d.getTime()-1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
 function womEntries(det){return(Array.isArray(det?.participations)?det.participations:[]).map(p=>{const ds=Array.isArray(p?.deltas)?p.deltas:[];const d=ds.find(x=>x?.metric==="total")||ds[0];
  const v=Math.max(0,Math.floor(+(d?.values?.gained??p?.progress?.gained??0)||0));return{name:String(p?.player?.displayName||"").slice(0,24),score:v}}).filter(x=>x.name&&x.score>0)}
-async function womComps(id,st,force){const list=await womGet(`/groups/${id}/competitions?limit=25`,force);const comps=Array.isArray(list)?list:[];const now=Date.now();
- const auto=[];
+async function womAllComps(id,force){let all=[];for(let off=0;off<500;off+=50){const L=await womGet(`/groups/${id}/competitions?limit=50&offset=${off}`,force);if(!Array.isArray(L))break;all=all.concat(L);if(L.length<50)break}return all}
+var womPast=[],womImporting=false;
+function womRec(x,kind,det){const en=womEntries(det);if(!en.length)return null;const lb=womLabel(x,kind);
+ return{id:"wom-"+x.id,type:kind,title:lb.title,icon:lb.icon,start:womDay(x.startsAt),end:womDay(x.endsAt,true),entries:en.sort((a,b)=>b.score-a.score).slice(0,100)}}
+function womMissing(){const have=new Set(hist.map(h=>h.id));return womPast.filter(({x})=>!have.has("wom-"+x.id)&&!histSkip.has("wom-"+x.id))}
+async function womComps(id,st,force){const comps=await womAllComps(id,force);const now=Date.now();womPast=[];
  for(const kind of ["botw","sotw"]){const c=comps.filter(x=>womKind(x)===kind).map(x=>({...x,s:+new Date(x.startsAt),e:+new Date(x.endsAt)}));
   const live=c.filter(x=>x.s<=now&&now<x.e).sort((a,b)=>a.e-b.e)[0];
   const past=c.filter(x=>x.e<=now).sort((a,b)=>b.e-a.e);
@@ -1383,16 +1394,23 @@ async function womComps(id,st,force){const list=await womGet(`/groups/${id}/comp
   const pick=live||(past[0]&&now-past[0].e<3*864e5?past[0]:null)||up||past[0];
   if(pick){const det=pick.s<=now?await womGet(`/competitions/${pick.id}`,force):null;const lb=womLabel(pick,kind);
    st.comps[kind]={id:pick.id,name:String(pick.title||"").slice(0,60),title:lb.title,icon:lb.icon,start:womDay(pick.startsAt),end:womDay(pick.endsAt,true),entries:det?womEntries(det):[],upcoming:pick.s>now}}
-  for(const x of past.filter(x=>now-x.e<60*864e5).slice(0,4))auto.push({x,kind})}
- // finished competitions go to the clan hiscores automatically
- if(!isAdmin)return;const have=new Set(hist.map(h=>h.id)),recs=[];
- for(const {x,kind} of auto){const hid="wom-"+x.id;if(have.has(hid))continue;
-  try{const det=await womGet(`/competitions/${x.id}`,force),en=womEntries(det);if(!en.length)continue;const lb=womLabel(x,kind);
-   recs.push({id:hid,type:kind,title:lb.title,icon:lb.icon,start:womDay(x.startsAt),end:womDay(x.endsAt,true),entries:en.sort((a,b)=>b.score-a.score).slice(0,100)})}catch(e){}}
- if(recs.length)await saveHist([...hist,...recs])}
+  for(const x of past)womPast.push({x,kind})}
+ womPast.sort((a,b)=>b.x.e-a.x.e);
+ // newest finished competitions go to the clan hiscores automatically, a few per visit
+ if(!isAdmin)return;const recs=[];let skipped=0;
+ for(const {x,kind} of womMissing().slice(0,4)){try{const r=womRec(x,kind,await womGet(`/competitions/${x.id}`));if(r)recs.push(r);else{histSkip.add("wom-"+x.id);skipped++}}catch(e){}}
+ if(recs.length||skipped)await saveHist([...hist,...recs])}
+async function womImportAll(){if(womImporting||!adminOnly())return;const miss=womMissing();
+ if(!miss.length){womMsg("All past competitions are already on the clan hiscores.");return}
+ womImporting=true;$("womImp").disabled=true;let done=0;
+ for(const {x,kind} of miss){womMsg(`Importing ${done+1} of ${miss.length}: ${x.title||"competition"}…`);
+  try{const r=womRec(x,kind,await womGet(`/competitions/${x.id}`));if(r)await saveHist([...hist,r]);else{histSkip.add("wom-"+x.id);await saveHist([...hist])}}catch(e){womMsg("Wise Old Man is busy. Wait a minute and press Import again.");break}
+  done++;await new Promise(r=>setTimeout(r,3500))}
+ if(done===miss.length)womMsg(`Done. ${done} past competition${done===1?"":"s"} checked and added to the clan hiscores.`);
+ womImporting=false;$("womImp").disabled=false;renderWom()}
 function womAgo(t){const d=new Date(t);if(isNaN(d))return"";const days=Math.floor((Date.now()-d)/864e5);return days<=0?"today":days===1?"yesterday":days<7?`${days} days ago`:d.toLocaleDateString(undefined,{month:"short",day:"numeric"})}
 function renderWom(){const sec=$("womSec");if(!sec)return;const id=womId(),st=womState;
- sec.hidden=!id&&!isAdmin;$("womAdm").hidden=!isAdmin;$("womOff").hidden=!cfg.wom;
+ sec.hidden=!id&&!isAdmin;$("womAdm").hidden=!isAdmin;$("womOff").hidden=!cfg.wom;$("womImpRow").hidden=!(id&&st.ok===true);if(id&&st.ok===true){const n=womMissing().length;$("womImpTxt").textContent=n?`${n} finished Boss/Skill of the week competition${n===1?"":"s"} on Wise Old Man not on the clan hiscores yet.`:`All ${womPast.length} finished competitions are on the clan hiscores.`}
  $("womLink").hidden=!id;if(id)$("womLink").href=`https://wiseoldman.net/groups/${id}`;
  const show=!!id&&st.ok===true;$("womLists").hidden=!show;
  $("womSub").textContent=!id?"Not connected yet. Connect your clan's Wise Old Man group below and Boss and Skill of the week will fill in automatically.":st.ok===null?"Loading from Wise Old Man…":st.ok===false?"Wise Old Man can't be reached from this copy of the site. Live data shows on the GitHub site.":`${st.group?.name||"Group"} · ${st.group?.memberCount??0} members · Boss and Skill of the week come from your group's Wise Old Man competitions`;
@@ -1401,6 +1419,7 @@ function renderWom(){const sec=$("womSec");if(!sec)return;const id=womId(),st=wo
  $("womGain").innerHTML=g.length?g.map((x,k)=>`<li><span class="k">${k+1}</span><span class="n">${esc(x.player.displayName)}</span><span class="v">+${Math.floor(x.data.gained).toLocaleString()} xp</span></li>`).join(""):`<li class="none">No XP gained this week yet.</li>`;
  $("womAch").innerHTML=st.ach.length?st.ach.slice(0,10).map(x=>`<li><span class="k">🏆</span><span class="n">${esc(x?.player?.displayName||"")}</span><span class="d">${esc(womAgo(x.createdAt))}</span><span class="a">${esc(x.name||"")}</span></li>`).join(""):`<li class="none">No achievements yet.</li>`}
 function womMsg(m){$("womMsg").textContent=m}
+$("womImp").addEventListener("click",womImportAll);
 $("womAdm").addEventListener("submit",async e=>{e.preventDefault();if(!adminOnly())return;const q=$("womQ").value.trim();if(!q)return;$("womRes").innerHTML="";womMsg("Searching…");
  try{let list;
   if(/^\d+$/.test(q)){list=[await womGet(`/groups/${q}`,true)]}
@@ -1703,7 +1722,7 @@ route();render();
  db.collection("race").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^t(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanRTeam(d.data())}rteams=n;renderRace()},()=>{});
  db.doc("board/says").onSnapshot(s=>{says=cleanSays(s.exists?s.data():null);renderSays();renderLive()},()=>{});
  db.collection("says").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^p(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanSP(d.data())}sp=n;renderSays()},()=>{});
- db.doc("board/history").onSnapshot(s=>{hist=cleanHist(s.exists?s.data():null);renderHiscores()},()=>{});
+ db.doc("board/history").onSnapshot(s=>{const d=s.exists?s.data():null;hist=cleanHist(d);histSkip=new Set(Array.isArray(d?.skip)?d.skip.map(String).filter(x=>/^wom-\d+$/.test(x)).slice(-500):[]);renderHiscores()},()=>{});
  db.doc("board/events").onSnapshot(s=>{events=cleanEvents(s.exists?s.data():null);renderEvents()},()=>{});
  for(const id of ["botw","sotw"])db.doc("board/"+id).onSnapshot(s=>{wk[id]=cleanWk(s.exists?s.data():null,id==="botw");renderWeeks()},()=>{});
  db.doc("board/config").onSnapshot(s=>{
