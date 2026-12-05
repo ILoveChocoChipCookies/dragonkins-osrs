@@ -585,11 +585,11 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .swrap{max-width:1280px;margin:0 auto;padding:14px 16px 60px}
 .shead h2{font:700 clamp(34px,5vw,58px)/1 'Pixelify Sans',monospace;margin:8px 0 0;background:linear-gradient(#fff1d6,#ffb05a 45%,#d8322a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #3a0a05) drop-shadow(0 6px 14px rgba(0,0,0,.6))}
 .shead p{margin:6px 0 14px;color:#f1e4d8}
-.sgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
-.scard{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:center;gap:8px;border-radius:20px;border:3px solid #a8322a;background:radial-gradient(circle at 28% 55%,#6e1a12,#2a0d08 62%,#1a0c08);box-shadow:0 20px 50px rgba(0,0,0,.55);padding:clamp(12px,2vw,24px);min-height:420px}
-@media(max-width:620px){.scard{grid-template-columns:minmax(0,1fr)}.scard .nella{max-width:260px;margin:0 auto}}
-.scard .nella{width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.7))}
+.scard{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:8px;border-radius:20px;border:3px solid #a8322a;background:radial-gradient(circle at 28% 55%,#6e1a12,#2a0d08 62%,#1a0c08);box-shadow:0 20px 50px rgba(0,0,0,.55);padding:clamp(12px,2vw,24px);min-height:420px}
+.scard .nella{width:112%;max-width:none;margin-left:-6%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.7))}
+@media(max-width:620px){.scard{grid-template-columns:minmax(0,1fr)}.scard .nella{width:100%;max-width:380px;margin:0 auto}}
 .bubble{position:relative;background:#fff6e4;color:#2a1606;border-radius:18px;padding:20px 22px;box-shadow:0 8px 0 #c9a24a,0 16px 30px rgba(0,0,0,.45)}
 .bubble::before{content:"";position:absolute;left:-16px;top:46px;border:12px solid transparent;border-right:18px solid #fff6e4;border-left:0}
 @media(max-width:620px){.bubble::before{left:50%;top:-24px;border:12px solid transparent;border-bottom:16px solid #fff6e4;border-top:0;transform:translateX(-50%)}}
