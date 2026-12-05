@@ -591,8 +591,13 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .rt .pc{position:absolute;z-index:3;left:3px;right:3px;bottom:3px;display:flex;flex-wrap:wrap;justify-content:center;gap:0}
 .rt .pc i{width:clamp(16px,2.2vw,30px);aspect-ratio:1;margin:0 -2px;filter:drop-shadow(0 1px 1px #000)}
 .rt .pc i.rhid{visibility:hidden}
-.rgrid{position:relative}.rfly{position:absolute;left:0;top:0;z-index:6;pointer-events:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.7)) drop-shadow(0 0 6px rgba(255,255,255,.5));will-change:transform}
-.rfly.land{animation:rland .25s ease-out}
+.rgrid{position:relative}.rfly{position:absolute;left:0;top:0;z-index:8;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.75)) drop-shadow(0 0 10px rgba(255,255,255,.65));will-change:transform}
+.rflytag{position:absolute;left:50%;top:-22px;transform:translateX(-50%);white-space:nowrap;font:700 13px/1 'Rubik',sans-serif;color:#fff;background:rgba(0,0,0,.75);border:2px solid var(--c);border-radius:999px;padding:3px 8px}
+.rfly.land{animation:rland .4s ease-out}
+.rtrail{position:absolute;z-index:7;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--c),rgba(255,255,255,0) 70%);opacity:.8;animation:rtrail .7s ease-out forwards}
+@keyframes rtrail{to{opacity:0;transform:translate(-50%,-50%) scale(.3)}}
+.rt.rstep{animation:rstep .35s ease-out}
+@keyframes rstep{0%{box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 0 0 0 rgba(255,255,255,.9)}100%{box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 0 0 14px rgba(255,255,255,0)}}
 @keyframes rland{0%{filter:drop-shadow(0 0 0 #fff)}50%{filter:drop-shadow(0 0 14px #fff)}100%{filter:drop-shadow(0 4px 4px rgba(0,0,0,.7))}}
 .rt .dir{position:absolute;bottom:3px;right:6px;font-size:15px;color:rgba(0,0,0,.45);font-weight:700}
 @media(max-width:560px){.rboard{grid-template-columns:repeat(3,minmax(0,1fr))!important}.rt .lb{font-size:13px}}
@@ -1901,20 +1906,34 @@ function rMoves(){const now=cfg.teams.map((_,k)=>({pos:rT(k).pos,fin:rT(k).finis
   const last=rT(k).log.at(-1),roll=last&&last.from===p.pos&&!last.admin?last.roll:0,args=[k,p.pos,n.fin?RL():n.pos,roll,n.fin];
   if(rAnim.has(k))rQ.set(k,args);else rFly(...args)});
  rPrev=now}
-function rSpot(bd,i){const el=bd.querySelector(`.rt[data-ri="${i}"]`);if(!el)return null;const B=bd.parentElement.getBoundingClientRect(),r=el.getBoundingClientRect(),pc=el.querySelector(".pc"),sz=pc?Math.max(16,Math.min(30,r.width*.22)):24;
- return{x:r.left-B.left+r.width/2-sz/2,y:r.bottom-B.top-sz-4,sz}}
-function rFly(k,from,to,roll,fin){const bd=$("rBoard");const tm=cfg.teams[k];if(!tm)return;
+function rSpot(bd,i){const el=bd.querySelector(`.rt[data-ri="${i}"]`);if(!el)return null;const B=bd.parentElement.getBoundingClientRect(),r=el.getBoundingClientRect();
+ const big=Math.max(34,Math.min(84,r.width*.62)),small=Math.max(16,Math.min(30,r.width*.22));
+ return{cx:r.left-B.left+r.width/2,cy:r.top-B.top+r.height*.52,by:r.bottom-B.top-small/2-4,big,small,el}}
+function rTf(x,y,s,rot){return`translate(${x}px,${y}px) translate(-50%,-50%) scale(${s}) rotate(${rot||0}deg)`}
+function rFollow(el){if(!el)return;const r=el.getBoundingClientRect(),h=innerHeight;if(r.top<80||r.bottom>h-20)try{el.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}}
+function rTrail(box,x,y,sz,col){const t=document.createElement("i");t.className="rtrail";t.style.cssText=`--c:${col};left:${x}px;top:${y}px;width:${sz}px;height:${sz}px`;box.append(t);setTimeout(()=>t.remove(),700)}
+function rFly(k,from,to,roll,fin){const bd=$("rBoard"),box=bd.parentElement;const tm=cfg.teams[k];if(!tm)return;
  const pts=[];if(roll&&to!==from){const land=Math.min(RL(),from+roll);for(let i=from+1;i<=land;i++)pts.push({i,hop:true});if(land!==to)pts.push({i:to,hop:false})}else pts.push({i:to,hop:false});
- const start=rSpot(bd,from);if(!start)return;const sp=[start,...pts.map(q=>({...rSpot(bd,q.i),hop:q.hop}))].filter(x=>x.x!=null);if(sp.length<2)return;
+ const start=rSpot(bd,from);if(!start)return;const sp=[start,...pts.map(q=>{const s=rSpot(bd,q.i);return s?{...s,hop:q.hop}:null})].filter(Boolean);if(sp.length<2)return;
  rAnim.add(k);bd.querySelectorAll(`.helm[data-tk="${k}"]`).forEach(h=>h.classList.add("rhid"));
- const f=document.createElement("i");f.className="helm rfly";f.style.cssText=`--c:${color(tm.color)};width:${start.sz}px;height:${start.sz}px;transform:translate(${start.x}px,${start.y}px)`;bd.parentElement.append(f);
- const frames=[],durs=[];for(let j=1;j<sp.length;j++){const a=sp[j-1],b=sp[j];
-  if(b.hop){frames.push([{transform:`translate(${a.x}px,${a.y}px) scale(1)`},{transform:`translate(${(a.x+b.x)/2}px,${Math.min(a.y,b.y)-a.sz*1.1}px) scale(1.25)`,offset:.5},{transform:`translate(${b.x}px,${b.y}px) scale(1)`}]);durs.push(300)}
-  else{frames.push([{transform:`translate(${a.x}px,${a.y}px) scale(1)`},{transform:`translate(${(a.x+b.x)/2}px,${(a.y+b.y)/2-a.sz}px) scale(1.45) rotate(${b.y<a.y?-12:12}deg)`,offset:.5},{transform:`translate(${b.x}px,${b.y}px) scale(1)`}]);durs.push(Math.min(1100,450+Math.hypot(b.x-a.x,b.y-a.y)*1.2))}}
- let j=0;const step=()=>{if(j>=frames.length){f.classList.add("land");setTimeout(()=>{f.remove();rAnim.delete(k);if(fin)rSay(`${tm.name} reached the finish!`);
-   const q=rQ.get(k);if(q){rQ.delete(k);rFly(...q);return}$("rBoard").querySelectorAll(`.helm[data-tk="${k}"]`).forEach(h=>h.classList.remove("rhid"))},260);return}
-  const a=f.animate(frames[j],{duration:durs[j],easing:frames[j].length&&durs[j]===300?"ease-in-out":"cubic-bezier(.45,0,.3,1)",fill:"forwards"});j++;a.onfinish=step};
- setTimeout(step,120)}
+ const S=start.big,col=color(tm.color),f=document.createElement("div");f.className="rfly";f.style.cssText=`--c:${col};width:${S}px;height:${S}px;transform:${rTf(start.cx,start.by,start.small/S)}`;
+ const hm=document.createElement("i");hm.className="helm";hm.style.cssText=`--c:${col};display:block;width:100%;height:100%`;f.append(hm);
+ const tag=document.createElement("span");tag.className="rflytag";tag.textContent=tm.name;f.append(tag);box.append(f);
+ const legs=[];
+ // rise from the corner slot to full size on the start tile
+ legs.push({kf:[{transform:rTf(start.cx,start.by,start.small/S)},{transform:rTf(start.cx,start.cy,1)}],d:260,e:"ease-out",to:start});
+ for(let j=1;j<sp.length;j++){const a=sp[j-1],b=sp[j];
+  if(b.hop)legs.push({kf:[{transform:rTf(a.cx,a.cy,1)},{transform:rTf((a.cx+b.cx)/2,Math.min(a.cy,b.cy)-S*.75,1.15,(b.cx>a.cx?8:-8)),offset:.45},{transform:rTf(b.cx,b.cy,.92),offset:.85},{transform:rTf(b.cx,b.cy,1)}],d:420,e:"ease-in-out",to:b,trail:a});
+  else{const up=b.cy<a.cy;legs.push({kf:[{transform:rTf(a.cx,a.cy,1)},{transform:rTf(a.cx,a.cy,1.15,up?-10:10),offset:.15},{transform:rTf((a.cx+b.cx)/2,(a.cy+b.cy)/2-(up?S*.6:-S*.2),1.35,up?-18:540),offset:.6},{transform:rTf(b.cx,b.cy,1)}],d:Math.min(1500,700+Math.hypot(b.cx-a.cx,b.cy-a.cy)*1.3),e:"cubic-bezier(.45,0,.3,1)",to:b,trail:a,slide:true})}}
+ const end=sp[sp.length-1];legs.push({kf:[{transform:rTf(end.cx,end.cy,1)},{transform:rTf(end.cx,end.cy,1.2)},{transform:rTf(end.cx,end.by,end.small/S)}],d:420,e:"ease-in",land:true});
+ let j=0;const step=()=>{if(j>=legs.length){f.remove();rAnim.delete(k);if(fin)rSay(`${tm.name} reached the finish!`);
+   const q=rQ.get(k);if(q){rQ.delete(k);rFly(...q);return}$("rBoard").querySelectorAll(`.helm[data-tk="${k}"]`).forEach(h=>h.classList.remove("rhid"));return}
+  const L=legs[j++];if(L.to)rFollow(L.to.el);
+  if(L.trail){const n=L.slide?6:2;for(let t=1;t<=n;t++)setTimeout(()=>{const r=f.getBoundingClientRect(),B=box.getBoundingClientRect();rTrail(box,r.left-B.left+r.width/2,r.top-B.top+r.height/2,S*.55,col)},L.d*t/(n+1))}
+  if(L.to&&L.to.el){const el=L.to.el;setTimeout(()=>{el.classList.remove("rstep");void el.offsetWidth;el.classList.add("rstep")},L.d*.8)}
+  if(L.land)f.classList.add("land");
+  const a=f.animate(L.kf,{duration:L.d,easing:L.e,fill:"forwards"});a.onfinish=step};
+ setTimeout(step,100)}
 function rSay(m){const p=$("rMsg");if(p)p.textContent=m}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;const t=+b.dataset.rt;
  if(unlocked(t))return selectTeam(t);
