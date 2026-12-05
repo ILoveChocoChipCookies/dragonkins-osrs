@@ -46,7 +46,18 @@ button,input,select{font:inherit;color:inherit}
 @supports (-webkit-touch-callout:none){#v-home{background-attachment:scroll}}
 .hart::after{display:none}
 .hhero{position:relative;display:flex;flex-direction:column;align-items:center}
-.hart{width:calc(100% - 2*max(2.5vw,12px));max-width:1400px;margin:clamp(12px,2vw,26px) auto 0;aspect-ratio:1672/941;max-height:78vh;background:#f4f2f5 url(home-art.jpg) center/cover no-repeat;position:relative;border:4px solid #c9a24a;border-radius:18px;box-shadow:0 0 0 3px #2a1606,0 0 0 5px #6b5236,0 18px 44px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,223,138,.45);overflow:hidden}
+@property --ha{syntax:"<angle>";initial-value:0deg;inherits:false}
+.hframe{width:calc(100% - 2*max(2.5vw,12px));max-width:1400px;margin:clamp(12px,2vw,26px) auto 0;padding:4px;border-radius:18px;background:#c9a24a;background:conic-gradient(from var(--ha),#7a5a24,#c9a24a 12%,#fff4c8 18%,#c9a24a 24%,#7a5a24 50%,#c9a24a 62%,#fff4c8 68%,#c9a24a 74%,#7a5a24);box-shadow:0 0 0 3px #2a1606,0 0 0 5px #6b5236,0 18px 44px rgba(0,0,0,.6),0 0 18px rgba(255,200,90,.25);animation:hspin 7s linear infinite,hglow 3.5s ease-in-out infinite}
+.hart{width:100%;aspect-ratio:1672/941;max-height:78vh;background:#f4f2f5;position:relative;border-radius:14px;box-shadow:inset 0 0 0 2px rgba(255,223,138,.45);overflow:hidden;isolation:isolate}
+.hart::before{content:"";position:absolute;inset:0;z-index:-1;background:url(home-art.jpg) center/cover no-repeat;animation:hzoom 20s ease-in-out infinite alternate;transform-origin:50% 45%}
+.hbolt{position:absolute;inset:0;pointer-events:none;background:url(home-bolt.png) center/cover no-repeat;transform-origin:50% 45%;animation:hzoom 20s ease-in-out infinite alternate,hflick 4.5s steps(1) infinite;filter:brightness(1.6) saturate(1.4) drop-shadow(0 0 6px #b77dff)}
+@keyframes hflick{0%{opacity:0}8%{opacity:1}10%{opacity:.2}12%{opacity:1}18%{opacity:0}52%{opacity:0}54%{opacity:.9}57%{opacity:0}59%{opacity:1}64%{opacity:0}100%{opacity:0}}
+.hshine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,244,200,.38) 48%,rgba(255,255,255,0) 58%);background-size:300% 100%;background-position:150% 0;animation:hsweep 8s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes hspin{to{--ha:360deg}}
+@keyframes hglow{0%,100%{box-shadow:0 0 0 3px #2a1606,0 0 0 5px #6b5236,0 18px 44px rgba(0,0,0,.6),0 0 14px rgba(255,200,90,.2)}50%{box-shadow:0 0 0 3px #2a1606,0 0 0 5px #6b5236,0 18px 44px rgba(0,0,0,.6),0 0 34px rgba(255,200,90,.55)}}
+@keyframes hzoom{from{transform:scale(1)}to{transform:scale(1.07) translateY(-1%)}}
+@keyframes hsweep{0%,55%{background-position:150% 0}85%,100%{background-position:-50% 0}}
+@media(prefers-reduced-motion:reduce){.hframe,.hart::before,.hshine,.hbolt{animation:none}.hbolt{display:none}}
 .hart::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(180deg,rgba(26,20,14,0),var(--bg))}
 .hhero .in{width:min(720px,92%);text-align:center;margin-top:22px;position:relative;padding-bottom:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -57,7 +68,7 @@ button,input,select{font:inherit;color:inherit}
 .ctas a,.ctas button{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:12px;font-weight:700;font-size:18px;text-decoration:none;cursor:pointer}
 .cta1{background:linear-gradient(#f2cf74,#c98f33);color:#2a1606;border:2px solid #7a5220}
 .cta2{background:rgba(30,22,15,.85);color:var(--ink);border:2px solid #6b5236}
-@media(max-width:760px){.hhero .in{margin-top:16px}.hart{border-width:3px;border-radius:12px}}
+@media(max-width:760px){.hhero .in{margin-top:16px}.hframe{padding:3px;border-radius:12px}.hart{border-radius:9px}}
 .wrap{max-width:1180px;margin:0 auto;padding:clamp(28px,4vw,56px) 16px}
 .sec h2{font:700 clamp(28px,3.4vw,40px)/1.1 'Pixelify Sans',monospace;color:var(--gold);margin:0 0 6px}
 .sec .sub{color:var(--mute);margin:0 0 22px}
@@ -92,7 +103,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 </nav>
 
 <div id="v-home">
-<section class="hhero"><div class="hart" role="img" aria-label="Dragonkins clan artwork: an armoured warrior leaping in front of the Dragonkins name"></div><div class="in">
+<section class="hhero"><div class="hframe"><div class="hart" role="img" aria-label="Dragonkins clan artwork: an armoured warrior leaping in front of the Dragonkins name"><span class="hbolt" aria-hidden="true"></span><span class="hshine" aria-hidden="true"></span></div></div><div class="in">
   <h1 class="sr">Dragonkins</h1>
   <p class="tag">An Old School RuneScape clan</p>
   <p class="lede">Bossing, skilling and clan events with friends. <span id="ledeLive">Our bingo event is live now: grab your team and start stamping.</span><span id="ledeOff" hidden>See the Events tab for what is coming up next.</span></p>
