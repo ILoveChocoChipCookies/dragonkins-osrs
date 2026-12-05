@@ -215,6 +215,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .hs tr.t1 .rk,.hs tr.t2 .rk,.hs tr.t3 .rk{color:#241608}
 .hs .rkb{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;padding:0 6px}
 .hs tr.t1 .rkb{background:linear-gradient(#ffe58a,#d8a32e)}.hs tr.t2 .rkb{background:linear-gradient(#f2f2f2,#a8a8b0)}.hs tr.t3 .rkb{background:linear-gradient(#f0b27a,#a8642e)}
+.hsmore{display:flex;justify-content:center;margin-top:12px}.hsmore .btn{min-width:200px}
 .hs .none td{text-align:center;color:#a7a2b8;padding:28px 14px}
 @media(max-width:600px){.hs th:nth-child(4),.hs td:nth-child(4),.hs th:nth-child(5),.hs td:nth-child(5),.hs th:nth-child(6),.hs td:nth-child(6){display:none}.hs td,.hs th{padding:9px 8px}}
 .wom{margin:34px 0 0;background:rgba(24,20,30,.92);border:2px solid #3d3550;border-radius:16px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
@@ -288,6 +289,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
   <div class="hsbox">
     <table class="hs"><thead><tr><th class="r">Rank</th><th>Player</th><th class="r">Points</th><th class="r" title="1st places">1st</th><th class="r" title="2nd places">2nd</th><th class="r" title="3rd places">3rd</th><th class="r">Weeks</th></tr></thead><tbody id="hsBody"></tbody></table>
   </div>
+  <div class="hsmore"><button class="btn" type="button" id="hsMore" hidden></button></div>
   <section class="wom" id="womSec" hidden>
     <div class="womh"><img src="skills/overall.png" alt=""><div><h3 class="arch" style="margin:0">Live from Wise Old Man</h3><p class="wsub" id="womSub"></p></div><a class="btn" id="womLink" target="_blank" rel="noopener" hidden>Open on Wise Old Man</a></div>
     <div class="womg" id="womLists" hidden>
@@ -1153,13 +1155,15 @@ function renderHiscores(){
  const all=tally(),q=$("hsFind").value.trim().toLowerCase();
  let rank=0,prev=null;const ranked=all.map((r,i)=>{if(!prev||r.pts!==prev.pts)rank=i+1;prev=r;return{...r,rank}});
  const rows=q?ranked.filter(r=>r.name.toLowerCase().includes(q)):ranked;
- $("hsBody").innerHTML=rows.length?rows.slice(0,200).map(r=>`<tr class="${r.rank<=3?"t"+r.rank:""}"><td class="r rk"><span class="rkb">${r.rank}</span></td><td class="nm">${esc(r.name)}</td><td class="r pts">${r.pts}</td><td class="r">${r.g}</td><td class="r">${r.s}</td><td class="r">${r.b}</td><td class="r">${r.wk}</td></tr>`).join(""):`<tr class="none"><td colspan="7">${q?"No player matches that name.":"No finished weeks yet. Points appear here once an admin finishes a Boss or Skill of the Week."}</td></tr>`;
+ const lim=q||hsAll?200:10;$("hsMore").hidden=!!q||rows.length<=10;$("hsMore").textContent=hsAll?"Show top 10 only":`See more (${Math.min(rows.length,200)-10} more)`;
+ $("hsBody").innerHTML=rows.length?rows.slice(0,lim).map(r=>`<tr class="${r.rank<=3?"t"+r.rank:""}"><td class="r rk"><span class="rkb">${r.rank}</span></td><td class="nm">${esc(r.name)}</td><td class="r pts">${r.pts}</td><td class="r">${r.g}</td><td class="r">${r.s}</td><td class="r">${r.b}</td><td class="r">${r.wk}</td></tr>`).join(""):`<tr class="none"><td colspan="7">${q?"No player matches that name.":"No finished weeks yet. Points appear here once an admin finishes a Boss or Skill of the Week."}</td></tr>`;
  const ws=[...hist].map((w,i)=>({w,i})).sort((a,b)=>(b.w.end||"").localeCompare(a.w.end||"")||b.i-a.i).map(x=>x.w);
  $("archList").innerHTML=ws.length?ws.slice(0,120).map(w=>{const top=[...w.entries].sort((a,b)=>b.score-a.score)[0];const s=pd(w.start),e=pd(w.end);
   return `<li><span class="ai">${w.type==="botw"&&w.icon?`<img src="icons/${w.icon}.png" alt="">`:w.type==="sotw"&&skIcon(w.title)?skIcon(w.title):esc((w.title||"?").slice(0,2))}</span><div><b>${esc(w.title)}</b> <span>· ${w.type==="botw"?"Boss":"Skill"} of the week${s&&e?` · ${fd(s)} – ${fd(e)}`:""}</span><br><span>Winner: ${top?esc(top.name)+" ("+top.score.toLocaleString()+(w.type==="botw"?" kc":" xp")+")":"none"} · ${w.entries.length} player${w.entries.length===1?"":"s"}${/^wom-\d+$/.test(w.id)?` · <a href="https://wiseoldman.net/competitions/${w.id.slice(4)}" target="_blank" rel="noopener">Wise Old Man</a>`:""}</span>${w.entries.length?`<details class="ad"><summary>Full results</summary><ol>${[...w.entries].sort((a,b)=>b.score-a.score).map((r,k)=>`<li><span>${k+1}</span><b>${esc(r.name)}</b><em>${r.score.toLocaleString()} ${w.type==="botw"?"kc":"xp"}</em><i>+${k===0?10:k===1?7:k===2?5:1} pts</i></li>`).join("")}</ol></details>`:""}</div>${isAdmin?`<button class="btn" data-unfin="${esc(w.id)}">Remove</button>`:""}</li>`}).join(""):`<li class="empty">No finished weeks yet.</li>`;
  document.querySelectorAll("[data-hs]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.hs===hsFilter));
 }
-document.addEventListener("click",e=>{const b=e.target.closest("[data-hs]");if(!b)return;hsFilter=b.dataset.hs;renderHiscores()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-hs]");if(!b)return;hsFilter=b.dataset.hs;hsAll=false;renderHiscores()});
+var hsAll=false;$("hsMore").addEventListener("click",()=>{hsAll=!hsAll;renderHiscores();if(!hsAll)$("hsBody").closest(".hsbox").scrollIntoView({block:"nearest"})});
 $("hsFind").addEventListener("input",renderHiscores);
 var histSkip=new Set();
 async function saveHist(list){const prev=hist;hist=list;renderHiscores();if(!db)return true;try{await db.doc("board/history").set({weeks:list,skip:[...histSkip].slice(-500)});return true}catch(x){hist=prev;renderHiscores();say("Only admins can change the hiscores.");return false}}
