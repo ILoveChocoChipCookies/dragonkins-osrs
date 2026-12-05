@@ -112,7 +112,17 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
     </div>
     <ol class="top3" id="top3"></ol>
   </div>
-  <a class="hrace" id="homeRace" href="#race" hidden></a>
+  <div class="live hrace2" id="homeRace" hidden>
+    <div>
+      <span class="badge">Live now</span>
+      <h3>Dragonkins Tile Race</h3>
+      <p style="margin:0;color:#d9ccb1" id="hrInfo">Snakes and ladders, OSRS style. Get the drop, roll the dice, climb the ladders and dodge the snakes.</p>
+      <div class="stats"><div><b id="hrTeams">0</b><span>teams</span></div><div><b id="hrRolls">0</b><span>dice rolled</span></div><div><b id="hrLad">0</b><span>ladders climbed</span></div><div><b id="hrSnk">0</b><span>snakes hit</span></div></div>
+      <p class="hrlast" id="hrLast" hidden></p>
+      <div class="ctas" style="justify-content:flex-start;margin-top:0"><a class="cta1" href="#race">Go to the race</a></div>
+    </div>
+    <ol class="top3 rtop" id="hrTop"></ol>
+  </div>
   <ol class="evlist hlive" id="homeOthers"></ol>
 </div>
 
@@ -402,6 +412,13 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .btn.go{background:#6a1f14;border-color:#b8452f;color:#ffd6c8}
 .hrace{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:16px;padding:16px 18px;border-radius:14px;border:2px solid #3aa0c8;background:rgba(20,30,40,.9);text-decoration:none;color:inherit}
 .hrace:hover{border-color:#7fd8ff}.hrace b{font:700 22px/1.1 'Pixelify Sans',monospace;color:#fff3d6}.hrace small{display:block;color:#bfe6f5;margin-top:4px}
+.hrace2{margin-top:16px;border-color:#2f6f8a;background:rgba(18,28,38,.92)}
+.rtop li{grid-template-columns:30px 30px minmax(0,1fr) auto}
+.rtop li:first-child{background:#1f3442;box-shadow:inset 0 0 0 2px #3aa0c8}.rtop li{background:#1a2733}
+.rtop .pt small{font:600 13px 'Rubik',sans-serif;color:var(--mute)}
+.rtop .bar{grid-column:3/5;height:6px;border-radius:9px;background:#0e171f;overflow:hidden;margin-top:-4px}
+.rtop .bar span{display:block;height:100%;background:linear-gradient(90deg,#3aa0c8,#7fd8ff)}
+.hrlast{margin:0 0 18px;padding:10px 14px;border-left:3px solid #3aa0c8;background:rgba(58,160,200,.1);border-radius:6px;color:#d6eef7;font-size:15px}
 .hrace .go{font-weight:700;color:#7fd8ff;white-space:nowrap}
 @media(max-width:560px){.hrace{grid-template-columns:minmax(0,1fr)}}
 .hlive{margin-top:16px}.hlive .ev{background:rgba(36,27,19,.92)}
@@ -1167,7 +1184,15 @@ function renderRace(){
  $("rLiveTxt").textContent=on?"Admin: the tile race is live.":"Admin: the tile race is stopped.";$("rLiveAdm").hidden=!isAdmin;$("rAdmin").hidden=!isAdmin;
  const st=rStandings(),lead=st[0];
  $("homeRace").hidden=!on;
- if(on)$("homeRace").innerHTML=`<span class="badge">Live now</span><div><b>Dragonkins Tile Race</b><small>${lead?(lead.finished?`${esc(lead.tm.name)} has finished!`:`${esc(lead.tm.name)} leads on tile ${lead.pos+1} of ${RN()}`):`${RN()} tiles to the finish`}</small></div><span class="go">Open the race ›</span>`;
+ if(on){const all=st.flatMap(r=>r.log.map(l=>({...l,tm:r.tm})));
+  $("hrInfo").textContent=`Snakes and ladders, OSRS style. ${RN()} boss tiles that get harder as you climb: get the drop, roll the dice, climb the ladders and dodge the snakes.`;
+  $("hrTeams").textContent=cfg.teams.length;$("hrRolls").textContent=all.filter(l=>l.roll).length;
+  $("hrLad").textContent=all.reduce((n,l)=>n+(l.note.match(/climbed a ladder/g)||[]).length,0);
+  $("hrSnk").textContent=all.reduce((n,l)=>n+(l.note.match(/slid down a snake/g)||[]).length,0);
+  const last=all.filter(l=>!l.admin).sort((a,b)=>b.at-a.at)[0];
+  $("hrLast").hidden=!last;
+  if(last)$("hrLast").innerHTML=last.fin?`<b>${esc(last.tm.name)}</b> finished the race!`:`<b>${esc(last.tm.name)}</b>${last.drop?` got ${esc(last.drop)},`:""} rolled ${last.roll||1} and moved to tile ${last.to+1}${last.note?` (${esc(last.note)})`:""}.`;
+  $("hrTop").innerHTML=st.slice(0,3).map((r,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${color(r.tm.color)}"></i><span class="nm">${esc(r.tm.name)}</span><span class="pt">${r.finished?"🏁":`${r.pos+1}<small> / ${RN()}</small>`}</span><span class="bar"><span style="width:${r.finished?100:Math.round((r.pos+1)/RN()*100)}%"></span></span></li>`).join("")}
  $("rStatus").textContent=!on?"This race has ended. The board shows the final positions.":team<0?"Pick your team, complete your tile, race to the finish.":`Racing as ${cfg.teams[team].name}.`;
  $("rTeams").innerHTML=cfg.teams.map((t,i)=>`<button class="chip" style="--c:${color(t.color)}" data-rt="${i}" aria-pressed="${i===team}"><i class="helm"></i>${esc(t.name)}${t.pw&&!unlocked(i)?`<svg aria-label="locked"><use href="#i-lock"/></svg>`:""}</button>`).join("");
  const mine=team>=0?rT(team):null;
@@ -1299,7 +1324,7 @@ route();render();
   render();
  },()=>{});
  db.collection("marks").onSnapshot(s=>{
-  if(!s.metadata.fromCache){live=true;clearTimeout(timer);$("status").innerHTML=window.DK_LOCAL?"<b>Local copy</b> · changes are saved in this browser only.":"<b>Live</b> · every team sees stamps as they happen."}
+  if(!s.metadata.fromCache){live=true;clearTimeout(timer);$("status").innerHTML=(window.DK_LOCAL?"<b>Local copy</b> · changes are saved in this browser only.":"<b>Live</b> · every team sees stamps as they happen.")}
   const ds=s.docs.filter(d=>/^\d{1,2}-\d{1,2}$/.test(d.id));marks=new Set(ds.map(d=>d.id));
   info=new Map(ds.map(d=>{const v=d.data()||{};return[d.id,{drop:typeof v.drop==="string"?v.drop.slice(0,80):"",at:+v.at||0}]}));render();
  },e=>{clearTimeout(timer);$("status").textContent="Lost the connection to the shared board. Reload to try again."});
