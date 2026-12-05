@@ -1356,7 +1356,7 @@ async function womLoad(force){const id=womId();
  const key=id+"|"+wk.botw.icon+wk.botw.start+wk.botw.end+"|"+wk.sotw.title+wk.sotw.start+wk.sotw.end;
  if(!force&&key===womKey)return;womKey=key;
  if(!id){womState={ok:null,group:null,gain:[],ach:[],weeks:{botw:null,sotw:null}};renderWom();return}
- if(womBusy)return;womBusy=true;
+ if(womBusy){womKey="";setTimeout(()=>womLoad(force),1500);return}womBusy=true;
  try{const [g,gain,ach]=await Promise.all([womGet(`/groups/${id}`,force),womGet(`/groups/${id}/gained?metric=overall&period=week`,force),womGet(`/groups/${id}/achievements?limit=10`,force)]);
   const st={ok:true,group:g,gain:Array.isArray(gain)?gain:[],ach:Array.isArray(ach)?ach:[],weeks:{botw:null,sotw:null},comps:{botw:null,sotw:null}};
   try{await womComps(id,st,force)}catch(e){}
@@ -1382,11 +1382,12 @@ function womDay(iso,end){const d=new Date(iso);if(isNaN(d))return"";if(end)d.set
 function womEntries(det){return(Array.isArray(det?.participations)?det.participations:[]).map(p=>{const ds=Array.isArray(p?.deltas)?p.deltas:[];const d=ds.find(x=>x?.metric==="total")||ds[0];
  const v=Math.max(0,Math.floor(+(d?.values?.gained??p?.progress?.gained??0)||0));return{name:String(p?.player?.displayName||"").slice(0,24),score:v}}).filter(x=>x.name&&x.score>0)}
 async function womAllComps(id,force){let all=[];for(let off=0;off<500;off+=50){const L=await womGet(`/groups/${id}/competitions?limit=50&offset=${off}`,force);if(!Array.isArray(L))break;all=all.concat(L);if(L.length<50)break}return all}
-var womPast=[],womImporting=false;
+var womPast=[],womImporting=false,womCount=null;
 function womRec(x,kind,det){const en=womEntries(det);if(!en.length)return null;const lb=womLabel(x,kind);
  return{id:"wom-"+x.id,type:kind,title:lb.title,icon:lb.icon,start:womDay(x.startsAt),end:womDay(x.endsAt,true),entries:en.sort((a,b)=>b.score-a.score).slice(0,100)}}
 function womMissing(){const have=new Set(hist.map(h=>h.id));return womPast.filter(({x})=>!have.has("wom-"+x.id)&&!histSkip.has("wom-"+x.id))}
 async function womComps(id,st,force){const comps=await womAllComps(id,force);const now=Date.now();womPast=[];
+ womCount={all:comps.length,botw:comps.filter(x=>womKind(x)==="botw").length,sotw:comps.filter(x=>womKind(x)==="sotw").length};
  for(const kind of ["botw","sotw"]){const c=comps.filter(x=>womKind(x)===kind).map(x=>({...x,s:+new Date(x.startsAt),e:+new Date(x.endsAt)}));
   const live=c.filter(x=>x.s<=now&&now<x.e).sort((a,b)=>a.e-b.e)[0];
   const past=c.filter(x=>x.e<=now).sort((a,b)=>b.e-a.e);
@@ -1413,7 +1414,7 @@ function renderWom(){const sec=$("womSec");if(!sec)return;const id=womId(),st=wo
  sec.hidden=!id&&!isAdmin;$("womAdm").hidden=!isAdmin;$("womOff").hidden=!cfg.wom;$("womImpRow").hidden=!(id&&st.ok===true);if(id&&st.ok===true){const n=womMissing().length;$("womImpTxt").textContent=n?`${n} finished Boss/Skill of the week competition${n===1?"":"s"} on Wise Old Man not on the clan hiscores yet.`:`All ${womPast.length} finished competitions are on the clan hiscores.`}
  $("womLink").hidden=!id;if(id)$("womLink").href=`https://wiseoldman.net/groups/${id}`;
  const show=!!id&&st.ok===true;$("womLists").hidden=!show;
- $("womSub").textContent=!id?"Not connected yet. Connect your clan's Wise Old Man group below and Boss and Skill of the week will fill in automatically.":st.ok===null?"Loading from Wise Old Man…":st.ok===false?"Wise Old Man can't be reached from this copy of the site. Live data shows on the GitHub site.":`${st.group?.name||"Group"} · ${st.group?.memberCount??0} members · Boss and Skill of the week come from your group's Wise Old Man competitions`;
+ $("womSub").textContent=!id?"Not connected yet. Connect your clan's Wise Old Man group below and Boss and Skill of the week will fill in automatically.":st.ok===null?"Loading from Wise Old Man…":st.ok===false?"Wise Old Man can't be reached from this copy of the site. Live data shows on the GitHub site.":`${st.group?.name||"Group"} · ${st.group?.memberCount??0} members · `+(!womCount?"checking competitions…":womCount.botw+womCount.sotw?`${womCount.botw} boss and ${womCount.sotw} skill competition${womCount.botw+womCount.sotw===1?"":"s"} found for Boss and Skill of the week`:womCount.all?`${womCount.all} competition${womCount.all===1?"":"s"} found, but none are for a boss or a skill`:"no competitions found in this group on Wise Old Man yet");
  if(!show)return;
  const g=st.gain.filter(x=>(+x?.data?.gained||0)>0).sort((a,b)=>b.data.gained-a.data.gained).slice(0,10);
  $("womGain").innerHTML=g.length?g.map((x,k)=>`<li><span class="k">${k+1}</span><span class="n">${esc(x.player.displayName)}</span><span class="v">+${Math.floor(x.data.gained).toLocaleString()} xp</span></li>`).join(""):`<li class="none">No XP gained this week yet.</li>`;
@@ -1715,7 +1716,7 @@ route();render();
 (async()=>{
  const timer=setTimeout(()=>{if(!live)$("status").textContent="The shared board can't be reached yet. You can still practise here."},10000);
  (async()=>{try{const u=window.claude&&await window.claude.use("user");isAdmin=!!(u&&await u.canEdit())}catch(e){isAdmin=false}
-  $("tools").hidden=!isAdmin;$("adminNote").hidden=isAdmin;$("dcAdmin").hidden=!isAdmin;if(isAdmin)$("dcIn").value=cfg.discord||"";renderWeeks();renderStaff();renderEvents();renderLive();renderAbout();renderHiscores();renderRace();renderSays();renderWom();if(!isAdmin&&editing){editing=false;render()}})();
+  $("tools").hidden=!isAdmin;$("adminNote").hidden=isAdmin;$("dcAdmin").hidden=!isAdmin;if(isAdmin)$("dcIn").value=cfg.discord||"";renderWeeks();renderStaff();renderEvents();renderLive();renderAbout();renderHiscores();renderRace();renderSays();renderWom();if(isAdmin){womKey="";womLoad()}if(!isAdmin&&editing){editing=false;render()}})();
  try{db=window.claude&&await window.claude.use("db")}catch(e){db=null}
  if(!db){clearTimeout(timer);$("status").innerHTML="<b>Practice mode</b> · stamps aren't shared here. Open the shared link to play with your clan.";return}
  db.doc("board/race").onSnapshot(s=>{race=cleanRace(s.exists?s.data():null);renderRace();renderLive()},()=>{});
