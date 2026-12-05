@@ -3,6 +3,8 @@
    (localhost or GitHub Pages). Everything is saved in this browser's
    localStorage, starting from the snapshot below (taken 5 Dec 2026, 14:45).
    Run DK_resetLocal() in the browser console to go back to the snapshot. */
+/* Wise Old Man group ID for everyone visiting this copy (0 = not set). */
+window.DK_WOM=0;
 (function(){
 if(window.claude)return;
 var KEY="dragonkins-local-db-v2";
