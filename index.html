@@ -311,6 +311,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
   </section>
   <h3 class="arch">Finished weeks</h3>
   <ol class="archl" id="archList"></ol>
+  <div class="hsmore"><button class="btn" type="button" id="archMore" hidden></button></div>
 </section>
 </div>
 
@@ -1152,7 +1153,9 @@ function renderWeek(id){
 function renderWeeks(){renderWeek("botw");renderWeek("sotw");if(typeof womLoad==="function")womLoad()}
 const PTS=[10,7,5];const ptsFor=i=>i<3?PTS[i]:1;
 let hist=[],hsFilter="all";
-function cleanHist(d){return Array.isArray(d?.weeks)?d.weeks.slice(-300).map(w=>({id:String(w?.id||"").slice(0,24),type:w?.type==="sotw"?"sotw":"botw",title:String(w?.title||"").slice(0,40),icon:ICONS.includes(w?.icon)?w.icon:"",start:typeof w?.start==="string"?w.start:"",end:typeof w?.end==="string"?w.end:"",entries:Array.isArray(w?.entries)?w.entries.slice(0,100).map(e=>({name:String(e?.name??"").slice(0,24),score:Math.max(0,Math.floor(+e?.score||0))})).filter(e=>e.name):[]})).filter(w=>w.id):[]}
+function dedupeHist(list){const seen=new Set();return list.filter(w=>{if(seen.has(w.id))return false;seen.add(w.id);return true})}
+function cleanHist(d){return dedupeHist(cleanHist0(d))}
+function cleanHist0(d){return Array.isArray(d?.weeks)?d.weeks.slice(-300).map(w=>({id:String(w?.id||"").slice(0,24),type:w?.type==="sotw"?"sotw":"botw",title:String(w?.title||"").slice(0,40),icon:ICONS.includes(w?.icon)?w.icon:"",start:typeof w?.start==="string"?w.start:"",end:typeof w?.end==="string"?w.end:"",entries:Array.isArray(w?.entries)?w.entries.slice(0,100).map(e=>({name:String(e?.name??"").slice(0,24),score:Math.max(0,Math.floor(+e?.score||0))})).filter(e=>e.name):[]})).filter(w=>w.id):[]}
 function tally(){const m=new Map();
  for(const w of hist){if(hsFilter!=="all"&&w.type!==hsFilter)continue;
   [...w.entries].sort((a,b)=>b.score-a.score).forEach((e,i)=>{const k=e.name.trim().toLowerCase();if(!k)return;
@@ -1165,15 +1168,16 @@ function renderHiscores(){
  const lim=q||hsAll?200:10;$("hsMore").hidden=!!q||rows.length<=10;$("hsMore").textContent=hsAll?"Show top 10 only":`See more (${Math.min(rows.length,200)-10} more)`;
  $("hsBody").innerHTML=rows.length?rows.slice(0,lim).map(r=>`<tr class="${r.rank<=3?"t"+r.rank:""}"><td class="r rk"><span class="rkb">${r.rank}</span></td><td class="nm">${esc(r.name)}</td><td class="r pts">${r.pts}</td><td class="r">${r.g}</td><td class="r">${r.s}</td><td class="r">${r.b}</td><td class="r">${r.wk}</td></tr>`).join(""):`<tr class="none"><td colspan="7">${q?"No player matches that name.":"No finished weeks yet. Points appear here once an admin finishes a Boss or Skill of the Week."}</td></tr>`;
  const ws=[...hist].map((w,i)=>({w,i})).sort((a,b)=>(b.w.end||"").localeCompare(a.w.end||"")||b.i-a.i).map(x=>x.w);
- $("archList").innerHTML=ws.length?ws.slice(0,120).map(w=>{const top=[...w.entries].sort((a,b)=>b.score-a.score)[0];const s=pd(w.start),e=pd(w.end);
+ $("archMore").hidden=ws.length<=10;$("archMore").textContent=archAll?"Show fewer":`See more (${ws.length-10} more)`;
+ $("archList").innerHTML=ws.length?ws.slice(0,archAll?300:10).map(w=>{const top=[...w.entries].sort((a,b)=>b.score-a.score)[0];const s=pd(w.start),e=pd(w.end);
   return `<li><span class="ai">${w.type==="botw"&&w.icon?`<img src="icons/${w.icon}.png" alt="">`:w.type==="sotw"&&skIcon(w.title)?skIcon(w.title):esc((w.title||"?").slice(0,2))}</span><div><b>${esc(w.title)}</b> <span>· ${w.type==="botw"?"Boss":"Skill"} of the week${s&&e?` · ${fd(s)} – ${fd(e)}`:""}</span><br><span>Winner: ${top?esc(top.name)+" ("+top.score.toLocaleString()+(w.type==="botw"?" kc":" xp")+")":"none"} · ${w.entries.length} player${w.entries.length===1?"":"s"}${/^wom-\d+$/.test(w.id)?` · <a href="https://wiseoldman.net/competitions/${w.id.slice(4)}" target="_blank" rel="noopener">Wise Old Man</a>`:""}</span>${w.entries.length?`<details class="ad"><summary>Full results</summary><ol>${[...w.entries].sort((a,b)=>b.score-a.score).map((r,k)=>`<li><span>${k+1}</span><b>${esc(r.name)}</b><em>${r.score.toLocaleString()} ${w.type==="botw"?"kc":"xp"}</em><i>+${k===0?10:k===1?7:k===2?5:1} pts</i></li>`).join("")}</ol></details>`:""}</div>${isAdmin?`<button class="btn" data-unfin="${esc(w.id)}">Remove</button>`:""}</li>`}).join(""):`<li class="empty">No finished weeks yet.</li>`;
  document.querySelectorAll("[data-hs]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.hs===hsFilter));
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-hs]");if(!b)return;hsFilter=b.dataset.hs;hsAll=false;renderHiscores()});
-var hsAll=false;$("hsMore").addEventListener("click",()=>{hsAll=!hsAll;renderHiscores();if(!hsAll)$("hsBody").closest(".hsbox").scrollIntoView({block:"nearest"})});
+var hsAll=false,archAll=false;$("archMore").addEventListener("click",()=>{archAll=!archAll;renderHiscores();if(!archAll)$("archList").scrollIntoView({block:"nearest"})});$("hsMore").addEventListener("click",()=>{hsAll=!hsAll;renderHiscores();if(!hsAll)$("hsBody").closest(".hsbox").scrollIntoView({block:"nearest"})});
 $("hsFind").addEventListener("input",renderHiscores);
 var histSkip=new Set();
-async function saveHist(list){const prev=hist;hist=list;renderHiscores();if(!db)return true;try{await db.doc("board/history").set({weeks:list,skip:[...histSkip].slice(-500)});return true}catch(x){hist=prev;renderHiscores();say("Only admins can change the hiscores.");return false}}
+async function saveHist(list){list=dedupeHist(list);const prev=hist;hist=list;renderHiscores();if(!db)return true;try{await db.doc("board/history").set({weeks:list,skip:[...histSkip].slice(-500)});return true}catch(x){hist=prev;renderHiscores();say("Only admins can change the hiscores.");return false}}
 let finId="";
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fin]");if(!b||!adminOnly())return;finId=b.dataset.fin;const w=wk[finId],boss=finId==="botw";
  $("finT").textContent=`Finish ${boss?"Boss":"Skill"} of the week?`;
@@ -1409,14 +1413,16 @@ async function womComps(id,st,force){const comps=await womAllComps(id,force);con
   for(const x of past)womPast.push({x,kind})}
  womPast.sort((a,b)=>b.x.e-a.x.e);
  // newest finished competitions go to the clan hiscores automatically, a few per visit
- if(!isAdmin)return;const recs=[];let skipped=0;
- for(const {x,kind} of womMissing().slice(0,4)){try{const r=womRec(x,kind,await womGet(`/competitions/${x.id}`));if(r)recs.push(r);else{histSkip.add("wom-"+x.id);skipped++}}catch(e){}}
- if(recs.length||skipped)await saveHist([...hist,...recs])}
-async function womImportAll(){if(womImporting||!adminOnly())return;const miss=womMissing();
+ if(!isAdmin||womImporting)return;womImporting=true;const recs=[];let skipped=0;
+ try{for(const {x,kind} of womMissing().slice(0,4)){try{const r=womRec(x,kind,await womGet(`/competitions/${x.id}`));if(r)recs.push(r);else{histSkip.add("wom-"+x.id);skipped++}}catch(e){}}
+ const have=new Set(hist.map(h=>h.id)),fresh=recs.filter(r=>!have.has(r.id));
+ if(fresh.length||skipped)await saveHist([...hist,...fresh])}finally{womImporting=false}}
+async function womImportAll(){if(!adminOnly())return;if(womImporting){womMsg("An import is already running. Try again in a moment.");return}const miss=womMissing();
  if(!miss.length){womMsg("All past competitions are already on the clan hiscores.");return}
  womImporting=true;$("womImp").disabled=true;let done=0;
  for(const {x,kind} of miss){womMsg(`Importing ${done+1} of ${miss.length}: ${x.title||"competition"}…`);
-  try{const r=womRec(x,kind,await womGet(`/competitions/${x.id}`));if(r)await saveHist([...hist,r]);else{histSkip.add("wom-"+x.id);await saveHist([...hist])}}catch(e){womMsg("Wise Old Man is busy. Wait a minute and press Import again.");break}
+  if(hist.some(h=>h.id==="wom-"+x.id)){done++;continue}
+  try{const r=womRec(x,kind,await womGet(`/competitions/${x.id}`));if(r&&!hist.some(h=>h.id===r.id))await saveHist([...hist,r]);else{histSkip.add("wom-"+x.id);await saveHist([...hist])}}catch(e){womMsg("Wise Old Man is busy. Wait a minute and press Import again.");break}
   done++;await new Promise(r=>setTimeout(r,3500))}
  if(done===miss.length)womMsg(`Done. ${done} past competition${done===1?"":"s"} checked and added to the clan hiscores.`);
  womImporting=false;$("womImp").disabled=false;renderWom()}
