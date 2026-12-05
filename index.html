@@ -608,6 +608,11 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .prow{display:grid;grid-template-columns:28px minmax(0,1fr) 46px;gap:8px;align-items:center;margin:6px 0}.prow span{color:var(--mute);font-size:13px;text-align:right}
 .prow input[type=color]{width:46px;height:36px;padding:0;border:1px solid #5b4632;border-radius:8px;background:none}
 #spList{max-height:55vh;overflow:auto;padding-right:4px}
+#stDlg{width:min(720px,94vw)}
+#stList{max-height:55vh;overflow:auto;padding-right:4px;display:grid;gap:6px}
+.tkrow{display:grid;grid-template-columns:minmax(0,1fr) 92px 40px;gap:6px;align-items:center}
+.tkrow select{min-height:40px}.tkrow .x{min-height:40px;padding:0;font-size:18px;line-height:1}
+.tkrow.new input{box-shadow:0 0 0 2px var(--gold)}
 </style>
 <div class="swrap">
   <div class="shead"><h2>Nella Says</h2><p id="sStatus">Pick your name, then do what Nella says.</p></div>
@@ -623,7 +628,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
         <li>Pressing Done it on a trick costs 2 points. Calling out a real task costs 1.</li>
         <li>You get a new random task after every answer. Post a screenshot in the Discord as proof.</li></ul></section>
       <section class="rpanel"><h3>Recent calls</h3><ol class="rlog slog" id="sLog"></ol></section>
-      <section class="rpanel" id="sAdmin" hidden><h3>Admin</h3><div class="rbtns"><button class="btn" id="sLiveBtn"></button><button class="btn" id="sEditBtn">Edit players</button><button class="btn gold" id="sDealBtn">Deal new tasks to everyone</button><button class="btn danger" id="sResetBtn">Reset scores</button></div><p style="font-size:13px;color:var(--mute);margin:10px 0 0">Use Undo or New task next to a player in Scores to fix a mistake or swap a task.</p></section>
+      <section class="rpanel" id="sAdmin" hidden><h3>Admin</h3><div class="rbtns"><button class="btn" id="sLiveBtn"></button><button class="btn" id="sEditBtn">Edit players</button><button class="btn" id="stEditBtn">Edit tasks</button><button class="btn gold" id="sDealBtn">Deal new tasks to everyone</button><button class="btn danger" id="sResetBtn">Reset scores</button></div><p style="font-size:13px;color:var(--mute);margin:10px 0 0">Use Undo or New task next to a player in Scores to fix a mistake or swap a task.</p></section>
     </aside>
   </div>
 </div>
@@ -864,6 +869,10 @@ input[type=password]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;
   <div class="row"><button class="btn" type="button" id="pwCancel">Cancel</button><button class="btn gold">Unlock team</button></div>
 </form></dialog>
 <dialog id="spDlg"><form id="spForm"><h3>Edit players</h3><p style="margin:0 0 8px;color:var(--mute);font-size:14px">Up to 20 players. Leave a name blank to remove that player. Pick a helm colour for each.</p><div id="spList"></div><div class="rbtns" style="justify-content:flex-end"><button class="btn" type="button" id="spCancel">Cancel</button><button class="btn gold" type="submit">Save players</button></div></form></dialog>
+<dialog id="stDlg" class="wide"><form id="stForm"><h3>Edit tasks</h3><p style="margin:0 0 8px;color:var(--mute);font-size:14px" id="stCount"></p>
+<div class="rbtns" style="margin:0 0 10px"><button class="btn gold" type="button" id="stAdd">Add task</button><button class="btn" type="button" id="stDefault">Restore default tasks</button></div>
+<div id="stList"></div><p id="stErr" style="color:#ff8a7a;font-size:14px;min-height:1.2em;margin:8px 0 0"></p>
+<div class="rbtns" style="justify-content:flex-end"><button class="btn" type="button" id="stCancel">Cancel</button><button class="btn gold" type="submit">Save tasks</button></div></form></dialog>
 <dialog id="sResetDlg"><form method="dialog"><h3>Reset Nella Says?</h3><p>Every player's score and history is cleared and everyone gets a fresh task. This can't be undone.</p><div class="rbtns" style="justify-content:flex-end"><button class="btn" value="no">Cancel</button><button class="btn danger" value="yes">Reset scores</button></div></form></dialog>
 <dialog id="liveDlg"><form method="dialog">
   <h3 id="liveDlgT">Stop the bingo event?</h3><p id="liveDlgP">Stamping will lock, the board keeps its final results, and the event leaves the Home page. You can start it again any time.</p>
@@ -1121,20 +1130,24 @@ const SAYS_TASKS=[
 const SAYS_TRAP=.25;
 let says={live:true,players:[]},sp={},sMe=-1,sBusy=false;
 try{const v=localStorage.getItem("saysMe");if(v!==null)sMe=+v}catch(e){}
-function cleanSays(d){d=d&&typeof d==="object"?d:{};return{live:d.live!==false,players:Array.isArray(d.players)?d.players.slice(0,20).map(p=>({name:String(p?.name??"").trim().slice(0,24),color:color(p?.color)})).filter(p=>p.name):[]}}
-const sIdx=v=>{v=Math.floor(+v);return v>=0&&v<SAYS_TASKS.length?v:-1};
-function cleanSP(d){d=d&&typeof d==="object"?d:{};return{task:sIdx(d.task??-1),trap:!!d.trap,score:Math.max(-9999,Math.min(9999,Math.round(+d.score||0))),
- used:Array.isArray(d.used)?d.used.map(sIdx).filter(v=>v>=0).slice(-80):[],
- log:Array.isArray(d.log)?d.log.slice(-40).map(l=>({task:sIdx(l?.task??-1),trap:!!l?.trap,act:l?.act==="no"?"no":"do",pts:Math.max(-9,Math.min(9,Math.round(+l?.pts||0))),at:+l?.at||0})).filter(l=>l.task>=0):[]}}
+const SAYS_DEF=()=>SAYS_TASKS.map(([t,p])=>({t,p}));
+const sPts=v=>Math.max(1,Math.min(3,Math.round(+v)||1));
+function cleanTasks(a){return Array.isArray(a)?a.map(x=>({t:String(x?.t??"").trim().slice(0,140),p:sPts(x?.p)})).filter(x=>x.t).slice(0,300):null}
+function cleanSays(d){d=d&&typeof d==="object"?d:{};const tk=cleanTasks(d.tasks);return{live:d.live!==false,tasks:tk&&tk.length?tk:SAYS_DEF(),players:Array.isArray(d.players)?d.players.slice(0,20).map(p=>({name:String(p?.name??"").trim().slice(0,24),color:color(p?.color)})).filter(p=>p.name):[]}}
+const sTxt=v=>typeof v==="number"?(SAYS_TASKS[v]?.[0]||""):String(v??"").slice(0,140);
+const sTp=(v,tp)=>typeof v==="number"?(SAYS_TASKS[v]?.[1]||1):sPts(tp);
+function cleanSP(d){d=d&&typeof d==="object"?d:{};return{task:sTxt(d.task),tp:sTp(d.task,d.tp),trap:!!d.trap,score:Math.max(-9999,Math.min(9999,Math.round(+d.score||0))),
+ used:Array.isArray(d.used)?d.used.map(sTxt).filter(Boolean).slice(-80):[],
+ log:Array.isArray(d.log)?d.log.slice(-40).map(l=>({task:sTxt(l?.task),tp:sTp(l?.task,l?.tp),trap:!!l?.trap,act:l?.act==="no"?"no":"do",pts:Math.max(-9,Math.min(9,Math.round(+l?.pts||0))),at:+l?.at||0})).filter(l=>l.task):[]}}
 const sT=i=>sp[i]||cleanSP(null);
-function sDeal(i,extraUsed=[],taken=null){const cur=sT(i);taken=taken||new Set(says.players.map((_,k)=>k!==i?sT(k).task:-1).filter(v=>v>=0));
+function sDeal(i,extraUsed=[],taken=null){const cur=sT(i),T=says.tasks;taken=taken||new Set(says.players.map((_,k)=>k!==i?sT(k).task:"").filter(Boolean));
  const used=new Set([...cur.used,...extraUsed,cur.task]);
- let pool=SAYS_TASKS.map((_,k)=>k).filter(k=>!used.has(k)&&!taken.has(k));
- if(!pool.length)pool=SAYS_TASKS.map((_,k)=>k).filter(k=>!taken.has(k)&&k!==cur.task);
- if(!pool.length)pool=SAYS_TASKS.map((_,k)=>k);
- return{task:pool[Math.floor(Math.random()*pool.length)],trap:Math.random()<SAYS_TRAP}}
-function sScoreFor(t,act){const p=SAYS_TASKS[t.task][1];return t.trap?(act==="no"?1:-2):(act==="do"?p:-1)}
-function sLine(l,name,col){const t=SAYS_TASKS[l.task][0],sg=l.pts>0?`<span class="plus">+${l.pts}</span>`:`<span class="minus">${l.pts}</span>`;
+ let pool=T.filter(x=>!used.has(x.t)&&!taken.has(x.t));
+ if(!pool.length)pool=T.filter(x=>!taken.has(x.t)&&x.t!==cur.task);
+ if(!pool.length)pool=T;
+ const x=pool[Math.floor(Math.random()*pool.length)];return{task:x.t,tp:x.p,trap:Math.random()<SAYS_TRAP}}
+function sScoreFor(t,act){return t.trap?(act==="no"?1:-2):(act==="do"?t.tp:-1)}
+function sLine(l,name,col){const t=l.task,sg=l.pts>0?`<span class="plus">+${l.pts}</span>`:`<span class="minus">${l.pts}</span>`;
  const what=l.trap?(l.act==="no"?`spotted Nella's trick: "${esc(t)}"`:`was tricked into "${esc(t)}"`):(l.act==="do"?`did "${esc(t)}"`:`ignored a real order: "${esc(t)}"`);
  return `<b style="--c:${col}">${esc(name)}</b> ${what} ${sg}`}
 function sStandings(){return says.players.map((p,i)=>({p,i,...sT(i)})).sort((a,b)=>b.score-a.score||a.i-b.i)}
@@ -1148,8 +1161,8 @@ function renderSays(){const on=says.live,P=says.players;if(sMe>=P.length)sMe=-1;
  if(!on)card.innerHTML=`<span class="ns">Nella has spoken.</span><q>This round of Nella Says is over. Thanks for playing!</q>`;
  else if(sMe<0)card.innerHTML=`<span class="ns">Nella says…</span><q>${P.length?"Pick your name above and I'll give you a task.":"Wait for an admin to add the players."}</q>`;
  else{const m=sT(sMe),me=P[sMe];
-  if(m.task<0)card.innerHTML=`<div class="who"><i class="helm" style="--c:${me.color}"></i>${esc(me.name)}</div><q>Nella is thinking of a task for you…</q><div class="sbtns"><button class="btn gold" data-sdeal>Get my task</button></div><p id="sMsg"></p>`;
-  else{const t=SAYS_TASKS[m.task];
+  if(!m.task)card.innerHTML=`<div class="who"><i class="helm" style="--c:${me.color}"></i>${esc(me.name)}</div><q>Nella is thinking of a task for you…</q><div class="sbtns"><button class="btn gold" data-sdeal>Get my task</button></div><p id="sMsg"></p>`;
+  else{const t=[m.task.replace(/[.!?]$/,""),m.tp];
    card.innerHTML=`<div class="who"><i class="helm" style="--c:${me.color}"></i>${esc(me.name)}'s task</div>${m.trap?"":`<span class="ns">Nella says…</span>`}<q>${esc(t[0])}.</q><span class="pts">Worth ${t[1]} point${t[1]>1?"s":""}</span><p class="proof">Post a screenshot in the Discord as proof.</p><div class="sbtns"><button class="btn gold" data-sa="do">Done it</button><button class="btn no" data-sa="no">Nella didn't say!</button></div><p id="sMsg"></p>`}}
  const st=sStandings();
  $("sStand").innerHTML=st.length?st.map((r,k)=>`<li class="${k===0&&r.score>0?"win":""}"><span class="k">${k+1}</span><i class="helm" style="--c:${r.p.color}"></i><span class="nm">${esc(r.p.name)}<small>${r.log.filter(l=>l.act==="do"&&!l.trap).length} done · ${r.log.filter(l=>l.trap&&l.act==="no").length} tricks spotted</small></span><span class="ps">${r.score}</span>${isAdmin?`<span class="adm"><button class="btn" data-sx="undo" data-i="${r.i}"${r.log.length?"":" disabled"}>Undo</button><button class="btn" data-sx="new" data-i="${r.i}">New task</button></span>`:""}</li>`).join(""):`<li style="display:block;color:var(--mute)">No players yet.</li>`;
@@ -1169,19 +1182,19 @@ async function saveSays(next){const prev=says;says=cleanSays(next);renderSays();
 document.addEventListener("click",async e=>{
  const pick=e.target.closest("[data-sp]");
  if(pick){sMe=+pick.dataset.sp;try{localStorage.setItem("saysMe",String(sMe))}catch(x){}renderSays();
-  if(says.live&&sT(sMe).task<0){const m=sT(sMe);await saveSP(sMe,{...m,...sDeal(sMe)})}return}
+  if(says.live&&!sT(sMe).task){const m=sT(sMe);await saveSP(sMe,{...m,...sDeal(sMe)})}return}
  if(e.target.closest("[data-sdeal]")){if(!says.live||sMe<0)return;const m=sT(sMe);await saveSP(sMe,{...m,...sDeal(sMe)});return}
  const a=e.target.closest("[data-sa]");
- if(a){if(!says.live||sMe<0||sBusy)return;const m=sT(sMe);if(m.task<0)return;sBusy=true;
+ if(a){if(!says.live||sMe<0||sBusy)return;const m=sT(sMe);if(!m.task)return;sBusy=true;
   const act=a.dataset.sa,pts=sScoreFor(m,act),nx=sDeal(sMe);
-  const ok=await saveSP(sMe,{task:nx.task,trap:nx.trap,score:m.score+pts,used:[...m.used,m.task].slice(-80),log:[...m.log,{task:m.task,trap:m.trap,act,pts,at:Date.now()}].slice(-40)});
+  const ok=await saveSP(sMe,{task:nx.task,tp:nx.tp,trap:nx.trap,score:m.score+pts,used:[...m.used,m.task].slice(-80),log:[...m.log,{task:m.task,tp:m.tp,trap:m.trap,act,pts,at:Date.now()}].slice(-40)});
   sBusy=false;
   if(ok)sSay(m.trap?(act==="no"?"Sharp! Nella didn't say. +1":"Nella didn't say! −2"):(act==="do"?`Nice work. +${pts}`:"Nella did say! −1"));
   return}
  const x=e.target.closest("[data-sx]");
  if(x){if(!adminOnly())return;const i=+x.dataset.i,m=sT(i);
   if(x.dataset.sx==="new"){await saveSP(i,{...m,...sDeal(i)});say(`New task dealt to ${says.players[i].name}.`)}
-  else{const l=m.log.at(-1);if(!l)return;await saveSP(i,{...m,task:l.task,trap:l.trap,score:m.score-l.pts,log:m.log.slice(0,-1),used:m.used.filter((v,k)=>!(k===m.used.length-1&&v===l.task))})}
+  else{const l=m.log.at(-1);if(!l)return;await saveSP(i,{...m,task:l.task,tp:l.tp,trap:l.trap,score:m.score-l.pts,log:m.log.slice(0,-1),used:m.used.filter((v,k)=>!(k===m.used.length-1&&v===l.task))})}
  }
 });
 $("sDealBtn").addEventListener("click",async()=>{if(!adminOnly())return;const taken=new Set();
@@ -1190,7 +1203,7 @@ function askSLive(){if(!adminOnly())return;saveSays({...says,live:!says.live})}
 $("sLiveBtn").addEventListener("click",askSLive);$("sLiveBtn2").addEventListener("click",askSLive);
 $("sResetBtn").addEventListener("click",()=>{if(!adminOnly())return;$("sResetDlg").showModal()});
 $("sResetDlg").addEventListener("close",async()=>{if($("sResetDlg").returnValue!=="yes"||!isAdmin)return;const taken=new Set();
- for(let i=0;i<says.players.length;i++){sp[i]=cleanSP(null);const d=sDeal(i,[],taken);taken.add(d.task);await saveSP(i,{task:d.task,trap:d.trap,score:0,used:[],log:[]})}say("Nella Says scores reset.")});
+ for(let i=0;i<says.players.length;i++){sp[i]=cleanSP(null);const d=sDeal(i,[],taken);taken.add(d.task);await saveSP(i,{task:d.task,tp:d.tp,trap:d.trap,score:0,used:[],log:[]})}say("Nella Says scores reset.")});
 $("sEditBtn").addEventListener("click",()=>{if(!adminOnly())return;
  const list=[...says.players];while(list.length<20)list.push({name:"",color:PALETTE[list.length]});
  $("spList").innerHTML=list.map((p,i)=>`<div class="prow"><span>${i+1}</span><input type="text" maxlength="24" value="${esc(p.name)}" aria-label="Player ${i+1} name" placeholder="Player name"><input type="color" value="${p.color}" aria-label="Player ${i+1} helm colour"></div>`).join("");
@@ -1199,6 +1212,20 @@ $("spCancel").addEventListener("click",()=>$("spDlg").close());
 $("spForm").addEventListener("submit",e=>{e.preventDefault();$("spDlg").close();
  const players=[...$("spList").querySelectorAll(".prow")].map(r=>({name:r.querySelector("input[type=text]").value.trim(),color:r.querySelector("input[type=color]").value})).filter(p=>p.name);
  saveSays({...says,players})});
+
+function stRow(x,isNew){return `<div class="tkrow${isNew?" new":""}"><input type="text" maxlength="140" value="${esc(x.t)}" placeholder="e.g. Kill 5 Hill Giants" aria-label="Task"><select aria-label="Points">${[1,2,3].map(n=>`<option value="${n}"${n===x.p?" selected":""}>${n} pt${n>1?"s":""}</option>`).join("")}</select><button class="btn x" type="button" data-stx aria-label="Remove task">✕</button></div>`}
+function stCount(){const n=$("stList").querySelectorAll(".tkrow").length;$("stCount").textContent=`${n} task${n===1?"":"s"}. 1 point is easy, 2 is medium, 3 is hard. Players holding a removed task keep it until they answer.`}
+function stFill(list){$("stList").innerHTML=list.map(x=>stRow(x)).join("");$("stErr").textContent="";stCount()}
+$("stEditBtn").addEventListener("click",()=>{if(!adminOnly())return;stFill(says.tasks);$("stDlg").showModal()});
+$("stAdd").addEventListener("click",()=>{if($("stList").querySelectorAll(".tkrow").length>=300){$("stErr").textContent="That's the most tasks (300).";return}
+ $("stList").insertAdjacentHTML("afterbegin",stRow({t:"",p:1},true));$("stList").scrollTop=0;$("stList").querySelector("input").focus();stCount()});
+$("stDefault").addEventListener("click",()=>stFill(SAYS_DEF()));
+$("stList").addEventListener("click",e=>{const b=e.target.closest("[data-stx]");if(!b)return;b.closest(".tkrow").remove();stCount()});
+$("stCancel").addEventListener("click",()=>$("stDlg").close());
+$("stForm").addEventListener("submit",e=>{e.preventDefault();
+ const tasks=[...$("stList").querySelectorAll(".tkrow")].map(r=>({t:r.querySelector("input").value.trim(),p:+r.querySelector("select").value})).filter(x=>x.t);
+ if(!tasks.length){$("stErr").textContent="Keep at least one task.";return}
+ $("stDlg").close();saveSays({...says,tasks});say(`Saved ${tasks.length} tasks.`)});
 function route(){
  let v=location.hash.slice(1);if(!VIEWS[v])v="home";
  const tabOf=k=>k==="bingo"||k==="race"||k==="says"?"events":k;
