@@ -591,14 +591,15 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .rt .pc{position:absolute;z-index:3;left:3px;right:3px;bottom:3px;display:flex;flex-wrap:wrap;justify-content:center;gap:0}
 .rt .pc i{width:clamp(16px,2.2vw,30px);aspect-ratio:1;margin:0 -2px;filter:drop-shadow(0 1px 1px #000)}
 .rt .pc i.rhid{visibility:hidden}
-.rgrid{position:relative}.rfly{position:absolute;left:0;top:0;z-index:8;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.75)) drop-shadow(0 0 10px rgba(255,255,255,.65));will-change:transform}
-.rflytag{position:absolute;left:50%;top:-22px;transform:translateX(-50%);white-space:nowrap;font:700 13px/1 'Rubik',sans-serif;color:#fff;background:rgba(0,0,0,.75);border:2px solid var(--c);border-radius:999px;padding:3px 8px}
+.rgrid{position:relative}.rfly{position:absolute;left:0;top:0;z-index:8;pointer-events:none;will-change:transform;filter:drop-shadow(0 8px 8px rgba(0,0,0,.7))}
+.rfly .rhw{display:block;width:100%;height:100%;filter:drop-shadow(2.5px 0 0 #000) drop-shadow(-2.5px 0 0 #000) drop-shadow(0 2.5px 0 #000) drop-shadow(0 -2.5px 0 #000) drop-shadow(0 0 8px rgba(255,255,255,.55))}
+.rflytag{position:absolute;left:50%;top:-24px;transform:translateX(-50%);white-space:nowrap;font:700 13px/1 'Rubik',sans-serif;color:#fff;background:rgba(0,0,0,.75);border:2px solid var(--c);border-radius:999px;padding:3px 8px}
 .rfly.land{animation:rland .4s ease-out}
 .rtrail{position:absolute;z-index:7;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--c),rgba(255,255,255,0) 70%);opacity:.8;animation:rtrail .7s ease-out forwards}
 @keyframes rtrail{to{opacity:0;transform:translate(-50%,-50%) scale(.3)}}
 .rt.rstep{animation:rstep .35s ease-out}
 @keyframes rstep{0%{box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 0 0 0 rgba(255,255,255,.9)}100%{box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 0 0 14px rgba(255,255,255,0)}}
-@keyframes rland{0%{filter:drop-shadow(0 0 0 #fff)}50%{filter:drop-shadow(0 0 14px #fff)}100%{filter:drop-shadow(0 4px 4px rgba(0,0,0,.7))}}
+@keyframes rland{0%{filter:drop-shadow(0 8px 8px rgba(0,0,0,.7))}50%{filter:drop-shadow(0 0 18px #fff)}100%{filter:drop-shadow(0 8px 8px rgba(0,0,0,.7))}}
 .rt .dir{position:absolute;bottom:3px;right:6px;font-size:15px;color:rgba(0,0,0,.45);font-weight:700}
 @media(max-width:560px){.rboard{grid-template-columns:repeat(3,minmax(0,1fr))!important}.rt .lb{font-size:13px}}
 @media(max-width:760px){.rjump{display:none}.rboard{grid-template-columns:repeat(4,minmax(0,1fr))}.rt{grid-row:auto!important;grid-column:auto!important}.rt .dir{display:none}}
@@ -1912,7 +1913,7 @@ function rMoves(){const now=cfg.teams.map((_,k)=>({pos:rT(k).pos,fin:rT(k).finis
   if(rAnim.has(k))rQ.set(k,args);else rFly(...args)});
  rPrev=now}
 function rSpot(bd,i){const el=bd.querySelector(`.rt[data-ri="${i}"]`);if(!el)return null;const B=bd.parentElement.getBoundingClientRect(),r=el.getBoundingClientRect();
- const big=Math.max(34,Math.min(84,r.width*.62)),small=Math.max(16,Math.min(30,r.width*.22));
+ const big=Math.max(48,Math.min(118,r.width*.86)),small=Math.max(16,Math.min(30,r.width*.22));
  return{cx:r.left-B.left+r.width/2,cy:r.top-B.top+r.height*.52,by:r.bottom-B.top-small/2-4,big,small,el}}
 function rTf(x,y,s,rot){return`translate(${x}px,${y}px) translate(-50%,-50%) scale(${s}) rotate(${rot||0}deg)`}
 function rFollow(el){if(!el)return;const r=el.getBoundingClientRect(),h=innerHeight;if(r.top<80||r.bottom>h-20)try{el.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}}
@@ -1922,7 +1923,7 @@ function rFly(k,from,to,roll,fin){const bd=$("rBoard"),box=bd.parentElement;cons
  const start=rSpot(bd,from);if(!start)return;const sp=[start,...pts.map(q=>{const s=rSpot(bd,q.i);return s?{...s,hop:q.hop}:null})].filter(Boolean);if(sp.length<2)return;
  rAnim.add(k);bd.querySelectorAll(`.helm[data-tk="${k}"]`).forEach(h=>h.classList.add("rhid"));
  const S=start.big,col=color(tm.color),f=document.createElement("div");f.className="rfly";f.style.cssText=`--c:${col};width:${S}px;height:${S}px;transform:${rTf(start.cx,start.by,start.small/S)}`;
- const hm=document.createElement("i");hm.className="helm";hm.style.cssText=`--c:${col};display:block;width:100%;height:100%`;f.append(hm);
+ const hw=document.createElement("span");hw.className="rhw";const hm=document.createElement("i");hm.className="helm";hm.style.cssText=`--c:${col};display:block;width:100%;height:100%`;hw.append(hm);f.append(hw);
  const tag=document.createElement("span");tag.className="rflytag";tag.textContent=tm.name;f.append(tag);box.append(f);
  const legs=[];
  // rise from the corner slot to full size on the start tile
