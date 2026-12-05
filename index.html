@@ -1880,7 +1880,7 @@ function renderRace(){
 function drawJumps(){const bd=$("rBoard");if(!bd||bd.offsetParent===null)return;
  let sv=bd.querySelector("svg.rjump");if(!sv){sv=document.createElementNS("http://www.w3.org/2000/svg","svg");sv.setAttribute("class","rjump");sv.setAttribute("aria-hidden","true");bd.append(sv)}
  const B=bd.getBoundingClientRect();sv.setAttribute("viewBox",`0 0 ${B.width} ${B.height}`);
- const c=i=>{const el=bd.querySelector(`.rt[data-ri="${i}"]`);if(!el)return null;const r=el.getBoundingClientRect();return{x:r.left-B.left+r.width/2,y:r.top-B.top+r.height/2,w:r.width}};
+ const c=i=>{const el=bd.querySelector(`.rt[data-ri="${i}"]`);if(!el)return null;const r=el.getBoundingClientRect();return{x:r.left-B.left+r.width/2,y:r.top-B.top+r.height/2,w:r.width,h:r.height}};
  let out=`<defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#2e8b3a"/><stop offset="1" stop-color="#8bc34a"/></linearGradient></defs>`;
  race.tiles.forEach((t,i)=>{if(!t.jump)return;const a=c(i),b=c(t.jump-1);if(!a||!b)return;
   const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,px=-uy,py=ux,w=Math.max(6,a.w*.09);
@@ -1889,14 +1889,16 @@ function drawJumps(){const bd=$("rBoard");if(!bd||bd.offsetParent===null)return;
    let rungs="";for(let d=w*1.6;d<LL-w;d+=w*2.4){const x=ax+ux*d,y=ay+uy*d;rungs+=`M${x+px*w} ${y+py*w}L${x-px*w} ${y-py*w}`}
    const rails=`M${ax+px*w} ${ay+py*w}L${bx+px*w} ${by+py*w}M${ax-px*w} ${ay-py*w}L${bx-px*w} ${by-py*w}`;
    out+=`<g stroke-linecap="round"><path d="${rails}${rungs}" stroke="#2a1606" stroke-width="${w*.75}" fill="none"/><path d="${rails}" stroke="#d9a04a" stroke-width="${w*.45}" fill="none"/><path d="${rungs}" stroke="#f2cf74" stroke-width="${w*.4}" fill="none"/></g>`;
-  }else{// snake: head at a, tail at b
+  }else{// snake: head in the bottom-left corner of tile a (clear of the boss icon), tail in the bottom-left corner of tile b
+   const off=q=>({x:q.x-q.w*.36,y:q.y+q.h*.34,w:q.w,h:q.h});const A=off(a),Bb=off(b);
+   return drawSnake(A,Bb)}});
+ sv.innerHTML=out;
+ function drawSnake(a,b){const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,px=-dy/L,py=dx/L,w=Math.max(6,a.w*.09);
    const n=40,amp=Math.min(26,a.w*.22),waves=Math.max(1.5,L/(a.w*1.3));let d="";
    for(let k=0;k<=n;k++){const f=k/n,o=Math.sin(f*Math.PI*2*waves)*amp*(1-f*.6),x=a.x+dx*f+px*o,y=a.y+dy*f+py*o;d+=(k?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}
    out+=`<g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${d}" stroke="#0d2410" stroke-width="${w*1.7}"/><path d="${d}" stroke="url(#sg)" stroke-width="${w*1.2}"/><path d="${d}" stroke="#f5d742" stroke-width="${w*.45}" stroke-dasharray="${w*.4} ${w*1.6}"/></g>`;
-   const hx=a.x,hy=a.y,r=w*1.25;
-   out+=`<g><ellipse cx="${hx}" cy="${hy}" rx="${r*1.25}" ry="${r}" fill="#2e8b3a" stroke="#0d2410" stroke-width="${w*.35}"/><circle cx="${hx-r*.45}" cy="${hy-r*.25}" r="${r*.3}" fill="#fff"/><circle cx="${hx+r*.45}" cy="${hy-r*.25}" r="${r*.3}" fill="#fff"/><circle cx="${hx-r*.45}" cy="${hy-r*.2}" r="${r*.14}" fill="#000"/><circle cx="${hx+r*.45}" cy="${hy-r*.2}" r="${r*.14}" fill="#000"/><path d="M${hx} ${hy+r*.7}l0 ${r*.7}m0 0l-${r*.3} ${r*.35}m${r*.3} -${r*.35}l${r*.3} ${r*.35}" stroke="#e22" stroke-width="${w*.25}" fill="none" stroke-linecap="round"/></g>`;
-  }});
- sv.innerHTML=out}
+   const hx=a.x,hy=a.y,r=w*1.1;
+   out+=`<g><ellipse cx="${hx}" cy="${hy}" rx="${r*1.25}" ry="${r}" fill="#2e8b3a" stroke="#0d2410" stroke-width="${w*.35}"/><circle cx="${hx-r*.45}" cy="${hy-r*.25}" r="${r*.3}" fill="#fff"/><circle cx="${hx+r*.45}" cy="${hy-r*.25}" r="${r*.3}" fill="#fff"/><circle cx="${hx-r*.45}" cy="${hy-r*.2}" r="${r*.14}" fill="#000"/><circle cx="${hx+r*.45}" cy="${hy-r*.2}" r="${r*.14}" fill="#000"/><path d="M${hx} ${hy+r*.7}l0 ${r*.7}m0 0l-${r*.3} ${r*.35}m${r*.3} -${r*.35}l${r*.3} ${r*.35}" stroke="#e22" stroke-width="${w*.25}" fill="none" stroke-linecap="round"/></g>`}}
 const rbRO=new ResizeObserver(()=>drawJumps());rbRO.observe($("rBoard"));
 
 /* ---------- tile race piece animation ---------- */
