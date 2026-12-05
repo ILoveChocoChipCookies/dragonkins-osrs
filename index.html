@@ -1122,17 +1122,17 @@ function cleanWk(d,boss){d=d||{};
  return{title:typeof d.title==="string"?d.title.slice(0,40):"",icon:boss&&ICONS.includes(d.icon)?d.icon:"",start:typeof d.start==="string"?d.start:"",end:typeof d.end==="string"?d.end:"",
   entries:Array.isArray(d.entries)?d.entries.slice(0,100).map(e=>({name:String(e?.name??"").slice(0,24),score:Math.max(0,Math.floor(+e?.score||0))})).filter(e=>e.name):[]}}
 function renderWeek(id){
- const boss=id==="botw", w=wk[id], el=$(id);
+ const boss=id==="botw", cw=womId()&&womState.comps?womState.comps[id]:null, w=cw||wk[id], el=$(id);
  const s=pd(w.start), e=pd(w.end), now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
  let when="Dates not set yet";
  if(s&&e){const left=Math.round((e-today)/864e5);when=`${fd(s)} – ${fd(e)} · `+(today<s?`<b>starts in ${Math.round((s-today)/864e5)} day${Math.round((s-today)/864e5)===1?"":"s"}</b>`:left<0?"<b>finished</b>":left===0?"<b>last day</b>":`<b>${left} day${left===1?"":"s"} left</b>`)}
  const icon=boss&&w.icon?`<img src="icons/${w.icon}.png" alt="">`:!boss&&skIcon(w.title)?skIcon(w.title):`<b>${esc((w.title||"?").slice(0,2))}</b>`;
- const lv=womId()?womState.weeks[id]:null,src=lv||w.entries;
+ const lv=cw?cw.entries:womId()?womState.weeks[id]:null,src=lv||w.entries;
  const rows=[...src].sort((a,b)=>b.score-a.score);
  const unit=boss?"kc":"xp";
- el.innerHTML=`<div class="wkh"><div class="ic">${icon}</div><div><div class="kind">${boss?"Boss of the week":"Skill of the week"}</div><h3>${esc(w.title||"Not chosen yet")}</h3><div class="when">${when}</div></div></div>
- <ol class="rk">${rows.length?rows.map((r,k)=>`<li class="${k<3?"m"+(k+1):""}"><span class="n">${k+1}</span><span class="p">${esc(r.name)}</span><span class="s">${r.score.toLocaleString()}<small>${unit}</small></span></li>`).join(""):`<li class="none">${lv?`No ${boss?"kills":"XP gains"} tracked on Wise Old Man for these dates yet.`:`No scores yet. ${boss?"Kill counts":"XP gains"} appear here once an admin adds them.`}</li>`}</ol>
- <div class="wkf"><span>${rows.length} player${rows.length===1?"":"s"}${lv?`<span class="live" title="Scores update automatically from Wise Old Man">Live from Wise Old Man</span>`:""}</span>${isAdmin?`<span style="display:flex;gap:8px;flex-wrap:wrap">${rows.length?`<button class="btn gold" data-fin="${id}">Finish week</button>`:""}<button class="btn" data-edit="${id}">Edit ${boss?"boss":"skill"} of the week</button></span>`:""}</div>`;
+ el.innerHTML=`<div class="wkh"><div class="ic">${icon}</div><div><div class="kind">${boss?"Boss of the week":"Skill of the week"}</div><h3>${esc(w.title||"Not chosen yet")}</h3>${cw&&cw.name&&cw.name!==w.title?`<div class="when">${esc(cw.name)}</div>`:""}<div class="when">${when}</div></div></div>
+ <ol class="rk">${rows.length?rows.map((r,k)=>`<li class="${k<3?"m"+(k+1):""}"><span class="n">${k+1}</span><span class="p">${esc(r.name)}</span><span class="s">${r.score.toLocaleString()}<small>${unit}</small></span></li>`).join(""):`<li class="none">${cw&&cw.upcoming?"The competition hasn't started yet.":lv?`No ${boss?"kills":"XP gains"} tracked on Wise Old Man for these dates yet.`:`No scores yet. ${boss?"Kill counts":"XP gains"} appear here once an admin adds them.`}</li>`}</ol>
+ <div class="wkf"><span>${rows.length} player${rows.length===1?"":"s"}${lv?`<span class="live" title="Scores update automatically from Wise Old Man">Live from Wise Old Man</span>`:""}</span>${cw?`<a class="btn" href="https://wiseoldman.net/competitions/${cw.id}" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink);display:inline-flex;align-items:center">View on Wise Old Man</a>`:isAdmin?`<span style="display:flex;gap:8px;flex-wrap:wrap">${rows.length?`<button class="btn gold" data-fin="${id}">Finish week</button>`:""}<button class="btn" data-edit="${id}">Edit ${boss?"boss":"skill"} of the week</button></span>`:""}</div>`;
 }
 function renderWeeks(){renderWeek("botw");renderWeek("sotw");if(typeof womLoad==="function")womLoad()}
 const PTS=[10,7,5];const ptsFor=i=>i<3?PTS[i]:1;
@@ -1339,7 +1339,7 @@ var WOM="https://api.wiseoldman.net/v2";
 var WOM_BOSS={b00:["brutus"],b01:["wintertodt"],b02:["tempoross"],b03:["barrows_chests"],b04:["obor"],b05:["bryophyta"],b06:["deranged_archaeologist"],b07:["scurrius"],b08:["shellbane_gryphon"],b10:["amoxliatl"],b11:["the_hueycoatl"],b12:["hespori"],b13:["giant_mole"],b14:["crazy_archaeologist"],b15:["chaos_fanatic"],b16:["kraken"],b17:["sarachnis"],b18:["king_black_dragon"],b19:["zalcano"],b20:["thermonuclear_smoke_devil"],b21:["mimic"],b22:["the_royal_titans"],b23:["lunar_chests"],b24:["mad_angel"],b25:["general_graardor","kreearra","commander_zilyana","kril_tsutsaroth"],b26:["scorpia"],b27:["chaos_elemental"],b28:["vetion","calvarion"],b29:["venenatis","spindel"],b30:["callisto","artio"],b31:["dagannoth_rex","dagannoth_prime","dagannoth_supreme"],b32:["grotesque_guardians"],b33:["skotizo"],b34:["tztok_jad"],b37:["the_gauntlet"],b38:["abyssal_sire"],b39:["cerberus"],b40:["araxxor"],b41:["alchemical_hydra"],b42:["corporeal_beast"],b43:["kalphite_queen"],b44:["commander_zilyana"],b45:["kril_tsutsaroth"],b46:["zulrah"],b47:["vorkath"],b48:["phantom_muspah"],b49:["duke_sucellus"],b50:["maggot_king"],b51:["the_corrupted_gauntlet"],b52:["the_whisperer"],b53:["the_leviathan"],b54:["vardorvis"],b55:["nex"],b56:["yama"],b57:["tombs_of_amascut","tombs_of_amascut_expert"],b58:["chambers_of_xeric","chambers_of_xeric_challenge_mode"],b59:["nightmare","phosanis_nightmare"],b61:["doom_of_mokhaiotl"],b62:["the_fractured_archive"],b63:["theatre_of_blood","theatre_of_blood_hard_mode"],b64:["sol_heredit"],b65:["tzkal_zuk"]};
 function womId(){return cfg.wom||(Number.isInteger(window.DK_WOM)&&window.DK_WOM>0?window.DK_WOM:0)}
 function womMetrics(boss,w){return boss?(WOM_BOSS[w.icon]||[]):(SKILLS.includes(w.title)?[w.title==="Runecraft"?"runecrafting":w.title.toLowerCase()]:[])}
-var womState={ok:null,group:null,gain:[],ach:[],weeks:{botw:null,sotw:null}},womKey="",womBusy=false;
+var womState={ok:null,group:null,gain:[],ach:[],weeks:{botw:null,sotw:null},comps:{botw:null,sotw:null}},womKey="",womBusy=false;
 async function womGet(path,fresh){const k="wom:"+path;
  if(!fresh){try{const c=JSON.parse(sessionStorage.getItem(k)||"null");if(c&&Date.now()-c.t<6e5)return c.d}catch(e){}}
  const r=await fetch(WOM+path,{headers:{Accept:"application/json"}});if(!r.ok)throw new Error(String(r.status));const d=await r.json();
@@ -1351,7 +1351,8 @@ async function womLoad(force){const id=womId();
  if(!id){womState={ok:null,group:null,gain:[],ach:[],weeks:{botw:null,sotw:null}};renderWom();return}
  if(womBusy)return;womBusy=true;
  try{const [g,gain,ach]=await Promise.all([womGet(`/groups/${id}`,force),womGet(`/groups/${id}/gained?metric=overall&period=week`,force),womGet(`/groups/${id}/achievements?limit=10`,force)]);
-  const st={ok:true,group:g,gain:Array.isArray(gain)?gain:[],ach:Array.isArray(ach)?ach:[],weeks:{botw:null,sotw:null}};
+  const st={ok:true,group:g,gain:Array.isArray(gain)?gain:[],ach:Array.isArray(ach)?ach:[],weeks:{botw:null,sotw:null},comps:{botw:null,sotw:null}};
+  try{await womComps(id,st,force)}catch(e){}
   for(const wid of ["botw","sotw"]){const w=wk[wid],ms=womMetrics(wid==="botw",w),sd=womISO(w.start),ed=womISO(w.end,true);
    if(!ms.length||!sd||!ed||new Date(sd)>new Date())continue;
    try{const lists=await Promise.all(ms.map(m=>womGet(`/groups/${id}/gained?metric=${m}&startDate=${encodeURIComponent(sd)}&endDate=${encodeURIComponent(ed)}`,force)));
@@ -1360,12 +1361,41 @@ async function womLoad(force){const id=womId();
   womState=st;
  }catch(e){womState={ok:false,group:null,gain:[],ach:[],weeks:{botw:null,sotw:null}}}
  womBusy=false;renderWom();renderWeek("botw");renderWeek("sotw")}
+
+var WOM_SKILL=Object.fromEntries(SKILLS.map(k=>[k==="Runecraft"?"runecrafting":k.toLowerCase(),k]));
+var WOM_BOSSM=new Set([].concat(...Object.values(WOM_BOSS),["ehb"]));
+function womMetricsOf(c){const m=Array.isArray(c?.metrics)&&c.metrics.length?c.metrics.map(x=>x?.metric||x):[c?.metric];return m.filter(x=>typeof x==="string")}
+function womKind(c){const m=womMetricsOf(c);if(!m.length)return null;if(m.every(x=>x in WOM_SKILL))return"sotw";if(m.every(x=>WOM_BOSSM.has(x)||!(x in WOM_SKILL))&&m.some(x=>WOM_BOSSM.has(x)))return"botw";return null}
+function womNice(m){return m.replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase())}
+function womLabel(c,kind){const m=womMetricsOf(c);
+ if(kind==="sotw")return{title:m.length===1?WOM_SKILL[m[0]]:String(c.title||"Skill of the week").slice(0,40),icon:""};
+ const icons=[...new Set(m.map(x=>Object.keys(WOM_BOSS).find(k=>WOM_BOSS[k].includes(x))).filter(Boolean))];
+ const icon=icons.length===1?icons[0]:"";return{title:icon?NAMES[icon]:m.length===1?womNice(m[0]):String(c.title||"Boss of the week").slice(0,40),icon}}
+function womDay(iso,end){const d=new Date(iso);if(isNaN(d))return"";if(end)d.setTime(d.getTime()-1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function womEntries(det){return(Array.isArray(det?.participations)?det.participations:[]).map(p=>{const ds=Array.isArray(p?.deltas)?p.deltas:[];const d=ds.find(x=>x?.metric==="total")||ds[0];
+ const v=Math.max(0,Math.floor(+(d?.values?.gained??p?.progress?.gained??0)||0));return{name:String(p?.player?.displayName||"").slice(0,24),score:v}}).filter(x=>x.name&&x.score>0)}
+async function womComps(id,st,force){const list=await womGet(`/groups/${id}/competitions?limit=25`,force);const comps=Array.isArray(list)?list:[];const now=Date.now();
+ const auto=[];
+ for(const kind of ["botw","sotw"]){const c=comps.filter(x=>womKind(x)===kind).map(x=>({...x,s:+new Date(x.startsAt),e:+new Date(x.endsAt)}));
+  const live=c.filter(x=>x.s<=now&&now<x.e).sort((a,b)=>a.e-b.e)[0];
+  const past=c.filter(x=>x.e<=now).sort((a,b)=>b.e-a.e);
+  const up=c.filter(x=>x.s>now).sort((a,b)=>a.s-b.s)[0];
+  const pick=live||(past[0]&&now-past[0].e<3*864e5?past[0]:null)||up||past[0];
+  if(pick){const det=pick.s<=now?await womGet(`/competitions/${pick.id}`,force):null;const lb=womLabel(pick,kind);
+   st.comps[kind]={id:pick.id,name:String(pick.title||"").slice(0,60),title:lb.title,icon:lb.icon,start:womDay(pick.startsAt),end:womDay(pick.endsAt,true),entries:det?womEntries(det):[],upcoming:pick.s>now}}
+  for(const x of past.filter(x=>now-x.e<60*864e5).slice(0,4))auto.push({x,kind})}
+ // finished competitions go to the clan hiscores automatically
+ if(!isAdmin)return;const have=new Set(hist.map(h=>h.id)),recs=[];
+ for(const {x,kind} of auto){const hid="wom-"+x.id;if(have.has(hid))continue;
+  try{const det=await womGet(`/competitions/${x.id}`,force),en=womEntries(det);if(!en.length)continue;const lb=womLabel(x,kind);
+   recs.push({id:hid,type:kind,title:lb.title,icon:lb.icon,start:womDay(x.startsAt),end:womDay(x.endsAt,true),entries:en.sort((a,b)=>b.score-a.score).slice(0,100)})}catch(e){}}
+ if(recs.length)await saveHist([...hist,...recs])}
 function womAgo(t){const d=new Date(t);if(isNaN(d))return"";const days=Math.floor((Date.now()-d)/864e5);return days<=0?"today":days===1?"yesterday":days<7?`${days} days ago`:d.toLocaleDateString(undefined,{month:"short",day:"numeric"})}
 function renderWom(){const sec=$("womSec");if(!sec)return;const id=womId(),st=womState;
  sec.hidden=!id&&!isAdmin;$("womAdm").hidden=!isAdmin;$("womOff").hidden=!cfg.wom;
  $("womLink").hidden=!id;if(id)$("womLink").href=`https://wiseoldman.net/groups/${id}`;
  const show=!!id&&st.ok===true;$("womLists").hidden=!show;
- $("womSub").textContent=!id?"Not connected yet. Connect your clan's Wise Old Man group below and Boss and Skill of the week will fill in automatically.":st.ok===null?"Loading from Wise Old Man…":st.ok===false?"Wise Old Man can't be reached from this copy of the site. Live data shows on the GitHub site.":`${st.group?.name||"Group"} · ${st.group?.memberCount??0} members · Boss and Skill of the week scores update automatically`;
+ $("womSub").textContent=!id?"Not connected yet. Connect your clan's Wise Old Man group below and Boss and Skill of the week will fill in automatically.":st.ok===null?"Loading from Wise Old Man…":st.ok===false?"Wise Old Man can't be reached from this copy of the site. Live data shows on the GitHub site.":`${st.group?.name||"Group"} · ${st.group?.memberCount??0} members · Boss and Skill of the week come from your group's Wise Old Man competitions`;
  if(!show)return;
  const g=st.gain.filter(x=>(+x?.data?.gained||0)>0).sort((a,b)=>b.data.gained-a.data.gained).slice(0,10);
  $("womGain").innerHTML=g.length?g.map((x,k)=>`<li><span class="k">${k+1}</span><span class="n">${esc(x.player.displayName)}</span><span class="v">+${Math.floor(x.data.gained).toLocaleString()} xp</span></li>`).join(""):`<li class="none">No XP gained this week yet.</li>`;
