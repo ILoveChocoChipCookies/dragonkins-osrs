@@ -602,6 +602,19 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .sbtns .btn{min-height:48px;font-size:16px}
 .btn.no{background:#8a1f16;border-color:#d8483a;color:#fff}
 .bubble .caret{display:inline-block;width:3px;height:1.05em;margin-left:2px;vertical-align:-2px;background:#b3261a;animation:blink .8s steps(1) infinite}
+.scard{position:relative}
+.sfx{position:absolute;inset:0;z-index:5;display:grid;place-items:center;border-radius:17px;text-align:center;animation:fxin .25s ease-out}
+.sfx.bad{background:radial-gradient(circle,rgba(150,18,10,.86),rgba(60,4,2,.9))}
+.sfx.good{background:radial-gradient(circle,rgba(30,110,40,.82),rgba(8,40,12,.88))}
+.sfx div{display:grid;justify-items:center;gap:6px;padding:20px}
+.sfx .ico{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;font:700 52px/1 'Rubik',sans-serif;color:#fff;border:4px solid #fff;box-shadow:0 0 30px rgba(0,0,0,.5);animation:fxpop .4s cubic-bezier(.3,1.6,.5,1)}
+.sfx.bad .ico{background:#c41d14}.sfx.good .ico{background:#2e9c3a}
+.sfx b{font:700 clamp(28px,4vw,46px)/1.05 'Pixelify Sans',monospace;color:#fff;text-shadow:0 3px 0 #000,0 0 18px rgba(0,0,0,.6)}
+.sfx small{font-size:clamp(16px,1.6vw,20px);font-weight:700;color:#ffe9e2}.sfx.good small{color:#e4ffe6}
+.scard.shake{animation:shake .5s}.scard.glow{box-shadow:0 0 0 3px #3fb94a,0 0 40px rgba(63,185,74,.6)}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(5px)}30%,50%,70%{transform:translateX(-10px)}40%,60%{transform:translateX(10px)}}
+@keyframes fxin{from{opacity:0}to{opacity:1}}@keyframes fxpop{from{transform:scale(.3)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.scard.shake,.sfx,.sfx .ico{animation:none}}
 .bubble .after{transition:opacity .35s}.bubble .after.wait{opacity:0}
 #sMsg{min-height:1.4em;margin:12px 0 0;font-weight:700;color:#8a1f16}
 .stand2 .ps{min-width:3ch;text-align:right}
@@ -620,7 +633,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
   <div class="shead"><h2>Nella Says</h2><p id="sStatus">Pick your name, then do what Nella says.</p></div>
   <nav class="rteams" id="sPlayers" aria-label="Choose your name"></nav>
   <div class="sgrid">
-    <section class="scard"><img class="nella" src="nella-says.png" alt="Nella sitting on a throne of skulls"><div class="bubble" id="sCard"></div></section>
+    <section class="scard" id="sBox"><div class="sfx" id="sFx" role="alert" hidden></div><img class="nella" src="nella-says.png" alt="Nella sitting on a throne of skulls"><div class="bubble" id="sCard"></div></section>
     <aside class="rside">
       <section class="rpanel"><h3>Scores</h3><ol class="rstand stand2" id="sStand"></ol></section>
       <section class="rpanel"><h3>How it works</h3><ul class="rrules">
@@ -1181,7 +1194,11 @@ function renderSays(){const on=says.live,P=says.players;if(sMe>=P.length)sMe=-1;
   $("hsLast").hidden=!all.length;if(all.length)$("hsLast").innerHTML=sLine(all[0],all[0].p.name,all[0].p.color);
   $("hsTop").innerHTML=st.slice(0,3).map((r,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${r.p.color}"></i><span class="nm">${esc(r.p.name)}</span><span class="pt">${r.score}</span></li>`).join("")||`<li style="display:block;color:var(--mute)">Players appear here once an admin adds them.</li>`}
 }
-let sShown="",sTypeTok=0,sTyping=false;
+let sShown="",sTypeTok=0,sTyping=false,sHold=0,sFxT=0;
+function sFx(good,title,sub){const fx=$("sFx"),box=$("sBox");clearTimeout(sFxT);
+ fx.className="sfx "+(good?"good":"bad");fx.innerHTML=`<div><span class="ico">${good?"✓":"✕"}</span><b>${esc(title)}</b><small>${esc(sub)}</small></div>`;fx.hidden=false;
+ box.classList.remove("shake","glow");void box.offsetWidth;box.classList.add(good?"glow":"shake");
+ sHold=Date.now()+(sReduce?0:2200);sFxT=setTimeout(()=>{fx.hidden=true;box.classList.remove("shake","glow")},2200)}
 const sReduce=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}})();
 function sType(card){const tok=++sTypeTok,els=[...card.querySelectorAll("[data-ty]")];sTyping=true;
  const caret=document.createElement("i");caret.className="caret";
@@ -1193,7 +1210,7 @@ function sType(card){const tok=++sTypeTok,els=[...card.querySelectorAll("[data-t
   ci++;el.textContent=txt.slice(0,ci);el.append(caret);
   if(ci>=txt.length){ei++;ci=0;setTimeout(step,ei<els.length?380:150);return}
   const ch=txt[ci-1];setTimeout(step,ch==="…"||ch==="."?260:ch===","?140:22+Math.random()*30)};
- setTimeout(step,250)}
+ setTimeout(step,Math.max(250,sHold-Date.now()))}
 function sSay(m){const p=$("sMsg");if(p)p.textContent=m}
 async function saveSP(i,next){const prev=sp[i];sp[i]=cleanSP(next);renderSays();if(!db)return true;
  try{await db.doc("says/p"+i).set(sp[i]);return true}catch(x){sp[i]=prev;renderSays();sSay(x&&x.code==="invalid_argument"?"You can view Nella Says but not play. Ask an admin for Contributor access.":"That didn't save. Try again.");return false}}
@@ -1205,9 +1222,12 @@ document.addEventListener("click",async e=>{
  if(e.target.closest("[data-sdeal]")){if(!says.live||sMe<0)return;const m=sT(sMe);await saveSP(sMe,{...m,...sDeal(sMe)});return}
  const a=e.target.closest("[data-sa]");
  if(a){if(!says.live||sMe<0||sBusy)return;const m=sT(sMe);if(!m.task)return;sBusy=true;
-  const act=a.dataset.sa,pts=sScoreFor(m,act),nx=sDeal(sMe);
+  const act=a.dataset.sa,pts=sScoreFor(m,act),nx=sDeal(sMe);sHold=Date.now()+(sReduce?0:2200);
   const ok=await saveSP(sMe,{task:nx.task,tp:nx.tp,trap:nx.trap,score:m.score+pts,used:[...m.used,m.task].slice(-80),log:[...m.log,{task:m.task,tp:m.tp,trap:m.trap,act,pts,at:Date.now()}].slice(-40)});
   sBusy=false;
+  if(ok){const right=m.trap?act==="no":act==="do";
+   sFx(right,right?(m.trap?"Correct! Nella didn't say":"Correct!"):(m.trap?"Wrong! Nella didn't say":"Wrong! Nella did say"),
+    right?(m.trap?"You spotted the trick. +1 point":`Task done. +${pts} point${pts>1?"s":""}`):(m.trap?"That was a trick. −2 points":"That was a real order. −1 point"))}
   if(ok)sSay(m.trap?(act==="no"?"Sharp! Nella didn't say. +1":"Nella didn't say! −2"):(act==="do"?`Nice work. +${pts}`:"Nella did say! −1"));
   return}
  const x=e.target.closest("[data-sx]");
