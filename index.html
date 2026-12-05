@@ -36,10 +36,11 @@ button,input,select{font:inherit;color:inherit}
 .tabs a{display:flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:10px;border:2px solid transparent;color:var(--ink);text-decoration:none;font-weight:700;font-size:18px}
 .tabs a{gap:8px}.tabs svg{width:18px;height:18px;fill:currentColor;flex:none;shape-rendering:crispEdges}.tabs .stab svg{fill:#ff6b7d}
 .tabs .dtab svg{shape-rendering:auto;fill:#8a93ff}.tabs .dtab[aria-current] svg{fill:#a3aaff}
+.tabs a[hidden]{display:none!important}
 .tabs a:hover{background:#2a2017}
 .tabs a[aria-current=page]{border-color:var(--gold);background:#3c2d1c;color:var(--gold2)}
 @media(max-width:900px) and (min-width:701px){.tabs a{padding:6px 10px!important;font-size:16px}}
-@media(max-width:700px){.topnav{flex-wrap:wrap;row-gap:6px;padding-bottom:8px}.tabs{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}.tabs a{flex-direction:column;justify-content:center;gap:3px;font-size:11px;line-height:1.1;padding:6px 2px!important;min-height:52px;text-align:center}.tabs svg{width:20px;height:20px}}
+@media(max-width:700px){.topnav{flex-wrap:wrap;row-gap:6px;padding-bottom:8px}.tabs{width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}.tabs a{flex-direction:column;justify-content:center;gap:3px;font-size:11px;line-height:1.1;padding:6px 2px!important;min-height:52px;text-align:center}.tabs svg{width:20px;height:20px}}
 @media(max-width:480px){.brand{font-size:18px}.tabs a{padding:6px 14px}}
 [hidden]{display:none!important}
 #v-home{background:linear-gradient(180deg,rgba(14,10,6,.55),rgba(14,10,6,.78)),url(home-bg3.jpg) center 40%/cover fixed no-repeat,#120e09}
@@ -104,7 +105,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 </style>
 <nav class="topnav" aria-label="Site">
   <a class="brand" href="#home" id="tabHome" aria-label="Dragonkins home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 1 7h2v8h4v-5h2v5h4V7h2L8 1Z"/></svg><span>DRAGONKINS</span></a>
-  <div class="tabs"><a href="#events" id="tabEvents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h2v2h6V1h2v2h2v12H1V3h2zM3 6v7h10V6z"/><path d="M4 7h3v3H4z"/></svg>Events</a><a href="#leaderboards" id="tabLeaderboards"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h8v2h3v3l-1 2h-2.3A4 4 0 0 1 9 10.5V12h2v1h1v2H4v-2h1v-1h2v-1.5A4 4 0 0 1 4.3 8H2L1 6V3h3V1Zm-1 4v1l.4.6H4V5H3Zm9 0v1.6h.6L13 6V5h-1Z"/></svg>Leaderboards</a><a href="#discord" id="tabDiscord" class="dtab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.2a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 11.9 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.6ZM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Discord</a><a href="#support" id="tabSupport" class="stab"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v1h1v1h2V3h1V2h4v1h1v5h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3V9H2V8H1V3h1z"/></svg>Support</a><a href="#about" id="tabAbout"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 0h6v2H5zM3 2h3v3H3zM10 2h3v5h-3zM8 7h3v2H8zM6 8h3v3H6zM6 13h3v3H6z"/></svg>Who are we</a></div>
+  <div class="tabs"><a href="#events" id="tabEvents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h2v2h6V1h2v2h2v12H1V3h2zM3 6v7h10V6z"/><path d="M4 7h3v3H4z"/></svg>Events</a><a href="#leaderboards" id="tabLeaderboards"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h8v2h3v3l-1 2h-2.3A4 4 0 0 1 9 10.5V12h2v1h1v2H4v-2h1v-1h2v-1.5A4 4 0 0 1 4.3 8H2L1 6V3h3V1Zm-1 4v1l.4.6H4V5H3Zm9 0v1.6h.6L13 6V5h-1Z"/></svg>Leaderboards</a><a href="#discord" id="tabDiscord" class="dtab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.2a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 11.9 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.6ZM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Discord</a><a href="#support" id="tabSupport" class="stab"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v1h1v1h2V3h1V2h4v1h1v5h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3V9H2V8H1V3h1z"/></svg>Support</a><a href="#ranks" id="tabRanks" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l2 4 4 .5-3 3 1 4.5-4-2-4 2 1-4.5-3-3L6 4z"/><path d="M3 13h10v3H3z"/></svg>Ranks</a><a href="#about" id="tabAbout"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 0h6v2H5zM3 2h3v3H3zM10 2h3v5h-3zM8 7h3v2H8zM6 8h3v3H6zM6 13h3v3H6z"/></svg>Who are we</a></div>
 </nav>
 
 <div id="v-home">
@@ -644,6 +645,73 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 </div>
 </div>
 
+<div id="v-ranks" hidden>
+<style>
+#v-ranks{min-height:calc(100vh - 66px);background:radial-gradient(ellipse at 50% 0%,rgba(201,162,74,.18),rgba(0,0,0,0) 60%),#120e09}
+.rkw{max-width:1280px;margin:0 auto;padding:clamp(24px,3.5vw,48px) 16px 60px}
+.rkh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.rkh h2{font:700 clamp(30px,4vw,44px)/1.1 'Pixelify Sans',monospace;color:var(--gold);margin:0}
+.rkh .sub{margin:6px 0 0;color:#d9ccb1}
+.rkstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+@media(max-width:760px){.rkstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rkstats button{all:unset;cursor:pointer;background:rgba(36,27,19,.92);border:2px solid #5b4632;border-radius:14px;padding:12px 14px}
+.rkstats button:hover,.rkstats button[aria-pressed=true]{border-color:var(--gold)}
+.rkstats b{display:block;font:700 28px/1 'Pixelify Sans',monospace;color:var(--gold2)}.rkstats span{font-size:14px;color:var(--mute)}
+.rkbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:0 0 12px}
+.rkbar .seg{background:rgba(36,27,19,.92);border-color:#5b4632}
+#rkFind{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid #5b4632;background:#16100b;color:var(--ink);font-size:16px;width:min(100%,260px)}
+.rkauto{display:flex;gap:8px;align-items:center;font-size:14px;color:#d9ccb1;margin:0 0 12px}.rkauto input{width:18px;height:18px}
+.rkbox{background:rgba(30,23,16,.95);border-color:#5b4632;overflow-x:auto}
+.rkt{min-width:980px}.rkt th{background:rgba(255,255,255,.03);border-bottom-color:#5b4632}
+.rkt td{vertical-align:middle}
+.rkt .nm small,.rkt td small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.rkb{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:3px 10px;border-radius:999px;background:var(--rc,#555);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.5);white-space:nowrap}
+.rkb.dark{color:#1d1206;text-shadow:none}
+.rkn{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.rkn .go{background:linear-gradient(#5fd06a,#2f9c3a);border:0;color:#08240c;font-weight:700;border-radius:999px;padding:4px 12px;cursor:pointer;font-size:14px}
+.rkn .near{color:#ffcf6a;font-weight:700;font-size:14px}.rkn .far{color:#d9ccb1;font-size:14px}
+.rktags{display:flex;flex-wrap:wrap;gap:4px}.rktag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#2f4f4d;color:#d8fff9}
+.rktag.hint{background:none;border:1px dashed #8a6a30;color:#e8c36a}.rktag.left{background:#5a1f18;color:#ffd6cc}
+.rkact{display:flex;gap:4px;justify-content:flex-end}.rkact .btn{min-height:34px;padding:2px 10px;font-size:14px}
+.rkguide{margin-top:20px;background:rgba(36,27,19,.92);border:2px solid #5b4632;border-radius:14px;padding:12px 16px}
+.rkguide summary{cursor:pointer;font-weight:700;color:var(--gold2)}
+.rkguide .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}
+.rkguide h4{margin:0 0 6px;color:#fff3d6}.rkguide ul{margin:0;padding-left:18px;font-size:14px;color:#d9ccb1}.rkguide li{margin:3px 0}
+.rkdeny{max-width:640px;margin:60px auto;text-align:center;color:#d9ccb1;font-size:18px}
+#rkDlg .tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:14px;margin:6px 0}
+#rkDlg .tg label{display:flex;gap:6px;align-items:center}#rkDlg .tg input{width:18px;height:18px}
+#rkDlg .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#rkDlg input[type=date],#rkDlg input[type=number]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;border-radius:10px;border:2px solid #5b4632;background:#16100b;color:var(--ink)}
+#rkDlg label.l,#rkEvDlg label.l{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
+#rkEvList{max-height:46vh;overflow:auto;display:grid;gap:4px;margin-top:8px}
+#rkEvList label{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.04);border-radius:8px;padding:6px 10px}
+#rkEvList input{width:18px;height:18px}
+</style>
+<div class="rkw">
+  <div id="rkDeny" class="rkdeny">The rank tracker is for clan admins only.</div>
+  <section id="rkMain" hidden>
+  <div class="rkh"><div><h2>Rank tracker</h2><p class="sub" id="rkStatus">Track events and rank members up.</p></div>
+    <div class="rbtns"><button class="btn gold" type="button" id="rkEvent">Log an event</button><button class="btn" type="button" id="rkAdd">+ Add member</button><button class="btn" type="button" id="rkSync">Sync from Wise Old Man</button><button class="btn" type="button" id="rkExport">Export (.xlsx)</button><button class="btn" type="button" id="rkImport">Import</button><input type="file" id="rkFile" accept=".xlsx,.xls,.csv" hidden></div></div>
+  <div class="rkstats">
+    <button type="button" data-rkf="all"><b id="rkSAll">0</b><span>members</span></button>
+    <button type="button" data-rkf="elig"><b id="rkSElig">0</b><span>eligible for rank up</span></button>
+    <button type="button" data-rkf="near"><b id="rkSNear">0</b><span>1 event away</span></button>
+    <button type="button" data-rkf="templar"><b id="rkSTemp">0</b><span>Templar</span></button>
+    <button type="button" data-rkf="special"><b id="rkSSpec">0</b><span>special, Smiter or staff</span></button>
+  </div>
+  <div class="rkbar">
+    <div class="seg" id="rkSeg"><button type="button" data-rkf="all">All</button><button type="button" data-rkf="elig">Eligible now</button><button type="button" data-rkf="near">1 event away</button><button type="button" data-rkf="templar">Templar</button><button type="button" data-rkf="special">Special ranks</button><button type="button" data-rkf="staff">Staff</button><button type="button" data-rkf="left">Left clan</button></div>
+    <input type="search" id="rkFind" placeholder="Find a member" aria-label="Find a member">
+  </div>
+  <label class="rkauto"><input type="checkbox" id="rkAuto"> Also count Boss and Skill of the week from the clan hiscores as events</label>
+  <div class="hsbox rkbox"><table class="hs rkt"><thead><tr><th>Name</th><th>Joined</th><th class="r">Events</th><th>Current rank</th><th>Next rank</th><th>Tags</th><th></th></tr></thead><tbody id="rkBody"></tbody></table></div>
+  <div class="hsmore"><button class="btn" type="button" id="rkMore" hidden></button></div>
+  <p class="wmsg" id="rkMsg"></p>
+  <details class="rkguide"><summary>Rank guide</summary><div class="cols" id="rkGuide"></div></details>
+  </section>
+</div>
+</div>
+
 <div id="v-says" hidden>
 <nav class="crumb" aria-label="Breadcrumb"><a href="#events">Events</a> › Nella Says</nav>
 <style>
@@ -976,6 +1044,21 @@ input[type=password]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;
 <div id="stList"></div><p id="stErr" style="color:#ff8a7a;font-size:14px;min-height:1.2em;margin:8px 0 0"></p>
 <div class="rbtns" style="justify-content:flex-end"><button class="btn" type="button" id="stCancel">Cancel</button><button class="btn gold" type="submit">Save tasks</button></div></form></dialog>
 <dialog id="sResetDlg"><form method="dialog"><h3>Reset Nella Says?</h3><p>Every player's score and history is cleared and everyone gets a fresh task. This can't be undone.</p><div class="rbtns" style="justify-content:flex-end"><button class="btn" value="no">Cancel</button><button class="btn danger" value="yes">Reset scores</button></div></form></dialog>
+<dialog id="rkDlg"><form id="rkForm"><h3 id="rkDlgT">Member</h3>
+<label class="l" for="rkN">OSRS name</label><input type="text" id="rkN" maxlength="24" required>
+<div class="two"><div><label class="l" for="rkJ">Joined</label><input type="date" id="rkJ"></div><div><label class="l" for="rkE">Events attended (logged)</label><input type="number" id="rkE" min="0" max="999" step="1"></div></div>
+<p id="rkEAuto" style="margin:4px 0 0;font-size:13px;color:var(--mute)"></p>
+<div class="two"><div><label class="l" for="rkC">Current rank</label><select id="rkC"></select></div><div><label class="l" for="rkP">Previous rank</label><select id="rkP"></select></div></div>
+<p style="margin:4px 0 0;font-size:13px;color:var(--mute)">Previous rank is restored when a temporary rank like Smiter ends.</p>
+<label class="l">Verified achievements (special ranks need Templar)</label><div class="tg" id="rkT"></div>
+<label class="l" for="rkX">Note</label><input type="text" id="rkX" maxlength="140">
+<div class="rbtns" style="justify-content:space-between;margin-top:14px"><button class="btn danger" type="button" id="rkDel">Delete</button><span style="display:flex;gap:8px"><button class="btn" type="button" id="rkCancel">Cancel</button><button class="btn gold" type="submit">Save</button></span></div>
+</form></dialog>
+<dialog id="rkEvDlg"><form id="rkEvForm"><h3>Log an event</h3><p style="margin:0;color:var(--mute);font-size:14px">Tick everyone who took part. Each gets 1 event added.</p>
+<label class="l" for="rkEvQ">Find members</label><input type="text" id="rkEvQ" placeholder="Type to filter">
+<div id="rkEvList"></div>
+<div class="rbtns" style="justify-content:space-between;margin-top:12px"><span id="rkEvN" style="color:var(--mute);align-self:center">0 selected</span><span style="display:flex;gap:8px"><button class="btn" type="button" id="rkEvCancel">Cancel</button><button class="btn gold" type="submit">Add 1 event</button></span></div>
+</form></dialog>
 <dialog id="liveDlg"><form method="dialog">
   <h3 id="liveDlgT">Stop the bingo event?</h3><p id="liveDlgP">Stamping will lock, the board keeps its final results, and the event leaves the Home page. You can start it again any time.</p>
   <div class="row"><button class="btn" value="no">Cancel</button><button class="btn gold" value="yes" id="liveDlgOk">Stop event</button></div>
@@ -1132,7 +1215,7 @@ function renderHome(){
  $("sDrops").textContent=[...info.entries()].filter(([k,v])=>v.drop&&marks.has(k)).length;
  $("top3").innerHTML=rows.slice(0,3).map((r,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${color(r.t.color)}"></i><span class="nm">${esc(r.t.name)}</span><span class="pt">${fmt(r.pts)}</span></li>`).join("");
 }
-const VIEWS={home:"Dragonkins OSRS",race:"Tile Race · Events · Dragonkins OSRS",says:"Nella Says · Events · Dragonkins OSRS",support:"Support the clan · Dragonkins OSRS",about:"Who are we · Dragonkins OSRS",events:"Events · Dragonkins OSRS",bingo:"Bingo · Events · Dragonkins OSRS",leaderboards:"Clan hiscores · Dragonkins OSRS",discord:"Discord · Dragonkins OSRS"};
+const VIEWS={home:"Dragonkins OSRS",ranks:"Rank tracker · Dragonkins OSRS",race:"Tile Race · Events · Dragonkins OSRS",says:"Nella Says · Events · Dragonkins OSRS",support:"Support the clan · Dragonkins OSRS",about:"Who are we · Dragonkins OSRS",events:"Events · Dragonkins OSRS",bingo:"Bingo · Events · Dragonkins OSRS",leaderboards:"Clan hiscores · Dragonkins OSRS",discord:"Discord · Dragonkins OSRS"};
 const SKILLS=["Attack","Strength","Defence","Ranged","Prayer","Magic","Runecraft","Construction","Hitpoints","Agility","Herblore","Thieving","Crafting","Fletching","Slayer","Hunter","Mining","Smithing","Fishing","Cooking","Firemaking","Woodcutting","Farming","Sailing"];
 const skIcon=t=>SKILLS.includes(t)?`<img class="sk" src="skills/${t.toLowerCase()}.png" alt="">`:"";
 let wk={botw:cleanWk(null,true),sotw:cleanWk(null,false)};
@@ -1387,7 +1470,7 @@ async function womLoad(force){const id=womId();
     st.weeks[wid]=[...tot].map(([name,score])=>({name,score}))}catch(e){}}
   womState=st;
  }catch(e){womState={ok:false,group:null,gain:[],ach:[],weeks:{botw:null,sotw:null}}}
- womBusy=false;if(womState.ok)womAt=Date.now();renderWom();renderWeek("botw");renderWeek("sotw")}
+ womBusy=false;if(womState.ok)womAt=Date.now();renderWom();renderWeek("botw");renderWeek("sotw");renderRanks()}
 var womAt=0;
 async function womUpdate(){const b=$("womUpd");if(b.disabled)return;b.disabled=true;b.textContent="Updating…";$("womUpdTxt").textContent="Getting the latest from Wise Old Man…";
  womKey="";await womLoad(true);
@@ -1461,11 +1544,133 @@ $("womAdm").addEventListener("submit",async e=>{e.preventDefault();if(!adminOnly
 $("womRes").addEventListener("click",e=>{const b=e.target.closest("[data-womid]");if(!b||!adminOnly())return;const next=structuredClone(cfg);next.wom=+b.dataset.womid;$("womRes").innerHTML="";womMsg("Connected.");saveCfg(next);womLoad(true)});
 $("womOff").addEventListener("click",()=>{if(!adminOnly())return;const next=structuredClone(cfg);next.wom=0;womMsg("Disconnected.");saveCfg(next);womLoad(true)});
 setInterval(()=>{if(womId()&&!document.hidden)womLoad(true)},6e5);
+/* ---------- Rank tracker ---------- */
+var RK_LADDER=[["guest","Guest",null,"#6b6b6b"],["gnome_child","Gnome Child",0,"#5c9e3f"],["recruit","Recruit",1,"#b9a24a"],["sergeant","Sergeant",3,"#8d8f96"],["sapphire","Sapphire",5,"#2f6fd6"],["ruby","Ruby",7,"#c0392b"],["dragonstone","Dragonstone",9,"#9a4bd6"],["onyx","Onyx",11,"#2b2b2b"],["dragon","Dragon",15,"#d6502e"],["templar","Templar",20,"#e3c35a"]];
+var RK_SPECIAL=[["achiever","Achiever","All Achievement Diaries / Achievement Cape"],["blood","Blood","OG member, joined on or before 1 May 2025"],["crusader","Crusader","250+ total raids, 25+ kc in each raid"],["defiler","Defiler","Completed both Colosseum and Inferno"],["infantry","Infantry","Master Combat Achievements or higher"],["maxed","Maxed","Max stats"],["merchant","Merchant","750+ collection logs"],["oak","Oak","Teaches and carries others; approved by admins"],["paladin","Paladin","126 Combat"],["quester","Quester","Quest cape"],["sniper","Sniper","Fortis Colosseum completion"],["tzkal","TzKal","Inferno completion"]];
+var RK_STAFF=[["owner","Gold Key","Owner","#e8b923"],["deputy_owner","Silver Key","Deputy Owner","#c9ccd4"],["general","General","Senior Administrator","#f0c44a"],["captain","Captain","Administrator","#b8bcc6"]];
+var RK_BLOOD_BY="2025-05-01";
+var RK={};RK_LADDER.forEach(([k,l,r,c],i)=>RK[k]={k,l,req:r,c,kind:"ladder",i});RK_SPECIAL.forEach(([k,l,d])=>RK[k]={k,l,d,c:"#2f7f7a",kind:"special"});RK.smiter={k:"smiter",l:"Smiter",c:"#ff7a1a",kind:"champ",d:"Current clan champion of the last bingo or big event"};RK_STAFF.forEach(([k,l,d,c])=>RK[k]={k,l,d,c,kind:"staff"});
+var rkData={members:[],auto:true},rkFilter="all",rkAll=false,rkEditIdx=-1,rkSynced=false;
+var rkNorm=n=>String(n||"").toLowerCase().replace(/[\s_\-]+/g," ").trim();
+function rkClean(d){d=d&&typeof d==="object"?d:{};const seen=new Set();
+ const members=(Array.isArray(d.members)?d.members:[]).slice(0,1000).map(m=>({n:String(m?.n??"").trim().slice(0,24),j:/^\d{4}-\d{2}-\d{2}$/.test(m?.j)?m.j:"",e:Math.max(0,Math.min(999,Math.floor(+m?.e||0))),c:RK[m?.c]?m.c:"",p:RK[m?.p]?m.p:"",t:Array.isArray(m?.t)?[...new Set(m.t.filter(k=>RK[k]?.kind==="special"))]:[],x:String(m?.x??"").slice(0,140)})).filter(m=>{const k=rkNorm(m.n);if(!k||seen.has(k))return false;seen.add(k);return true});
+ return{members,auto:d.auto!==false}}
+function rkWom(){const ms=womState?.ok&&Array.isArray(womState.group?.memberships)?womState.group.memberships:null;if(!ms)return null;const m=new Map();for(const x of ms){const n=x?.player?.displayName;if(n)m.set(rkNorm(n),{name:n,role:String(x.role||""),joined:String(x.createdAt||"").slice(0,10)})}return m}
+function rkAutoEvents(name){if(!rkData.auto)return 0;const k=rkNorm(name);let n=0;for(const w of hist)if(w.entries.some(e=>rkNorm(e.name)===k))n++;return n}
+function rkInfo(m,wom){const w=wom?wom.get(rkNorm(m.n)):null,role=w&&RK[w.role]?w.role:"";const cur=m.c||role||"guest",auto=rkAutoEvents(m.n),ev=m.e+auto,r=RK[cur];
+ let elig=null,next=null,need=0;
+ if(r.kind==="ladder"){let best=null;for(const [k,,req] of RK_LADDER)if(req!==null&&ev>=req)best=k;if(best&&RK[best].i>r.i)elig=best;
+  const nx=RK_LADDER.find(([k,,req])=>req!==null&&RK[k].i>r.i&&!(elig&&RK[k].i<=RK[elig].i));if(nx){next=nx[0];need=nx[2]-ev}}
+ const templarPlus=cur==="templar"||r.kind==="special";
+ const claim=templarPlus?m.t.filter(k=>k!==cur):[];
+ const bloodHint=templarPlus&&cur!=="blood"&&m.j&&m.j<=RK_BLOOD_BY&&!m.t.includes("blood");
+ return{cur,role,auto,ev,elig,next,need,claim,bloodHint,left:!!wom&&!w,inGame:role&&m.c&&m.c!==role?role:""}}
+function rkBadge(k){const r=RK[k]||RK.guest;const dark=["templar","general","owner","deputy_owner","captain","recruit"].includes(k);return`<span class="rkb${dark?" dark":""}" style="--rc:${r.c}">${esc(r.l)}</span>`}
+function rkDate(d){if(!d)return"";const x=new Date(d+"T00:00");return isNaN(x)?d:x.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}
+function rkSince(d){if(!d)return"";const x=new Date(d+"T00:00"),mo=Math.floor((Date.now()-x)/(30.44*864e5));return mo<1?"new":mo<12?`${mo} mo`:`${Math.floor(mo/12)} yr ${mo%12} mo`}
+function rkMatch(f,i){return f==="all"?true:f==="elig"?!!i.elig:f==="near"?!i.elig&&i.need===1:f==="templar"?i.cur==="templar":f==="special"?["special","champ","staff"].includes(RK[i.cur].kind):f==="staff"?RK[i.cur].kind==="staff":f==="left"?i.left:true}
+function renderRanks(){if(!$("v-ranks"))return;$("tabRanks").hidden=!isAdmin;$("rkDeny").hidden=isAdmin;$("rkMain").hidden=!isAdmin;if(!isAdmin)return;
+ const wom=rkWom(),rows=rkData.members.map((m,i)=>({m,i,info:rkInfo(m,wom)}));
+ const cnt=f=>rows.filter(r=>rkMatch(f,r.info)).length;
+ $("rkSAll").textContent=cnt("all");$("rkSElig").textContent=cnt("elig");$("rkSNear").textContent=cnt("near");$("rkSTemp").textContent=cnt("templar");$("rkSSpec").textContent=cnt("special");
+ document.querySelectorAll("[data-rkf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.rkf===rkFilter));
+ $("rkAuto").checked=rkData.auto;
+ $("rkStatus").textContent=`${rkData.members.length} member${rkData.members.length===1?"":"s"} tracked`+(wom?` · in-game ranks from Wise Old Man (${wom.size} in the group)`:womId()?" · Wise Old Man not reachable here, so in-game ranks aren't shown":"");
+ const q=rkNorm($("rkFind").value);
+ let list=rows.filter(r=>q?rkNorm(r.m.n).includes(q):rkMatch(rkFilter,r.info));
+ const ord=r=>r.info.elig?0:r.info.need===1?1:2;
+ list.sort((a,b)=>ord(a)-ord(b)||b.info.ev-a.info.ev||a.m.n.localeCompare(b.m.n));
+ const lim=rkAll||q?1000:50;$("rkMore").hidden=list.length<=50||!!q;$("rkMore").textContent=rkAll?"Show fewer":`See more (${list.length-50} more)`;
+ $("rkBody").innerHTML=list.length?list.slice(0,lim).map(({m,i,info})=>{const r=RK[info.cur];
+  let nx="";
+  if(r.kind==="champ")nx=`<div class="rkn"><span class="far">Champion. Returns to ${m.p?esc(RK[m.p].l):"their old rank"} after the next event</span><button class="go" type="button" data-rkend="${i}">End Smiter</button></div>`;
+  else if(r.kind==="staff")nx=`<span class="far">Staff</span>`;
+  else if(info.elig)nx=`<div class="rkn"><button class="go" type="button" data-rkup="${i}" title="Rank up to ${esc(RK[info.elig].l)}">Rank up → ${esc(RK[info.elig].l)}</button></div>`;
+  else if(info.next)nx=`<div class="rkn"><span class="${info.need===1?"near":"far"}">${esc(RK[info.next].l)} · ${info.need} more event${info.need===1?"":"s"}</span></div>`;
+  else nx=`<div class="rkn"><span class="far">${info.claim.length?"Can claim: "+info.claim.map(k=>esc(RK[k].l)).join(", "):"Max rank. Special ranks unlock with verified achievements"}</span></div>`;
+  const tags=[...m.t.map(k=>`<span class="rktag" title="${esc(RK[k].d)}">${esc(RK[k].l)}</span>`),info.bloodHint?`<span class="rktag hint" title="Joined on or before 1 May 2025">Blood eligible</span>`:"",info.left?`<span class="rktag left">Not in WOM group</span>`:""].join("");
+  return`<tr><td class="nm">${esc(m.n)}${m.x?`<small>${esc(m.x)}</small>`:""}${info.inGame?`<small>In game: ${esc(RK[info.inGame].l)}</small>`:""}</td><td>${m.j?esc(rkDate(m.j)):"<small>not set</small>"}${m.j?`<small>${rkSince(m.j)}</small>`:""}</td><td class="r"><b>${info.ev}</b>${info.auto?`<small>${m.e} logged + ${info.auto} BOTW/SOTW</small>`:""}</td><td>${rkBadge(info.cur)}${m.p&&r.kind==="champ"?"":m.p?`<small>was ${esc(RK[m.p].l)}</small>`:""}</td><td>${nx}</td><td><div class="rktags">${tags}</div></td><td><div class="rkact"><button class="btn" type="button" data-rkplus="${i}" title="Add 1 event">+1</button><button class="btn" type="button" data-rked="${i}">Edit</button></div></td></tr>`}).join(""):`<tr class="none"><td colspan="7">${rkData.members.length?"No members match this filter.":"No members yet. Press Sync from Wise Old Man, Import your backup, or + Add member."}</td></tr>`;
+ if(!rkSynced&&wom&&isAdmin){rkSynced=true;rkSync(true)}}
+function rkSay(m){$("rkMsg").textContent=m}
+async function rkSave(next,msg){const prev=rkData;rkData=rkClean(next);renderRanks();if(msg)rkSay(msg);if(!db)return true;
+ try{await db.doc("board/ranks").set(rkData);return true}catch(x){rkData=prev;renderRanks();rkSay("Only admins can change the rank tracker.");return false}}
+function rkSync(quiet){const wom=rkWom();if(!wom){if(!quiet)rkSay("Wise Old Man isn't reachable here. Use the GitHub site to sync.");return}
+ const have=new Set(rkData.members.map(m=>rkNorm(m.n))),add=[];
+ for(const [k,w] of wom)if(!have.has(k))add.push({n:w.name,j:w.joined,e:0,c:"",p:"",t:[],x:""});
+ const fill=rkData.members.map(m=>{const w=wom.get(rkNorm(m.n));return w&&!m.j&&w.joined?{...m,j:w.joined}:m});
+ if(add.length||fill.some((m,i)=>m!==rkData.members[i]))rkSave({...rkData,members:[...fill,...add]},add.length?`Added ${add.length} new member${add.length===1?"":"s"} from Wise Old Man.`:"Filled in join dates from Wise Old Man.");
+ else if(!quiet)rkSay("Everyone in the Wise Old Man group is already on the tracker.")}
+function rkSetM(i,patch,msg){const ms=rkData.members.slice();ms[i]={...ms[i],...patch};return rkSave({...rkData,members:ms},msg)}
+document.addEventListener("click",e=>{const t=e.target;let b;
+ if((b=t.closest("[data-rkf]"))){rkFilter=b.dataset.rkf;rkAll=false;$("rkFind").value="";renderRanks();return}
+ if((b=t.closest("[data-rkplus]"))){if(!adminOnly())return;const i=+b.dataset.rkplus,m=rkData.members[i];rkSetM(i,{e:m.e+1},`${m.n}: +1 event.`);return}
+ if((b=t.closest("[data-rkup]"))){if(!adminOnly())return;const i=+b.dataset.rkup,m=rkData.members[i],info=rkInfo(m,rkWom());if(!info.elig)return;rkSetM(i,{p:info.cur,c:info.elig},`${m.n} ranked up to ${RK[info.elig].l}. Remember to change it in game too.`);return}
+ if((b=t.closest("[data-rkend]"))){if(!adminOnly())return;const i=+b.dataset.rkend,m=rkData.members[i];rkSetM(i,{c:m.p||"",p:""},`Smiter ended for ${m.n}.`);return}
+ if((b=t.closest("[data-rked]"))){if(!adminOnly())return;rkOpen(+b.dataset.rked);return}
+});
+$("rkFind").addEventListener("input",renderRanks);
+$("rkMore").addEventListener("click",()=>{rkAll=!rkAll;renderRanks()});
+$("rkAuto").addEventListener("change",()=>{if(!adminOnly())return;rkSave({...rkData,auto:$("rkAuto").checked},$("rkAuto").checked?"Boss and Skill of the week now count as events.":"Only logged events count now.")});
+$("rkSync").addEventListener("click",()=>{if(!adminOnly())return;rkSync(false)});
+function rkOptions(sel,cur,blank){const g=(lab,arr)=>`<optgroup label="${lab}">${arr.map(k=>`<option value="${k}"${k===cur?" selected":""}>${esc(RK[k].l)}${RK[k].req!=null?` (${RK[k].req} events)`:RK[k].d&&RK[k].kind==="staff"?` (${esc(RK[k].d)})`:""}</option>`).join("")}</optgroup>`;
+ sel.innerHTML=`<option value=""${!cur?" selected":""}>${blank}</option>`+g("Event ranks",RK_LADDER.map(x=>x[0]))+g("Special ranks (Templar+)",RK_SPECIAL.map(x=>x[0]))+g("Champion",["smiter"])+g("Staff",RK_STAFF.map(x=>x[0]))}
+function rkOpen(i){rkEditIdx=i;const m=i>=0?rkData.members[i]:{n:"",j:new Date().toISOString().slice(0,10),e:0,c:"",p:"",t:[],x:""};const wom=rkWom(),info=i>=0?rkInfo(m,wom):null;
+ $("rkDlgT").textContent=i>=0?`Edit ${m.n}`:"Add member";$("rkN").value=m.n;$("rkJ").value=m.j;$("rkE").value=m.e;$("rkX").value=m.x;
+ $("rkEAuto").textContent=info&&info.auto?`Plus ${info.auto} from Boss/Skill of the week on the clan hiscores = ${info.ev} total.`:"";
+ rkOptions($("rkC"),m.c,info&&info.role?`In-game rank from Wise Old Man (${RK[info.role].l})`:"Not set (Guest)");rkOptions($("rkP"),m.p,"None");
+ $("rkT").innerHTML=RK_SPECIAL.map(([k,l,d])=>`<label title="${esc(d)}"><input type="checkbox" value="${k}"${m.t.includes(k)?" checked":""}>${esc(l)}</label>`).join("");
+ $("rkDel").hidden=i<0;$("rkDlg").showModal();$("rkN").focus()}
+$("rkAdd").addEventListener("click",()=>{if(!adminOnly())return;rkOpen(-1)});
+$("rkCancel").addEventListener("click",()=>$("rkDlg").close());
+$("rkDel").addEventListener("click",()=>{const i=rkEditIdx,m=rkData.members[i];if(!m||!adminOnly())return;$("rkDlg").close();rkSave({...rkData,members:rkData.members.filter((_,k)=>k!==i)},`Removed ${m.n} from the tracker.`)});
+$("rkForm").addEventListener("submit",e=>{e.preventDefault();if(!adminOnly())return;const i=rkEditIdx;
+ const m={n:$("rkN").value.trim(),j:$("rkJ").value,e:+$("rkE").value||0,c:$("rkC").value,p:$("rkP").value,t:[...$("rkT").querySelectorAll("input:checked")].map(x=>x.value),x:$("rkX").value.trim()};
+ if(!m.n)return;const dup=rkData.members.findIndex((x,k)=>k!==i&&rkNorm(x.n)===rkNorm(m.n));if(dup>=0){rkSay(`${m.n} is already on the tracker.`);return}
+ const old=i>=0?rkData.members[i]:null;if(old&&m.c==="smiter"&&old.c!=="smiter"&&!m.p)m.p=old.c||rkInfo(old,rkWom()).cur;
+ $("rkDlg").close();const ms=rkData.members.slice();if(i>=0)ms[i]=m;else ms.push(m);rkSave({...rkData,members:ms},`Saved ${m.n}.`)});
+// log an event
+function rkEvRender(){const q=rkNorm($("rkEvQ").value);const sel=new Set([...$("rkEvList").querySelectorAll("input:checked")].map(x=>x.value));
+ $("rkEvList").innerHTML=rkData.members.map((m,i)=>({m,i})).filter(({m})=>!q||rkNorm(m.n).includes(q)||sel.has(rkNorm(m.n))).sort((a,b)=>a.m.n.localeCompare(b.m.n)).map(({m})=>`<label><input type="checkbox" value="${esc(rkNorm(m.n))}"${sel.has(rkNorm(m.n))?" checked":""}>${esc(m.n)}</label>`).join("")||`<p style="color:var(--mute)">No members found.</p>`;rkEvCount()}
+function rkEvCount(){const n=$("rkEvList").querySelectorAll("input:checked").length;$("rkEvN").textContent=`${n} selected`}
+$("rkEvent").addEventListener("click",()=>{if(!adminOnly())return;$("rkEvQ").value="";$("rkEvList").innerHTML="";rkEvRender();$("rkEvDlg").showModal()});
+$("rkEvQ").addEventListener("input",rkEvRender);$("rkEvList").addEventListener("change",rkEvCount);
+$("rkEvCancel").addEventListener("click",()=>$("rkEvDlg").close());
+$("rkEvForm").addEventListener("submit",e=>{e.preventDefault();if(!adminOnly())return;const sel=new Set([...$("rkEvList").querySelectorAll("input:checked")].map(x=>x.value));if(!sel.size)return;
+ $("rkEvDlg").close();rkSave({...rkData,members:rkData.members.map(m=>sel.has(rkNorm(m.n))?{...m,e:m.e+1}:m)},`Added 1 event to ${sel.size} member${sel.size===1?"":"s"}.`)});
+// excel export / import
+function rkXLSX(){return window.XLSX?Promise.resolve(window.XLSX):new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=()=>window.XLSX?ok(window.XLSX):no();s.onerror=no;document.head.appendChild(s)})}
+function rkFmtD(d){if(!d)return"";const x=new Date(d+"T00:00");return isNaN(x)?d:`${x.getDate()}-${x.toLocaleString("en",{month:"short"})}-${x.getFullYear()}`}
+function rkRows(){const wom=rkWom();return rkData.members.map(m=>{const i=rkInfo(m,wom);return{"Name":m.n,"Joined":rkFmtD(m.j),"Events (logged)":m.e,"Events (BOTW/SOTW)":i.auto,"Events (total)":i.ev,"Previous Rank":m.p?RK[m.p].l:"","Current Rank":RK[i.cur].l,"Next Rank":i.elig?`Eligible: ${RK[i.elig].l}`:i.next?`${RK[i.next].l} (${i.need} more)`:"","Tags":m.t.map(k=>RK[k].l).join(", "),"Note":m.x}})}
+$("rkExport").addEventListener("click",async()=>{if(!adminOnly())return;const rows=rkRows(),name=`Dragonkins ranks ${new Date().toISOString().slice(0,10)}`;
+ try{const X=await rkXLSX();const ws=X.utils.json_to_sheet(rows),wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,"Members");X.writeFile(wb,name+".xlsx");rkSay("Exported the tracker as an Excel file.")}
+ catch(e){const cols=Object.keys(rows[0]||{Name:""}),csv=[cols.join(","),...rows.map(r=>cols.map(c=>`"${String(r[c]).replace(/"/g,'""')}"`).join(","))].join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=name+".csv";a.click();rkSay("Excel isn't available here, so it was exported as a CSV file (opens in Excel).")}});
+$("rkImport").addEventListener("click",()=>{if(adminOnly())$("rkFile").click()});
+function rkKey(label){const l=rkNorm(label).replace(/\(.*?\)/g,"").trim();if(!l)return"";for(const k in RK){if(rkNorm(RK[k].l)===l||rkNorm(k)===l)return k}const alias={"gold key":"owner","silver key":"deputy_owner","owner":"owner","deputy owner":"deputy_owner","general":"general","captain":"captain","senior administrator":"general","administrator":"captain"};return alias[l]||""}
+function rkParseDate(v){if(v==null||v==="")return"";if(typeof v==="number"){const d=new Date(Math.round((v-25569)*864e5));return d.toISOString().slice(0,10)}
+ const s=String(v).trim(),m=/^(\d{1,2})[-\s\/]([A-Za-z]{3,})[-\s\/](\d{2,4})$/.exec(s);if(m){const mo=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].indexOf(m[2].slice(0,3).toLowerCase());if(mo>=0){const y=+m[3]<100?2000+ +m[3]:+m[3];return`${y}-${String(mo+1).padStart(2,"0")}-${String(+m[1]).padStart(2,"0")}`}}
+ const d=new Date(s);return isNaN(d)?"":`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function rkCSV(text){const out=[];let row=[],f="",q=false;for(let i=0;i<text.length;i++){const ch=text[i];if(q){if(ch==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===","){row.push(f);f=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&text[i+1]==="\n")i++;row.push(f);out.push(row);row=[];f=""}else f+=ch}if(f||row.length){row.push(f);out.push(row)}
+ const h=out.shift()||[];return out.filter(r=>r.some(x=>x)).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??""])))}
+$("rkFile").addEventListener("change",async()=>{const f=$("rkFile").files[0];$("rkFile").value="";if(!f||!adminOnly())return;
+ let rows=[];try{if(/\.csv$/i.test(f.name))rows=rkCSV(await f.text());else{const X=await rkXLSX(),wb=X.read(await f.arrayBuffer(),{type:"array"});rows=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""})}}
+ catch(e){rkSay("Couldn't read that file. Excel import needs the GitHub site; you can also save it as CSV and import that.");return}
+ const pick=(r,...names)=>{for(const k in r){const n=rkNorm(k);if(names.some(x=>n===x||n.startsWith(x)))return r[k]}return""};
+ const ms=rkData.members.slice(),idx=new Map(ms.map((m,i)=>[rkNorm(m.n),i]));let added=0,updated=0;
+ for(const r of rows){const n=String(pick(r,"osrs name","name","player","rsn")).trim().slice(0,24);if(!n)continue;
+  const ev=pick(r,"events attended","events (logged)","events"),cur=rkKey(pick(r,"current rank","rank")),prev=rkKey(pick(r,"previous rank")),tags=String(pick(r,"tags","achievement tags")).split(/[,;]/).map(rkKey).filter(k=>RK[k]?.kind==="special");
+  const m={n,j:rkParseDate(pick(r,"joined","join date","date joined")),e:Math.max(0,Math.floor(+ev||0)),c:cur,p:prev,t:tags,x:String(pick(r,"note","notes")).slice(0,140)};
+  const k=rkNorm(n);if(idx.has(k)){ms[idx.get(k)]={...ms[idx.get(k)],...m};updated++}else{idx.set(k,ms.length);ms.push(m);added++}}
+ if(!added&&!updated){rkSay("No members found in that file. It needs a Name column.");return}
+ rkSave({...rkData,members:ms},`Imported ${added} new and updated ${updated} member${updated===1?"":"s"}.`)});
+function rkGuide(){const li=(k)=>`<li><b>${esc(RK[k].l)}</b>: ${RK[k].kind==="ladder"?(RK[k].req==null?"Guest":`${RK[k].req} event${RK[k].req===1?"":"s"}`):esc(RK[k].d)}</li>`;
+ $("rkGuide").innerHTML=`<div><h4>Event ranks</h4><ul>${RK_LADDER.map(x=>li(x[0])).join("")}</ul></div><div><h4>Special ranks (Templar, verified by an admin)</h4><ul>${RK_SPECIAL.map(x=>li(x[0])).join("")}</ul></div><div><h4>Champion and staff</h4><ul>${li("smiter")}<li>Overrides any other rank until the next big event's winners.</li>${RK_STAFF.map(x=>li(x[0])).join("")}</ul></div>`}
+rkGuide();
 function route(){
  let v=location.hash.slice(1);if(!VIEWS[v])v="home";
  const tabOf=k=>k==="bingo"||k==="race"||k==="says"?"events":k;
  for(const k in VIEWS)$("v-"+k).hidden=k!==v;
- for(const k of ["home","about","events","leaderboards","discord","support"]){const t=$("tab"+k[0].toUpperCase()+k.slice(1));if(k===tabOf(v))t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")}
+ for(const k of ["home","about","events","leaderboards","discord","support","ranks"]){const t=$("tab"+k[0].toUpperCase()+k.slice(1));if(k===tabOf(v))t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")}
  document.title=VIEWS[v];window.scrollTo(0,0);
 }
 const DCRE=/^https:\/\/(discord\.gg|(www\.)?discord\.com\/invite)\/[A-Za-z0-9-]{2,40}\/?$/;
@@ -1745,11 +1950,12 @@ route();render();
 (async()=>{
  const timer=setTimeout(()=>{if(!live)$("status").textContent="The shared board can't be reached yet. You can still practise here."},10000);
  (async()=>{try{const u=window.claude&&await window.claude.use("user");isAdmin=!!(u&&await u.canEdit())}catch(e){isAdmin=false}
-  $("tools").hidden=!isAdmin;$("adminNote").hidden=isAdmin;$("dcAdmin").hidden=!isAdmin;if(isAdmin)$("dcIn").value=cfg.discord||"";renderWeeks();renderStaff();renderEvents();renderLive();renderAbout();renderHiscores();renderRace();renderSays();renderWom();if(isAdmin){womKey="";womLoad()}if(!isAdmin&&editing){editing=false;render()}})();
+  $("tools").hidden=!isAdmin;$("adminNote").hidden=isAdmin;$("dcAdmin").hidden=!isAdmin;if(isAdmin)$("dcIn").value=cfg.discord||"";renderWeeks();renderStaff();renderEvents();renderLive();renderAbout();renderHiscores();renderRace();renderSays();renderWom();renderRanks();if(isAdmin){womKey="";womLoad()}if(!isAdmin&&editing){editing=false;render()}})();
  try{db=window.claude&&await window.claude.use("db")}catch(e){db=null}
  if(!db){clearTimeout(timer);$("status").innerHTML="<b>Practice mode</b> · stamps aren't shared here. Open the shared link to play with your clan.";return}
  db.doc("board/race").onSnapshot(s=>{race=cleanRace(s.exists?s.data():null);renderRace();renderLive()},()=>{});
  db.collection("race").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^t(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanRTeam(d.data())}rteams=n;renderRace()},()=>{});
+ db.doc("board/ranks").onSnapshot(s=>{rkData=rkClean(s.exists?s.data():null);renderRanks()},()=>{});
  db.doc("board/says").onSnapshot(s=>{says=cleanSays(s.exists?s.data():null);renderSays();renderLive()},()=>{});
  db.collection("says").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^p(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanSP(d.data())}sp=n;renderSays()},()=>{});
  db.doc("board/history").onSnapshot(s=>{const d=s.exists?s.data():null;hist=cleanHist(d);histSkip=new Set(Array.isArray(d?.skip)?d.skip.map(String).filter(x=>/^wom-\d+$/.test(x)).slice(-500):[]);renderHiscores()},()=>{});
