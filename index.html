@@ -704,7 +704,6 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
     <div class="seg" id="rkSeg"><button type="button" data-rkf="all">All</button><button type="button" data-rkf="elig">Eligible now</button><button type="button" data-rkf="near">1 event away</button><button type="button" data-rkf="templar">Templar</button><button type="button" data-rkf="special">Special ranks</button><button type="button" data-rkf="staff">Staff</button><button type="button" data-rkf="left">Left clan</button></div>
     <input type="search" id="rkFind" placeholder="Find a member" aria-label="Find a member">
   </div>
-  <label class="rkauto"><input type="checkbox" id="rkAuto"> Also count Boss and Skill of the week from the clan hiscores as events</label>
   <div class="hsbox rkbox"><table class="hs rkt"><thead><tr><th>Name</th><th>Joined</th><th class="r">Events</th><th>Current rank</th><th>Next rank</th><th>Tags</th><th></th></tr></thead><tbody id="rkBody"></tbody></table></div>
   <div class="hsmore"><button class="btn" type="button" id="rkMore" hidden></button></div>
   <p class="wmsg" id="rkMsg"></p>
@@ -1047,7 +1046,7 @@ input[type=password]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;
 <dialog id="sResetDlg"><form method="dialog"><h3>Reset Nella Says?</h3><p>Every player's score and history is cleared and everyone gets a fresh task. This can't be undone.</p><div class="rbtns" style="justify-content:flex-end"><button class="btn" value="no">Cancel</button><button class="btn danger" value="yes">Reset scores</button></div></form></dialog>
 <dialog id="rkDlg"><form id="rkForm"><h3 id="rkDlgT">Member</h3>
 <label class="l" for="rkN">OSRS name</label><input type="text" id="rkN" maxlength="24" required>
-<div class="two"><div><label class="l" for="rkJ">Joined</label><input type="date" id="rkJ"></div><div><label class="l" for="rkE">Events attended (logged)</label><input type="number" id="rkE" min="0" max="999" step="1"></div></div>
+<div class="two"><div><label class="l" for="rkJ">Joined</label><input type="date" id="rkJ"></div><div><label class="l" for="rkE">Events attended</label><input type="number" id="rkE" min="0" max="999" step="1"></div></div>
 <p id="rkEAuto" style="margin:4px 0 0;font-size:13px;color:var(--mute)"></p>
 <div class="two"><div><label class="l" for="rkC">Current rank</label><select id="rkC"></select></div><div><label class="l" for="rkP">Previous rank</label><select id="rkP"></select></div></div>
 <p style="margin:4px 0 0;font-size:13px;color:var(--mute)">Previous rank is restored when a temporary rank like Smiter ends.</p>
@@ -1557,7 +1556,7 @@ function rkClean(d){d=d&&typeof d==="object"?d:{};const seen=new Set();
  const members=(Array.isArray(d.members)?d.members:[]).slice(0,1000).map(m=>({n:String(m?.n??"").trim().slice(0,24),j:/^\d{4}-\d{2}-\d{2}$/.test(m?.j)?m.j:"",e:Math.max(0,Math.min(999,Math.floor(+m?.e||0))),c:RK[m?.c]?m.c:"",p:RK[m?.p]?m.p:"",t:Array.isArray(m?.t)?[...new Set(m.t.filter(k=>RK[k]?.kind==="special"))]:[],x:String(m?.x??"").slice(0,140)})).filter(m=>{const k=rkNorm(m.n);if(!k||seen.has(k))return false;seen.add(k);return true});
  return{members,auto:d.auto!==false}}
 function rkWom(){const ms=womState?.ok&&Array.isArray(womState.group?.memberships)?womState.group.memberships:null;if(!ms)return null;const m=new Map();for(const x of ms){const n=x?.player?.displayName;if(n)m.set(rkNorm(n),{name:n,role:String(x.role||""),joined:String(x.createdAt||"").slice(0,10)})}return m}
-function rkAutoEvents(name){if(!rkData.auto)return 0;const k=rkNorm(name);let n=0;for(const w of hist)if(w.entries.some(e=>rkNorm(e.name)===k))n++;return n}
+function rkAutoEvents(){return 0} // events are logged by admins only
 function rkInfo(m,wom){const w=wom?wom.get(rkNorm(m.n)):null,role=w&&RK[w.role]?w.role:"";const cur=m.c||role||"guest",auto=rkAutoEvents(m.n),ev=m.e+auto,r=RK[cur];
  let elig=null,next=null,need=0;
  if(r.kind==="ladder"){let best=null;for(const [k,,req] of RK_LADDER)if(req!==null&&ev>=req)best=k;if(best&&RK[best].i>r.i)elig=best;
@@ -1575,7 +1574,6 @@ function renderRanks(){if(!$("v-ranks"))return;$("tabRanks").hidden=!isAdmin;$("
  const cnt=f=>rows.filter(r=>rkMatch(f,r.info)).length;
  $("rkSAll").textContent=cnt("all");$("rkSElig").textContent=cnt("elig");$("rkSNear").textContent=cnt("near");$("rkSTemp").textContent=cnt("templar");$("rkSSpec").textContent=cnt("special");
  document.querySelectorAll("[data-rkf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.rkf===rkFilter));
- $("rkAuto").checked=rkData.auto;
  $("rkStatus").textContent=`${rkData.members.length} member${rkData.members.length===1?"":"s"} tracked`+(wom?` · in-game ranks from Wise Old Man (${wom.size} in the group)`:womId()?" · Wise Old Man not reachable here, so in-game ranks aren't shown":"");
  const q=rkNorm($("rkFind").value);
  let list=rows.filter(r=>q?rkNorm(r.m.n).includes(q):rkMatch(rkFilter,r.info));
@@ -1611,7 +1609,6 @@ document.addEventListener("click",e=>{const t=e.target;let b;
 });
 $("rkFind").addEventListener("input",renderRanks);
 $("rkMore").addEventListener("click",()=>{rkAll=!rkAll;renderRanks()});
-$("rkAuto").addEventListener("change",()=>{if(!adminOnly())return;rkSave({...rkData,auto:$("rkAuto").checked},$("rkAuto").checked?"Boss and Skill of the week now count as events.":"Only logged events count now.")});
 $("rkSync").addEventListener("click",()=>{if(!adminOnly())return;rkSync(false)});
 function rkOptions(sel,cur,blank){const g=(lab,arr)=>`<optgroup label="${lab}">${arr.map(k=>`<option value="${k}"${k===cur?" selected":""}>${esc(RK[k].l)}${RK[k].req!=null?` (${RK[k].req} events)`:RK[k].d&&RK[k].kind==="staff"?` (${esc(RK[k].d)})`:""}</option>`).join("")}</optgroup>`;
  sel.innerHTML=`<option value=""${!cur?" selected":""}>${blank}</option>`+g("Event ranks",RK_LADDER.map(x=>x[0]))+g("Special ranks (Templar+)",RK_SPECIAL.map(x=>x[0]))+g("Champion",["smiter"])+g("Staff",RK_STAFF.map(x=>x[0]))}
@@ -1641,7 +1638,7 @@ $("rkEvForm").addEventListener("submit",e=>{e.preventDefault();if(!adminOnly())r
 // excel export / import
 function rkXLSX(){return window.XLSX?Promise.resolve(window.XLSX):new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=()=>window.XLSX?ok(window.XLSX):no();s.onerror=no;document.head.appendChild(s)})}
 function rkFmtD(d){if(!d)return"";const x=new Date(d+"T00:00");return isNaN(x)?d:`${x.getDate()}-${x.toLocaleString("en",{month:"short"})}-${x.getFullYear()}`}
-function rkRows(){const wom=rkWom();return rkData.members.map(m=>{const i=rkInfo(m,wom);return{"Name":m.n,"Joined":rkFmtD(m.j),"Events (logged)":m.e,"Events (BOTW/SOTW)":i.auto,"Events (total)":i.ev,"Previous Rank":m.p?RK[m.p].l:"","Current Rank":RK[i.cur].l,"Next Rank":i.elig?`Eligible: ${RK[i.elig].l}`:i.next?`${RK[i.next].l} (${i.need} more)`:"","Tags":m.t.map(k=>RK[k].l).join(", "),"Note":m.x}})}
+function rkRows(){const wom=rkWom();return rkData.members.map(m=>{const i=rkInfo(m,wom);return{"Name":m.n,"Joined":rkFmtD(m.j),"Events attended":m.e,"Previous Rank":m.p?RK[m.p].l:"","Current Rank":RK[i.cur].l,"Next Rank":i.elig?`Eligible: ${RK[i.elig].l}`:i.next?`${RK[i.next].l} (${i.need} more)`:"","Tags":m.t.map(k=>RK[k].l).join(", "),"Note":m.x}})}
 async function rkSaveFile(filename,blob){let dl=null;try{dl=window.claude&&await window.claude.use("downloads")}catch(e){}
  if(dl){await dl.save({filename,data:blob});return}
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove()}
