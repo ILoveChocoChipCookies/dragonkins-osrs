@@ -787,8 +787,10 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .stand2 .ps{min-width:3ch;text-align:right}
 .stand2 .adm{display:flex;gap:4px;grid-column:3/-1}.stand2 .adm .btn{min-height:30px;font-size:13px;padding:2px 10px}
 .slog b{color:var(--c)}.slog .plus{color:#8fd16a;font-weight:700}.slog .minus{color:#ff8a7a;font-weight:700}
-.prow{display:grid;grid-template-columns:28px minmax(0,1fr) 46px;gap:8px;align-items:center;margin:6px 0}.prow span{color:var(--mute);font-size:13px;text-align:right}
+.prow{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 46px;gap:8px;align-items:center;margin:6px 0}.prow span{color:var(--mute);font-size:13px;text-align:right}
 .prow input[type=color]{width:46px;height:36px;padding:0;border:1px solid #5b4632;border-radius:8px;background:none}
+.prow input[type=password]{width:100%;min-height:44px;padding:8px 12px;font-size:15px;border-radius:10px;border:2px solid #5b4632;background:#16100b;color:var(--ink)}
+#spDlg{width:min(680px,94vw)}
 #spList{max-height:55vh;overflow:auto;padding-right:4px}
 #stDlg{width:min(720px,94vw)}
 #stList{max-height:55vh;overflow:auto;padding-right:4px;display:grid;gap:6px}
@@ -1064,7 +1066,7 @@ input[type=password]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;
   <p id="pwErr" role="alert"></p>
   <div class="row"><button class="btn" type="button" id="pwCancel">Cancel</button><button class="btn gold">Unlock team</button></div>
 </form></dialog>
-<dialog id="spDlg"><form id="spForm"><h3>Edit players</h3><p style="margin:0 0 8px;color:var(--mute);font-size:14px">Up to 20 players. Leave a name blank to remove that player. Pick a helm colour for each.</p><div id="spList"></div><div class="rbtns" style="justify-content:flex-end"><button class="btn" type="button" id="spCancel">Cancel</button><button class="btn gold" type="submit">Save players</button></div></form></dialog>
+<dialog id="spDlg"><form id="spForm"><h3>Edit players</h3><p style="margin:0 0 8px;color:var(--mute);font-size:14px">Up to 20 players. Each player needs a password to pick their name. Leave a name blank to remove that player. Leave a password blank to keep the current one.</p><div id="spList"></div><p id="spErr" style="color:#ff8a7a;font-size:14px;min-height:1.2em;margin:8px 0 0"></p><div class="rbtns" style="justify-content:flex-end"><button class="btn" type="button" id="spCancel">Cancel</button><button class="btn gold" type="submit">Save players</button></div></form></dialog>
 <dialog id="stDlg" class="wide"><form id="stForm"><h3>Edit tasks</h3><p style="margin:0 0 8px;color:var(--mute);font-size:14px" id="stCount"></p>
 <div class="rbtns" style="margin:0 0 10px"><button class="btn gold" type="button" id="stAdd">Add task</button><button class="btn" type="button" id="stDefault">Restore default tasks</button></div>
 <div id="stList"></div><p id="stErr" style="color:#ff8a7a;font-size:14px;min-height:1.2em;margin:8px 0 0"></p>
@@ -1087,6 +1089,7 @@ input[type=password]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;
 </form></dialog>
 <dialog id="shufDlg"><form method="dialog"><h3>Randomise the bingo board?</h3><p>Picks 25 new tiles for the 5×5 board from all 64. Each row keeps its difficulty: row 1 uses the easiest tiles, row 5 the hardest, and every tile keeps its points. Marks on tiles that leave the board stop counting, so press Reset marks first if the event hasn't started.</p><div class="rbtns" style="justify-content:flex-end"><button class="btn" value="no">Cancel</button><button class="btn gold" value="yes">Randomise</button></div></form></dialog>
 <dialog id="symDlg" style="width:min(640px,94vw)"><form method="dialog"><h3 id="symT">Choose an icon</h3><p style="margin:0;color:var(--mute);font-size:14px">Pick a clan motif symbol or keep the helm. Everyone sees the change.</p><div id="symGrid"></div><p id="symErr" style="color:#ff8a7a;font-size:14px;min-height:1.2em;margin:8px 0 0"></p><div class="rbtns" style="justify-content:flex-end"><button class="btn" value="no">Close</button></div></form></dialog>
+<dialog id="spwDlg"><form id="spwForm"><h3 id="spwT">Player</h3><label for="spwIn">Enter your Nella Says password to play as this player.</label><input type="password" id="spwIn" autocomplete="current-password"><p id="spwErr" role="alert" style="color:#ff8a7a;min-height:1.2em"></p><div class="rbtns" style="justify-content:flex-end"><button class="btn" type="button" id="spwCancel">Cancel</button><button class="btn gold">Unlock</button></div></form></dialog>
 <dialog id="liveDlg"><form method="dialog">
   <h3 id="liveDlgT">Stop the bingo event?</h3><p id="liveDlgP">Stamping will lock, the board keeps its final results, and the event leaves the Home page. You can start it again any time.</p>
   <div class="row"><button class="btn" value="no">Cancel</button><button class="btn gold" value="yes" id="liveDlgOk">Stop event</button></div>
@@ -1372,7 +1375,10 @@ try{const v=localStorage.getItem("saysMe");if(v!==null)sMe=+v}catch(e){}
 const SAYS_DEF=()=>SAYS_TASKS.map(([t,p])=>({t,p}));
 const sPts=v=>Math.max(1,Math.min(3,Math.round(+v)||1));
 function cleanTasks(a){return Array.isArray(a)?a.map(x=>({t:String(x?.t??"").trim().slice(0,140),p:sPts(x?.p)})).filter(x=>x.t).slice(0,300):null}
-function cleanSays(d){d=d&&typeof d==="object"?d:{};const tk=cleanTasks(d.tasks);return{live:d.live!==false,tasks:tk&&tk.length?tk:SAYS_DEF(),players:Array.isArray(d.players)?d.players.slice(0,20).map(p=>({name:String(p?.name??"").trim().slice(0,24),color:color(p?.color)})).filter(p=>p.name):[]}}
+function cleanSays(d){d=d&&typeof d==="object"?d:{};const tk=cleanTasks(d.tasks);return{live:d.live!==false,tasks:tk&&tk.length?tk:SAYS_DEF(),players:Array.isArray(d.players)?d.players.slice(0,20).map(p=>({name:String(p?.name??"").trim().slice(0,24),color:color(p?.color),pw:PWRE.test(p?.pw)?p.pw:""})).filter(p=>p.name):[]}}
+async function hashSPw(p){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dragonkins-says:"+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function sUnlocked(i){const pw=says.players[i]?.pw;if(!pw)return false;try{return localStorage.getItem("saysUnlock"+i)===pw}catch(e){return false}}
+var sPwFor=-1;
 const sTxt=v=>typeof v==="number"?(SAYS_TASKS[v]?.[0]||""):String(v??"").slice(0,140);
 const sTp=(v,tp)=>typeof v==="number"?(SAYS_TASKS[v]?.[1]||1):sPts(tp);
 function cleanSP(d){d=d&&typeof d==="object"?d:{};return{task:sTxt(d.task),tp:sTp(d.task,d.tp),trap:!!d.trap,score:Math.max(-9999,Math.min(9999,Math.round(+d.score||0))),
@@ -1390,13 +1396,17 @@ function sLine(l,name,col){const t=l.task,sg=l.pts>0?`<span class="plus">+${l.pt
  const what=l.trap?(l.act==="no"?`spotted Nella's trick: "${esc(t)}"`:`was tricked into "${esc(t)}"`):(l.act==="do"?`did "${esc(t)}"`:`ignored a real order: "${esc(t)}"`);
  return `<b style="--c:${col}">${esc(name)}</b> ${what} ${sg}`}
 function sStandings(){return says.players.map((p,i)=>({p,i,...sT(i)})).sort((a,b)=>b.score-a.score||a.i-b.i)}
-function renderSays(){const on=says.live,P=says.players;if(sMe>=P.length)sMe=-1;
+var saysLoaded=!window.claude;
+function renderSays(){const ok=sMe>=0&&sMe<says.players.length&&sUnlocked(sMe);
+ if(ok)return renderSays0();if(saysLoaded){sMe=-1;return renderSays0()}
+ const keep=sMe;sMe=-1;try{renderSays0()}finally{sMe=keep}}
+function renderSays0(){const on=says.live,P=says.players;
  $("sfBadge").textContent=on?"Live now":"Ended";$("sfBadge").classList.toggle("off",!on);$("sfGo").textContent=on?"Get your task":"View final scores";
  $("sLiveBtn").textContent=on?"Stop event":"Start event";$("sLiveBtn2").textContent=on?"Stop event":"Start event";
  $("sLiveTxt").textContent=on?"Admin: Nella Says is live.":"Admin: Nella Says is stopped.";$("sLiveAdm").hidden=!isAdmin;$("sAdmin").hidden=!isAdmin;
- $("sStatus").textContent=!on?"This event has ended. Scores below are final.":!P.length?"No players yet. An admin can add up to 20 players.":sMe<0?"Pick your name below to get your task from Nella.":`Playing as ${P[sMe].name}.`;
+ $("sStatus").textContent=!on?"This event has ended. Scores below are final.":!P.length?"No players yet. An admin can add up to 20 players.":sMe<0?"Pick your name below and enter your password to get your task from Nella.":`Playing as ${P[sMe].name}.`;
  $("symS").hidden=!(motifOK&&sMe>=0&&P[sMe]);if(sMe>=0&&P[sMe])$("symS").innerHTML=`<i class="helm" style="--c:${P[sMe].color}${symV(P[sMe])}"${symA(P[sMe])}></i>Change my icon`;
- $("sPlayers").innerHTML=P.map((p,i)=>`<button class="chip" style="--c:${p.color}${symV(p)}" data-sp="${i}" aria-pressed="${i===sMe}"><i class="helm"${symA(p)}></i>${esc(p.name)}</button>`).join("");
+ $("sPlayers").innerHTML=P.map((p,i)=>`<button class="chip" style="--c:${p.color}${symV(p)}" data-sp="${i}" aria-pressed="${i===sMe}"><i class="helm"${symA(p)}></i>${esc(p.name)}${sUnlocked(i)?"":`<svg aria-label="locked"><use href="#i-lock"/></svg>`}</button>`).join("");
  const card=$("sCard");
  if(!on||sMe<0||!sT(sMe).task){sShown="";sTypeTok++}
  if(!on)card.innerHTML=`<span class="ns">Nella has spoken.</span><q>This round of Nella Says is over. Thanks for playing!</q>`;
@@ -1442,11 +1452,14 @@ async function saveSP(i,next){const prev=sp[i];sp[i]=cleanSP(next);renderSays();
 async function saveSays(next){const prev=says;says=cleanSays(next);renderSays();renderLive();if(!db)return;try{await db.doc("board/says").set(says)}catch(x){says=prev;renderSays();renderLive();say("Only admins can change Nella Says.")}}
 document.addEventListener("click",async e=>{
  const pick=e.target.closest("[data-sp]");
- if(pick){sMe=+pick.dataset.sp;try{localStorage.setItem("saysMe",String(sMe))}catch(x){}renderSays();
+ if(pick){const i=+pick.dataset.sp;
+  if(!sUnlocked(i)){if(!says.players[i]?.pw){sSay("");$("sStatus").textContent=`${says.players[i]?.name||"This player"} doesn't have a password yet. Ask an admin to set one in Edit players.`;return}
+   sPwFor=i;$("spwT").textContent=says.players[i].name;$("spwIn").value="";$("spwErr").textContent="";$("spwDlg").showModal();$("spwIn").focus();return}
+  sMe=i;try{localStorage.setItem("saysMe",String(sMe))}catch(x){}renderSays();
   if(says.live&&!sT(sMe).task){const m=sT(sMe);await saveSP(sMe,{...m,...sDeal(sMe)})}return}
  if(e.target.closest("[data-sdeal]")){if(!says.live||sMe<0)return;const m=sT(sMe);await saveSP(sMe,{...m,...sDeal(sMe)});return}
  const a=e.target.closest("[data-sa]");
- if(a){if(!says.live||sMe<0||sBusy)return;const m=sT(sMe);if(!m.task)return;sBusy=true;
+ if(a){if(!says.live||sMe<0||sBusy||!sUnlocked(sMe))return;const m=sT(sMe);if(!m.task)return;sBusy=true;
   const act=a.dataset.sa,pts=sScoreFor(m,act),nx=sDeal(sMe);sHold=Date.now()+(sReduce?0:2200);
   const ok=await saveSP(sMe,{task:nx.task,tp:nx.tp,trap:nx.trap,score:m.score+pts,used:[...m.used,m.task].slice(-80),log:[...m.log,{task:m.task,tp:m.tp,trap:m.trap,act,pts,at:Date.now()}].slice(-40)});
   sBusy=false;
@@ -1470,12 +1483,16 @@ $("sResetDlg").addEventListener("close",async()=>{if($("sResetDlg").returnValue!
  for(let i=0;i<says.players.length;i++){sp[i]=cleanSP(null);const d=sDeal(i,[],taken);taken.add(d.task);await saveSP(i,{task:d.task,tp:d.tp,trap:d.trap,score:0,used:[],log:[]})}say("Nella Says scores reset.")});
 $("sEditBtn").addEventListener("click",()=>{if(!adminOnly())return;
  const list=[...says.players];while(list.length<20)list.push({name:"",color:PALETTE[list.length]});
- $("spList").innerHTML=list.map((p,i)=>`<div class="prow"><span>${i+1}</span><input type="text" maxlength="24" value="${esc(p.name)}" aria-label="Player ${i+1} name" placeholder="Player name"><input type="color" value="${p.color}" aria-label="Player ${i+1} helm colour"></div>`).join("");
+ $("spList").innerHTML=list.map((p,i)=>`<div class="prow"><span>${i+1}</span><input type="text" maxlength="24" value="${esc(p.name)}" aria-label="Player ${i+1} name" placeholder="Player name"><input type="password" maxlength="40" autocomplete="new-password" data-haspw="${p.pw?1:0}" aria-label="Player ${i+1} password" placeholder="${p.pw?"Password set (type to change)":"Set a password"}"><input type="color" value="${p.color}" aria-label="Player ${i+1} helm colour"></div>`).join("");
  $("spDlg").showModal()});
 $("spCancel").addEventListener("click",()=>$("spDlg").close());
-$("spForm").addEventListener("submit",e=>{e.preventDefault();$("spDlg").close();
- const players=[...$("spList").querySelectorAll(".prow")].map(r=>({name:r.querySelector("input[type=text]").value.trim(),color:r.querySelector("input[type=color]").value})).filter(p=>p.name);
- saveSays({...says,players})});
+$("spForm").addEventListener("submit",async e=>{e.preventDefault();
+ const rows=[...$("spList").querySelectorAll(".prow")],old=says.players,players=[];
+ for(const [i,r] of rows.entries()){const name=r.querySelector("input[type=text]").value.trim();if(!name)continue;const np=r.querySelector("input[type=password]").value;
+  const prev=old.find(p=>p.name===name)||old[i];players.push({name,color:r.querySelector("input[type=color]").value,pw:np?await hashSPw(np):(prev&&prev.name===name?prev.pw:"")})}
+ const missing=players.filter(p=>!p.pw).map(p=>p.name);
+ if(missing.length&&!$("spForm").dataset.ok){$("spErr").textContent=`Every player needs a password. Missing: ${missing.join(", ")}. Press Save again to save anyway (they can't play until they have one).`;$("spForm").dataset.ok="1";return}
+ delete $("spForm").dataset.ok;$("spErr").textContent="";$("spDlg").close();saveSays({...says,players})});
 
 function stRow(x,isNew){return `<div class="tkrow${isNew?" new":""}"><input type="text" maxlength="140" value="${esc(x.t)}" placeholder="e.g. Kill 5 Hill Giants" aria-label="Task"><select aria-label="Points">${[1,2,3].map(n=>`<option value="${n}"${n===x.p?" selected":""}>${n} pt${n>1?"s":""}</option>`).join("")}</select><button class="btn x" type="button" data-stx aria-label="Remove task">✕</button></div>`}
 function stCount(){const n=$("stList").querySelectorAll(".tkrow").length;$("stCount").textContent=`${n} task${n===1?"":"s"}. 1 point is easy, 2 is medium, 3 is hard. Players holding a removed task keep it until they answer.`}
@@ -1731,6 +1748,13 @@ $("symGrid").addEventListener("click",async e=>{const b=e.target.closest("[data-
  if(!db){$("symDlg").close();return}
  try{await db.doc("teamicons/"+k).set({sym:v});$("symDlg").close()}catch(x){tsym={...tsym,[k]:prev};symAll();$("symErr").textContent="You can look but not change icons. Ask an admin for Contributor access."}});
 function symAll(){try{render()}catch(e){}try{renderRace()}catch(e){}try{renderSays()}catch(e){}try{renderLive()}catch(e){}}
+
+$("spwCancel").addEventListener("click",()=>$("spwDlg").close());
+$("spwForm").addEventListener("submit",async e=>{e.preventDefault();const i=sPwFor,p=says.players[i];if(!p)return;
+ const h=await hashSPw($("spwIn").value);if(h!==p.pw){$("spwErr").textContent="That password isn't right.";return}
+ try{localStorage.setItem("saysUnlock"+i,h)}catch(x){}$("spwDlg").close();
+ sMe=i;try{localStorage.setItem("saysMe",String(sMe))}catch(x){}renderSays();
+ if(says.live&&!sT(sMe).task){const m=sT(sMe);await saveSP(sMe,{...m,...sDeal(sMe)})}});
 function route(){
  let v=location.hash.slice(1);if(!VIEWS[v])v="home";
  const tabOf=k=>k==="bingo"||k==="race"||k==="says"?"events":k;
@@ -2071,7 +2095,7 @@ route();render();
  db.collection("race").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^t(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanRTeam(d.data())}rteams=n;renderRace()},()=>{});
  db.collection("teamicons").onSnapshot(s=>{const n={};for(const d of s.docs)if(/^[tp]\d{1,2}$/.test(d.id)){const v=d.data()?.sym;if(MOTIFS.includes(v))n[d.id]=v}tsym=n;symAll()},()=>{});
  db.doc("board/ranks").onSnapshot(s=>{rkData=rkClean(s.exists?s.data():null);renderRanks()},()=>{});
- db.doc("board/says").onSnapshot(s=>{says=cleanSays(s.exists?s.data():null);renderSays();renderLive()},()=>{});
+ db.doc("board/says").onSnapshot(s=>{says=cleanSays(s.exists?s.data():null);saysLoaded=true;renderSays();renderLive()},()=>{});
  db.collection("says").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^p(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanSP(d.data())}sp=n;renderSays()},()=>{});
  db.doc("board/history").onSnapshot(s=>{const d=s.exists?s.data():null;hist=cleanHist(d);histSkip=new Set(Array.isArray(d?.skip)?d.skip.map(String).filter(x=>/^wom-\d+$/.test(x)).slice(-500):[]);renderHiscores()},()=>{});
  db.doc("board/events").onSnapshot(s=>{events=cleanEvents(s.exists?s.data():null);renderEvents()},()=>{});
