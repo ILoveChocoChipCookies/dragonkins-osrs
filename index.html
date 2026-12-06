@@ -414,6 +414,12 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .hs .rk{font-weight:700;color:#b9b3cc}
 .hs tr.t1 .rk,.hs tr.t2 .rk,.hs tr.t3 .rk{color:#241608}
 .hs .rkb{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;padding:0 6px}
+.hs .troph{width:20px;height:20px;margin-left:8px;vertical-align:-4px;shape-rendering:crispEdges;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.hs .troph .sh{fill:rgba(255,255,255,.55)}
+.hs tr.t1 .troph{fill:#f5c542;filter:drop-shadow(0 0 6px rgba(255,205,70,.65)) drop-shadow(0 1px 0 rgba(0,0,0,.6));animation:trglow 2.6s ease-in-out infinite}
+.hs tr.t2 .troph{fill:#cfd3dc}.hs tr.t3 .troph{fill:#d08a4e}
+@keyframes trglow{50%{filter:drop-shadow(0 0 11px rgba(255,215,90,.95)) drop-shadow(0 1px 0 rgba(0,0,0,.6));transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){.hs tr.t1 .troph{animation:none}}
 .hs tr.t1 .rkb{background:linear-gradient(#ffe58a,#d8a32e)}.hs tr.t2 .rkb{background:linear-gradient(#f2f2f2,#a8a8b0)}.hs tr.t3 .rkb{background:linear-gradient(#f0b27a,#a8642e)}
 .hsmore{display:flex;justify-content:center;margin-top:12px}.hsmore .btn{min-width:200px}
 .hs .none td{text-align:center;color:#a7a2b8;padding:28px 14px}
@@ -1681,7 +1687,7 @@ function renderHiscores(){try{renderCal()}catch(x){}
  let rank=0,prev=null;const ranked=all.map((r,i)=>{if(!prev||r.pts!==prev.pts)rank=i+1;prev=r;return{...r,rank}});
  const rows=q?ranked.filter(r=>r.name.toLowerCase().includes(q)):ranked;
  const lim=q||hsAll?200:10;$("hsMore").hidden=!!q||rows.length<=10;$("hsMore").textContent=hsAll?"Show top 10 only":`See more (${Math.min(rows.length,200)-10} more)`;
- $("hsBody").innerHTML=rows.length?rows.slice(0,lim).map(r=>`<tr class="${r.rank<=3?"t"+r.rank:""}"><td class="r rk"><span class="rkb">${r.rank}</span></td><td class="nm">${esc(r.name)}</td><td class="r pts">${r.pts}</td><td class="r">${r.g}</td><td class="r">${r.s}</td><td class="r">${r.b}</td><td class="r">${r.wk}</td></tr>`).join(""):`<tr class="none"><td colspan="7">${q?"No player matches that name.":"No finished weeks yet. Points appear here once an admin finishes a Boss or Skill of the Week."}</td></tr>`;
+ $("hsBody").innerHTML=rows.length?rows.slice(0,lim).map(r=>`<tr class="${r.rank<=3?"t"+r.rank:""}"><td class="r rk"><span class="rkb">${r.rank}</span></td><td class="nm">${esc(r.name)}${r.rank<=3?`<svg class="troph" viewBox="0 0 16 16" role="img" aria-label="${["1st","2nd","3rd"][r.rank-1]} place trophy"><path d="M4 1h8v2h3v3l-1 2h-2.3A4 4 0 0 1 9 10.5V12h2v1h1v2H4v-2h1v-1h2v-1.5A4 4 0 0 1 4.3 8H2L1 6V3h3V1Zm-1 4v1l.4.6H4V5H3Zm9 0v1.6h.6L13 6V5h-1Z"/><path class="sh" d="M6 2h1.4v5.4H6z"/></svg>`:""}</td><td class="r pts">${r.pts}</td><td class="r">${r.g}</td><td class="r">${r.s}</td><td class="r">${r.b}</td><td class="r">${r.wk}</td></tr>`).join(""):`<tr class="none"><td colspan="7">${q?"No player matches that name.":"No finished weeks yet. Points appear here once an admin finishes a Boss or Skill of the Week."}</td></tr>`;
  const ws=[...hist].map((w,i)=>({w,i})).sort((a,b)=>(b.w.end||"").localeCompare(a.w.end||"")||b.i-a.i).map(x=>x.w);
  $("archMore").hidden=ws.length<=10;$("archMore").textContent=archAll?"Show fewer":`See more (${ws.length-10} more)`;
  $("archList").innerHTML=ws.length?ws.slice(0,archAll?300:10).map(w=>{const top=[...w.entries].sort((a,b)=>b.score-a.score)[0];const s=pd(w.start),e=pd(w.end);
