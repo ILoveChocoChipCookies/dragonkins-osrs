@@ -272,7 +272,8 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .memv{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#08111b;box-shadow:inset 0 0 0 1px #24384f}
 .membg{position:absolute;inset:-20px;background:center/cover no-repeat;filter:blur(16px) brightness(.55);transition:background-image .7s}
 .memv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s ease,transform 6s ease;transform:scale(1.04);cursor:zoom-in}
-.memv img.on{opacity:1;transform:scale(1)}
+.memv img.on{opacity:1;transform:scale(1);pointer-events:auto}
+.memv img:not(.on){pointer-events:none}
 .memcap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(180deg,transparent,rgba(2,8,14,.88));color:#eef3f9;font-weight:600;font-size:15px;pointer-events:none;text-shadow:0 1px 3px #000}
 .memcap small{display:block;font-weight:400;font-size:12px;color:#a9bdd2}
 .memnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:2px solid rgba(138,193,255,.6);background:rgba(4,12,22,.7);color:#e6f0fa;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;opacity:.85;transition:opacity .2s,background-color .2s,transform .2s}
@@ -1557,7 +1558,7 @@ function memShow(i){const L=allMems();if(!L.length)return;memI=(i+L.length)%L.le
 function memTimer(){clearTimeout(memT);if(matchMedia("(prefers-reduced-motion: reduce)").matches||allMems().length<2)return;memT=setTimeout(()=>{if(!memHover&&!document.hidden&&!$("v-home").hidden)memShow(memI+1);else memTimer()},6000)}
 $("memV").addEventListener("mouseenter",()=>memHover=true);$("memV").addEventListener("mouseleave",()=>memHover=false);
 $("memV").addEventListener("click",e=>{if(e.target.id==="memPrev")return memShow(memI-1);if(e.target.id==="memNext")return memShow(memI+1);
- const im=e.target.closest("img[data-mi]");if(!im)return;const m=allMems()[+im.dataset.mi];$("memBigImg").src=memSrc(m);$("memBigImg").alt=m.cap||"Clan memory";$("memBigCap").textContent=m.cap||"";$("memBigCap").hidden=!m.cap;$("memBig").showModal()});
+ if(!e.target.closest("img[data-mi]"))return;const m=allMems()[memI];if(!m)return;$("memBigImg").src=memSrc(m);$("memBigImg").alt=m.cap||"Clan memory";$("memBigCap").textContent=m.cap||"";$("memBigCap").hidden=!m.cap;$("memBig").showModal()});
 $("memDots").addEventListener("click",e=>{const b=e.target.closest("[data-md]");if(b)memShow(+b.dataset.md)});
 $("memV").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")memShow(memI-1);if(e.key==="ArrowRight")memShow(memI+1)});
 let mTX=null;$("memV").addEventListener("touchstart",e=>{mTX=e.touches[0].clientX},{passive:true});$("memV").addEventListener("touchend",e=>{if(mTX==null)return;const dx=e.changedTouches[0].clientX-mTX;mTX=null;if(Math.abs(dx)>40)memShow(memI+(dx<0?1:-1))});
