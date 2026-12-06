@@ -300,6 +300,14 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .calup button:hover,.calup button:focus-visible{background:#18304b}
 .calup .d{font:700 13px 'Chakra Petch',system-ui,sans-serif;color:var(--c);text-align:center}
 .calup .t{font-size:14px;color:#d0d8e2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cake{width:18px;height:18px;flex:none;filter:drop-shadow(0 0 4px rgba(255,122,184,.7))}
+.cd.bd{background:color-mix(in srgb,#ff7ab8 26%,transparent);padding-top:3px}
+.cd.bd .cake{width:70%;max-width:24px;height:auto;animation:cakebob 2.4s ease-in-out infinite}
+.cd.bd .dots{display:none}.cd.bd.past{opacity:.85}
+@keyframes cakebob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.cev h4 .cake,.calup .t .cake{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.calkey .cake{width:14px;height:14px}
+@media(prefers-reduced-motion:reduce){.cd.bd .cake{animation:none}}
 @media(prefers-reduced-motion:reduce){.cd,.calm{transition:none}.cd:hover{transform:none}}
 </style>
 <div class="cals">
@@ -1407,8 +1415,9 @@ $("evForm").addEventListener("submit",async e=>{e.preventDefault();const item={i
  $("evDlg").close();saveEvents([...events.filter(x=>x.id!==item.id),item])});
 $("evDel").addEventListener("click",()=>{$("evDlg").close();saveEvents(events.filter(x=>x.id!==evEdit))});
 /* ---------- Calendar ---------- */
-var CAL_CATS={event:["Clan event","#5a9ce8"],botw:["Boss of the Week","#e0565b"],sotw:["Skill of the Week","#4fbf6a"],pvm:["PvM and raids","#ff8a3d"],skill:["Skilling","#2fc7b0"],social:["Social","#c77dff"],comp:["Competition","#f0c23c"],other:["Other","#8aa0b8"]};
-var CAL_AUTO=new Set(["botw","sotw"]);
+var CAL_CATS={bday:["Clan birthday","#ff7ab8"],event:["Clan event","#5a9ce8"],botw:["Boss of the Week","#e0565b"],sotw:["Skill of the Week","#4fbf6a"],pvm:["PvM and raids","#ff8a3d"],skill:["Skilling","#2fc7b0"],social:["Social","#c77dff"],comp:["Competition","#f0c23c"],other:["Other","#8aa0b8"]};
+var CAL_AUTO=new Set(["botw","sotw","bday"]);
+const CAKE='<svg class="cake" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ffd36b" d="M5 0h1v2H5zM8 0h1v2H8zM11 0h1v2h-1z"/><path fill="#f2f2f2" d="M5 2h1v3H5zM8 2h1v3H8zM11 2h1v3h-1z"/><path fill="#ff7ab8" d="M2 5h12v4H2z"/><path fill="#fff" d="M2 5h12v1H2zM3 6h2v1H3zM7 6h2v1H7zM11 6h2v1h-2z"/><path fill="#8a4b2a" d="M2 9h12v5H2z"/><path fill="#ff7ab8" d="M2 11h12v1H2z"/><path fill="#5a3018" d="M1 14h14v1H1z"/></svg>';
 var calYr=new Date().getFullYear(),calSel=null,womCal=[];
 $("evCat").innerHTML=Object.entries(CAL_CATS).filter(([k])=>!CAL_AUTO.has(k)).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join("");
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
@@ -1417,37 +1426,39 @@ function calItems(){const out=[];
  const have=new Set();
  for(const h of (typeof hist!=="undefined"?hist:[])){if(!h.start)continue;have.add(h.id);out.push({id:h.id,cat:h.type==="sotw"?"sotw":"botw",title:h.title||(h.type==="sotw"?"Skill of the Week":"Boss of the Week"),start:h.start,end:h.end&&h.end>=h.start?h.end:h.start})}
  for(const w of womCal)if(!have.has(w.id)&&w.start)out.push(w);
+ for(const y of new Set([calYr,new Date().getFullYear(),new Date().getFullYear()+1]))out.push({id:"bday-"+y,cat:"bday",title:"Dragonkins clan birthday",start:`${y}-11-30`,end:`${y}-11-30`,desc:"Happy birthday, Dragonkins! Another year of bossing, skilling and good times together."});
  return out.sort((a,b)=>a.start.localeCompare(b.start)||a.title.localeCompare(b.title))}
 function calOn(items,day){return items.filter(i=>i.start<=day&&day<=i.end)}
 function renderCal(){if(!$("calYear"))return;
  const items=calItems(),today=ymd(new Date());if(!calSel)calSel=today;
  $("calYr").textContent=calYr;$("calAdd").hidden=!isAdmin;
  const used=new Set(items.map(i=>i.cat));
- $("calKey").innerHTML=Object.entries(CAL_CATS).filter(([k])=>used.has(k)||k==="event").map(([k,[n,c]])=>`<li style="--c:${c}"><i></i>${n}</li>`).join("");
+ $("calKey").innerHTML=Object.entries(CAL_CATS).filter(([k])=>used.has(k)||k==="event"||k==="bday").map(([k,[n,c]])=>`<li style="--c:${c}">${k==="bday"?CAKE:"<i></i>"}${n}</li>`).join("");
  const wds=["Mo","Tu","We","Th","Fr","Sa","Su"],nowM=new Date().getFullYear()===calYr?new Date().getMonth():-1;let h="";
  for(let m=0;m<12;m++){const first=new Date(calYr,m,1),days=new Date(calYr,m+1,0).getDate(),off=(first.getDay()+6)%7;
   const inM=items.filter(i=>i.start.slice(0,7)<=`${calYr}-${String(m+1).padStart(2,"0")}`&&i.end.slice(0,7)>=`${calYr}-${String(m+1).padStart(2,"0")}`);
   let g=wds.map(w=>`<span class="wd" aria-hidden="true">${w}</span>`).join("");
   for(let i=0;i<off;i++)g+=`<span class="cd out"></span>`;
   for(let d=1;d<=days;d++){const ds=`${calYr}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`,on=calOn(inM,ds),wk=(off+d-1)%7;
-   const multi=on.find(i=>i.start!==i.end),c=on.length?CAL_CATS[(multi||on[0]).cat][1]:"";
+   const bdi=on.find(i=>i.cat==="bday"),multi=on.find(i=>i.start!==i.end),c=on.length?CAL_CATS[(bdi||multi||on[0]).cat][1]:"";
    const cls=["cd"];if(wk>4)cls.push("we");if(on.length)cls.push("has");if(multi){cls.push("span");if(multi.start===ds||wk===0||d===1)cls.push("s0");if(multi.end===ds||wk===6||d===days)cls.push("s1")}
    if(ds<today)cls.push("past");if(ds===today)cls.push("today");if(ds===calSel)cls.push("sel");
    const dots=[...new Set(on.map(i=>i.cat))].slice(0,3).map(k=>`<i style="--c:${CAL_CATS[k][1]}"></i>`).join("");
    const lab=new Date(calYr,m,d).toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})+(on.length?`: ${on.map(i=>i.title).join(", ")}`:"");
-   g+=`<button type="button" class="${cls.join(" ")}" data-cd="${ds}" style="${c?`--c:${c}`:""}" aria-label="${esc(lab)}"${ds===calSel?' aria-pressed="true"':""}>${d}<span class="dots">${dots}</span></button>`}
+   const bd=on.some(i=>i.cat==="bday");if(bd)cls.push("bd");
+   g+=`<button type="button" class="${cls.join(" ")}" data-cd="${ds}" style="${c?`--c:${c}`:""}" aria-label="${esc(lab)}"${ds===calSel?' aria-pressed="true"':""}>${bd?CAKE:d}<span class="dots">${dots}</span></button>`}
   const n=new Set(inM.map(i=>i.id)).size;
   h+=`<section class="calm${m===nowM?" now":""}${m<nowM?" early":""}"><h3>${first.toLocaleDateString(undefined,{month:"long"})}<small>${n?`${n} event${n===1?"":"s"}`:""}</small></h3><div class="calg">${g}</div></section>`}
  $("calYear").innerHTML=h;$("calEarly").classList.toggle("nope",nowM<=0||$("calYear").classList.contains("all"));
  // day panel
  const sd=pd(calSel),on=calOn(items,calSel);
  const li=on.map(i=>{const [cn,cc]=CAL_CATS[i.cat];const rng=i.start!==i.end?`${pd(i.start).toLocaleDateString(undefined,{day:"numeric",month:"short"})} to ${pd(i.end).toLocaleDateString(undefined,{day:"numeric",month:"short"})}`:"";
-  return `<li style="--c:${cc}"><span class="ct">${cn}</span><h4>${esc(i.title)}</h4>${rng||i.time?`<p>${[rng,i.time?esc(i.time):""].filter(Boolean).join(" · ")}</p>`:""}${i.desc?`<p>${esc(i.desc)}</p>`:""}${i.ev&&isAdmin?`<button class="btn" type="button" data-ev="${esc(i.id)}">Edit</button>`:""}${!i.ev&&CAL_AUTO.has(i.cat)?`<p><a href="#leaderboards" style="color:var(--gold2)">See the hiscores</a></p>`:""}</li>`}).join("");
+  return `<li style="--c:${cc}"><span class="ct">${cn}</span><h4>${i.cat==="bday"?CAKE:""}${esc(i.title)}</h4>${rng||i.time?`<p>${[rng,i.time?esc(i.time):""].filter(Boolean).join(" · ")}</p>`:""}${i.desc?`<p>${esc(i.desc)}</p>`:""}${i.ev&&isAdmin?`<button class="btn" type="button" data-ev="${esc(i.id)}">Edit</button>`:""}${!i.ev&&(i.cat==="botw"||i.cat==="sotw")?`<p><a href="#leaderboards" style="color:var(--gold2)">See the hiscores</a></p>`:""}</li>`}).join("");
  const up=items.filter(i=>i.end>=today&&!calOn([i],calSel).length).slice(0,6);
  $("calDay").innerHTML=`<h3>${sd.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})}</h3><p class="dsub">${calSel===today?"Today":sd.getFullYear()}</p>
   <ul class="cev">${li||`<li class="none">Nothing on this day.</li>`}</ul>
   ${isAdmin?`<button class="btn gold" type="button" id="calAddDay" style="width:100%;margin-bottom:16px">Add event on this day</button>`:""}
-  ${up.length?`<div class="calup"><h4>Coming up</h4><ol>${up.map(i=>`<li><button type="button" data-cd="${i.start<today?today:i.start}" style="--c:${CAL_CATS[i.cat][1]}"><span class="d">${pd(i.start<today?today:i.start).toLocaleDateString(undefined,{day:"numeric",month:"short"})}</span><span class="t">${esc(i.title)}</span></button></li>`).join("")}</ol></div>`:""}`}
+  ${up.length?`<div class="calup"><h4>Coming up</h4><ol>${up.map(i=>`<li><button type="button" data-cd="${i.start<today?today:i.start}" style="--c:${CAL_CATS[i.cat][1]}"><span class="d">${pd(i.start<today?today:i.start).toLocaleDateString(undefined,{day:"numeric",month:"short"})}</span><span class="t">${i.cat==="bday"?CAKE:""}${esc(i.title)}</span></button></li>`).join("")}</ol></div>`:""}`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cd]");if(!b)return;calSel=b.dataset.cd;const y=+calSel.slice(0,4);calYr=y;renderCal();
  if(b.closest(".calup")){const t=document.querySelector(`.cd[data-cd="${calSel}"]`);t&&t.scrollIntoView({block:"center",behavior:"smooth"});}
  else if(innerWidth<=1000)$("calDay").scrollIntoView({block:"start",behavior:"smooth"})});
