@@ -680,6 +680,13 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 @media(max-width:760px){.mstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mstats div{background:rgba(36,27,19,.92);border:2px solid #5b4632;border-radius:14px;padding:12px 14px}
 .mstats b{display:block;font:700 26px/1 'Chakra Petch',system-ui,sans-serif;color:var(--gold2)}.mstats span{font-size:14px;color:var(--mute)}
+.mact{background:rgba(30,23,16,.92);border:2px solid #5b4632;border-radius:16px;padding:16px 20px 12px;margin:0 0 16px}
+.mah{display:flex;align-items:center;gap:12px;font:700 14px/1 'Chakra Petch',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cbbd9f}.mah::after{content:"";flex:1;height:1px;background:#5b4632}
+.mrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px;margin:14px 0 10px}.mrow>b{color:#e7dcc6}
+.mrow em{font:700 30px/1 'Chakra Petch',system-ui,sans-serif;font-style:normal;color:var(--gold2)}.mrow span span{color:#cbbd9f}
+.mtrack{height:20px;border-radius:999px;background:#2a2017;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+.mfill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ffe58a,#e8be5a 45%,#c98f33);box-shadow:0 0 12px rgba(232,190,90,.5);transition:width 1s cubic-bezier(.3,.8,.3,1)}
+.mina{text-align:center;margin:12px 0 0;color:#cbbd9f}.mina b{font:700 20px/1 'Chakra Petch',system-ui,sans-serif;color:#fff3d6}
 .mbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:0 0 12px}
 .mbar .seg{background:rgba(36,27,19,.92);border-color:#5b4632}
 #mFind{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid #5b4632;background:#16100b;color:var(--ink);font-size:16px;width:min(100%,260px)}
@@ -704,6 +711,10 @@ img.acct{width:auto;height:13px;border:0;border-radius:0;image-rendering:pixelat
   <h2>Members</h2>
   <p class="sub" id="mSub">Every Dragonkins member, live from Wise Old Man.</p>
   <div class="mstats"><div><b id="mSN">–</b><span>members</span></div><div><b id="mSL">–</b><span>average total level</span></div><div><b id="mSX">–</b><span>combined XP</span></div><div><b id="mSB">–</b><span>combined EHB</span></div><div><b id="mSC">–</b><span>collection log slots</span></div></div>
+  <section class="mact" id="mAct" hidden><div class="mah"><span>Activity</span></div>
+    <div class="mrow"><b>Active members in the last 7 days</b><span><em id="mAP">0%</em> · <span id="mAN">0 of 0 members</span></span></div>
+    <div class="mtrack" role="progressbar" aria-label="Active members in the last 7 days" aria-valuemin="0" aria-valuemax="100" id="mABar"><div class="mfill" id="mAF"></div></div>
+    <p class="mina"><b id="mAI">0</b> members inactive for 30+ days</p></section>
   <div class="mbar"><div class="seg" id="mSeg"><button type="button" data-mf="all" aria-pressed="true">All</button><button type="button" data-mf="staff">Staff</button><button type="button" data-mf="templar">Templar &amp; special</button><button type="button" data-mf="iron">Ironmen</button></div>
   <input type="search" id="mFind" placeholder="Find a member" aria-label="Find a member"></div>
   <div class="hsbox mbox"><table class="hs mt"><thead><tr id="mHead"></tr></thead><tbody id="mBody"><tr><td class="mload" colspan="10">Loading members…</td></tr></tbody></table></div>
@@ -1865,7 +1876,7 @@ async function mLoad(force){const id=womId();if(!id)return;const key=id+"";if(!f
   const pts=new Map(tally().map(r=>[rkNorm(r.name),r.pts]));
   mState.rows=(Array.isArray(g?.memberships)?g.memberships:[]).map(m=>{const p=m.player||{},o=lv.get(p.id)||{},c=cg.get(p.id)||{};
    return{n:String(p.displayName||""),user:String(p.username||p.displayName||""),type:String(p.type||"regular"),role:String(m.role||""),joined:String(m.createdAt||"").slice(0,10),
-    lvl:+o.level>0?+o.level:0,xp:+(o.experience??p.exp)||0,ehp:+p.ehp||0,ehb:+p.ehb||0,clog:+c.score>0?+c.score:0,pts:pts.get(rkNorm(p.displayName))||0,updated:p.updatedAt||""}}).filter(r=>r.n);
+    lvl:+o.level>0?+o.level:0,xp:+(o.experience??p.exp)||0,ehp:+p.ehp||0,ehb:+p.ehb||0,clog:+c.score>0?+c.score:0,pts:pts.get(rkNorm(p.displayName))||0,updated:p.updatedAt||"",changed:p.lastChangedAt||""}}).filter(r=>r.n);
   mState.ok=true}catch(e){mState.ok=false}
  renderMembers()}
 var ACCT={ironman:["Ironman","Ironman_chat_badge"],hardcore:["Hardcore ironman","Hardcore_ironman_chat_badge"],ultimate:["Ultimate ironman","Ultimate_ironman_chat_badge"]};
@@ -1880,6 +1891,9 @@ function renderMembers(){if(!$("v-members"))return;const st=mState;
  $("mSN").textContent=n.toLocaleString();$("mSL").textContent=lv.length?Math.round(lv.reduce((a,r)=>a+r.lvl,0)/lv.length).toLocaleString():"–";
  $("mSX").textContent=mShort(R.reduce((a,r)=>a+r.xp,0));$("mSB").textContent=Math.round(R.reduce((a,r)=>a+r.ehb,0)).toLocaleString();$("mSC").textContent=R.reduce((a,r)=>a+r.clog,0).toLocaleString();
  $("mSub").textContent=`Every Dragonkins member, live from Wise Old Man. Click a name for their profile.`;
+ {const now=Date.now(),wk=R.filter(r=>r.changed&&now-new Date(r.changed)<7*864e5).length,old=R.filter(r=>!r.changed||now-new Date(r.changed)>30*864e5).length,pc=n?Math.round(wk/n*100):0;
+  $("mAct").hidden=!n;$("mAP").textContent=pc+"%";$("mAN").textContent=`${wk.toLocaleString()} of ${n.toLocaleString()} members`;$("mAI").textContent=old.toLocaleString();
+  $("mABar").setAttribute("aria-valuenow",pc);requestAnimationFrame(()=>{$("mAF").style.width=pc+"%"})}
  const q=rkNorm($("mFind").value),month=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
  let list=R.filter(r=>q?rkNorm(r.n).includes(q):mFilt==="staff"?RK[r.role]?.kind==="staff":mFilt==="templar"?r.role==="templar"||RK[r.role]?.kind==="special"||r.role==="smiter":mFilt==="iron"?r.type!=="regular"&&r.type!=="unknown":mFilt==="new"?r.joined>=month:true);
  const k=mSort.k,d=mSort.d;list.sort((a,b)=>{let x=a[k],y=b[k];if(k==="role"){x=mRoleRank(a.role);y=mRoleRank(b.role)}if(typeof x==="string")return d*x.localeCompare(y);return d*(x-y)||a.n.localeCompare(b.n)});
