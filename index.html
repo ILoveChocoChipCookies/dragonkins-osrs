@@ -37,6 +37,11 @@ button,input,select{font:inherit;color:inherit}
 .tabs a{gap:8px}.tabs svg{width:18px;height:18px;fill:currentColor;flex:none;shape-rendering:crispEdges}.tabs .stab svg{fill:#ff6b7d}
 .tabs .dtab svg{shape-rendering:auto;fill:#8a93ff}.tabs .dtab[aria-current] svg{fill:#a3aaff}
 .tabs a[hidden]{display:none!important}
+/* glow on hover for every card and panel */
+.card,.role,.wkc,.feat,.live,.ev,.rpanel,.sc,.mact,.wom,.rkguide,.perks li,.facts li,.mstats div,.rkstats button,.archl li,.hrace,.about,.scard{transition:border-color .25s,box-shadow .25s,transform .25s cubic-bezier(.3,1.4,.5,1)}
+.card:hover,.role:hover,.wkc:hover,.feat:hover,.live:hover,.ev:hover,.rpanel:hover,.sc:hover,.mact:hover,.wom:hover,.rkguide:hover,.perks li:hover,.facts li:hover,.mstats div:hover,.rkstats button:hover,.archl li:hover,.hrace:hover,.about:hover,.scard:hover,.card:focus-within,.wkc:focus-within,.feat:focus-within,.ev:focus-within,.sc:focus-within{border-color:#5a9ce8!important;box-shadow:0 0 0 1px rgba(120,180,255,.5),0 0 28px rgba(90,156,232,.55),0 14px 34px rgba(0,0,0,.45)!important}
+.card:hover,.role:hover,.feat:hover,.ev:hover,.sc:hover,.perks li:hover,.facts li:hover,.mstats div:hover,.rkstats button:hover,.archl li:hover,.wkc:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.card,.role,.wkc,.feat,.live,.ev,.rpanel,.sc,.mact,.wom,.rkguide,.perks li,.facts li,.mstats div,.rkstats button,.archl li,.hrace,.about,.scard{transition:none}.card:hover,.role:hover,.wkc:hover,.feat:hover,.live:hover,.ev:hover,.rpanel:hover,.sc:hover,.mact:hover,.wom:hover,.rkguide:hover,.perks li:hover,.facts li:hover,.mstats div:hover,.rkstats button:hover,.archl li:hover,.hrace:hover,.about:hover,.scard:hover{transform:none!important}}
 .tabs a,.brand{position:relative;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background-color .2s,box-shadow .2s,color .2s}
 .tabs a::after{content:"";position:absolute;left:14%;right:14%;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);transform:scaleX(0);transition:transform .25s ease-out;pointer-events:none}
 .tabs a:hover{transform:translateY(-2px);color:var(--gold2);box-shadow:0 6px 16px rgba(0,0,0,.35),0 0 14px rgba(90,156,232,.25)}
