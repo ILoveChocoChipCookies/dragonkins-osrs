@@ -124,7 +124,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
     <div>
       <span class="badge">Live now</span>
       <h3 id="hEvent">Dragonkins OSRS Bingo Event</h3>
-      <p style="margin:0;color:#d9ccb1">64 boss tiles on an 8×8 board. Rows further down are worth more, and full lines earn a bonus.</p>
+      <p style="margin:0;color:#d9ccb1">25 boss tiles on a 5×5 board, drawn from 64 bosses. Rows further down are harder and worth more, and full lines earn a bonus.</p>
       <div class="stats"><div><b id="sTeams">0</b><span>teams</span></div><div><b id="sTiles">0</b><span>tiles stamped</span></div><div><b id="sDrops">0</b><span>drops logged</span></div></div>
       <div class="ctas" style="justify-content:flex-start;margin-top:0"><a class="cta1" href="#bingo">Go to the board</a></div>
     </div>
@@ -452,7 +452,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
       <li id="fMemLi" hidden><b id="fMem">0</b><span>clan members, live from Wise Old Man</span></li>
       <li><b id="fStaff">0</b><span>staff keeping the clan running</span></li>
       <li><b>2</b><span>weekly competitions: Boss and Skill of the Week</span></li>
-      <li><b>64</b><span>boss tiles on our clan bingo board</span></li>
+      <li><b>64</b><span>bosses in our clan bingo pool</span></li>
     </ul>
   </div>
 </div>
@@ -528,7 +528,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
   <a class="feat" href="#bingo">
     <div class="art" aria-hidden="true"></div>
     <div class="tx"><span class="badge" id="fBadge">Live now</span><h3 id="fEvent">Dragonkins OSRS Bingo Event</h3>
-      <p id="fInfo">64 boss tiles. Pick your team, log your drops and climb the board.</p>
+      <p id="fInfo">A 5×5 board drawn from 64 bosses. Pick your team, log your drops and climb the board.</p>
       <span class="go" id="fGo">Open the bingo board</span></div>
   </a>
   <div class="liveadm" id="liveAdm" hidden><span id="liveTxt"></span><button class="btn" type="button" id="liveBtn2"></button></div>
@@ -853,7 +853,11 @@ h1{font:700 clamp(52px,9vw,96px)/1 'Pixelify Sans',ui-monospace,monospace;margin
 <style>
 main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;max-width:1260px;margin:0 auto;padding:18px 16px 48px;align-items:start}
 @media(max-width:1000px){main{grid-template-columns:minmax(0,1fr)}}
-.board{display:grid;grid-template-columns:auto repeat(8,minmax(0,1fr));gap:clamp(3px,.8vw,8px);width:min(100%,940px);margin:0 auto;
+.board{display:grid;grid-template-columns:auto repeat(8,minmax(0,1fr));gap:clamp(3px,.8vw,8px);width:min(100%,940px);margin:0 auto;}
+.board.b5{grid-template-columns:auto repeat(5,minmax(0,1fr));width:min(100%,760px);gap:clamp(4px,1vw,10px)}
+.tpts{position:absolute;right:5%;top:4%;z-index:2;font:700 clamp(10px,1.3vw,14px)/1 'Pixelify Sans',monospace;color:#fff;background:rgba(0,0,0,.6);border-radius:6px;padding:2px 5px}
+.board.b5 .lbl{font-size:clamp(11px,1.6vw,16px)}
+.board{
  padding:clamp(5px,1.2vw,14px);border-radius:16px;background:rgba(18,12,7,.8);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 3px #2d2218,0 20px 50px rgba(0,0,0,.55)}
 .tile{position:relative;aspect-ratio:1;border-radius:clamp(5px,1vw,10px);border:clamp(2px,.3vw,3px) solid var(--edge);cursor:pointer;padding:0;
  background:linear-gradient(#53432f,#45372a);box-shadow:inset 0 0 0 3px #6d5a43,inset 0 -6px 0 rgba(0,0,0,.2);
@@ -884,7 +888,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;max-width:1
 <main>
 <section aria-label="Bingo board">
   <div class="board" id="board"></div>
-  <p class="sample">64 bosses, one tile each. Use “Edit board” to rename a tile, change its icon or set its drops.</p>
+  <p class="sample">The board shows 25 of the 64 boss tiles. “Edit board” shows all 64 so you can rename a tile, change its icon or set its drops. “Randomise board” picks a new 25, keeping each row's difficulty.</p>
 </section>
 
 <style>
@@ -924,6 +928,7 @@ select{min-height:44px}
   <p class="adminnote" id="adminNote">Board, team and reset controls are for admins only.</p>
   <div class="tools" id="tools" hidden>
     <button class="btn" id="editBtn" aria-pressed="false">Edit board</button>
+    <button class="btn gold" id="shuffleBtn">Randomise board</button>
     <button class="btn" id="teamsBtn">Edit teams</button>
     <button class="btn" id="liveBtn"></button>
     <button class="btn danger" id="resetBtn">Reset marks</button>
@@ -1070,6 +1075,7 @@ input[type=password]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;
 <div id="rkEvList"></div>
 <div class="rbtns" style="justify-content:space-between;margin-top:12px"><span id="rkEvN" style="color:var(--mute);align-self:center">0 selected</span><span style="display:flex;gap:8px"><button class="btn" type="button" id="rkEvCancel">Cancel</button><button class="btn gold" type="submit">Add 1 event</button></span></div>
 </form></dialog>
+<dialog id="shufDlg"><form method="dialog"><h3>Randomise the bingo board?</h3><p>Picks 25 new tiles for the 5×5 board from all 64. Each row keeps its difficulty: row 1 uses the easiest tiles, row 5 the hardest, and every tile keeps its points. Marks on tiles that leave the board stop counting, so press Reset marks first if the event hasn't started.</p><div class="rbtns" style="justify-content:flex-end"><button class="btn" value="no">Cancel</button><button class="btn gold" value="yes">Randomise</button></div></form></dialog>
 <dialog id="liveDlg"><form method="dialog">
   <h3 id="liveDlgT">Stop the bingo event?</h3><p id="liveDlgP">Stamping will lock, the board keeps its final results, and the event leaves the Home page. You can start it again any time.</p>
   <div class="row"><button class="btn" value="no">Cancel</button><button class="btn gold" value="yes" id="liveDlgOk">Stop event</button></div>
@@ -1110,12 +1116,19 @@ const PWRE=/^[0-9a-f]{64}$/;
 async function hashPw(p){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dragonkins-bingo:"+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 function unlocked(t){const pw=cfg.teams[t]?.pw;if(!pw)return true;try{return localStorage.getItem("bingoUnlock"+t)===pw}catch(e){return false}}
 const rowPts=i=>1+1.5*Math.floor(i/8);
+// 5x5 play board drawn from the 64-tile pool; each board row keeps its difficulty band
+const BANDS=[[0,1],[2,3],[4],[5,6],[7]];
+const LINES5=[];for(let i=0;i<5;i++){LINES5.push([0,1,2,3,4].map(j=>i*5+j));LINES5.push([0,1,2,3,4].map(j=>j*5+i))}LINES5.push([0,6,12,18,24],[4,8,12,16,20]);
+function defLayout(){return BANDS.flatMap(b=>[0,1,2,3,4].map(c=>b[0]*8+c))}
+function layout(){const L=cfg.layout;return Array.isArray(L)&&L.length===25&&L.every(n=>Number.isInteger(n)&&n>=0&&n<64)&&new Set(L).size===25?L:defLayout()}
+function randLayout(){const rnd=n=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}};
+ return BANDS.flatMap(b=>{const pool=b.flatMap(r=>[0,1,2,3,4,5,6,7].map(c=>r*8+c));for(let i=pool.length-1;i>0;i--){const j=rnd(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}return pool.slice(0,5)})}
 const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
 function say(m){$("msg").textContent=m}
 
-function score(t){
- let tiles=0,tp=0;for(let i=0;i<64;i++)if(has(t,i)){tiles++;tp+=rowPts(i)}
- const done=LINES.filter(l=>l.every(i=>has(t,i)));
+function score(t){const L=layout();
+ let tiles=0,tp=0;for(const i of L)if(has(t,i)){tiles++;tp+=rowPts(i)}
+ const done=LINES5.map(l=>l.map(p=>L[p])).filter(l=>l.every(i=>has(t,i)));
  return{tiles,bingos:done.length,pts:tp+5*done.length,inline:new Set(done.flat())};
 }
 
@@ -1124,16 +1137,19 @@ function renderTeams(){
 }
 function renderBoard(){
  const s=score(team);
- $("board").classList.toggle("editing",editing);
- $("board").innerHTML=cfg.tiles.map((t,i)=>{
+ $("board").classList.toggle("editing",editing);$("board").classList.toggle("b5",!editing);
+ const L=layout(),order=editing?cfg.tiles.map((_,i)=>i):L;
+ $("board").innerHTML=order.map((i,pos)=>{const t=cfg.tiles[i];
   const done=has(team,i), ic=iconList(t.icons);
   const pt=cfg.teams.map((tm,k)=>marks.has(key(k,i))?tm:null).filter(Boolean);
   const pips=pt.slice(0,4).map(tm=>`<i class="helm" style="--c:${color(tm.color)}" title="${esc(tm.name)}"></i>`).join("")+(pt.length>4?`<b>+${pt.length-4}</b>`:"");
   const body=`<span class="art${ic.length>1?" two":""}">${ic.map(n=>`<img src="icons/${n}.png" alt="">`).join("")}</span><span class="lbl">${esc(t.label)}</span>`;
   const cls=["tile",done?"done":"",s.inline.has(i)?"inline":"",lastStamp===i?"stamp":""].join(" ");
-  const rh=i%8===0?`<div class="rh" aria-hidden="true">${fmt(rowPts(i))}<small>pts</small></div>`:"";
+  let rh="";
+  if(editing)rh=i%8===0?`<div class="rh" aria-hidden="true">${fmt(rowPts(i))}<small>pts</small></div>`:"";
+  else if(pos%5===0){const ps=L.slice(pos,pos+5).map(rowPts),lo=Math.min(...ps),hi=Math.max(...ps);rh=`<div class="rh" aria-hidden="true">${lo===hi?fmt(lo):fmt(lo)+"–"+fmt(hi)}<small>pts</small></div>`}
   return rh+`<button class="${cls}" data-i="${i}" aria-pressed="${done}" title="${esc(t.label+(done&&info.get(key(team,i))?.drop?" · "+info.get(key(team,i)).drop:""))}" aria-label="${esc(t.label)}${done?", done":""}">
-   <span class="pips">${pips}</span>${body}${done?`<span class="tick"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg></span>`:""}</button>`;
+   <span class="pips">${pips}</span>${editing?"":`<span class="tpts">${fmt(rowPts(i))}</span>`}${body}${done?`<span class="tick"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg></span>`:""}</button>`;
  }).join("");
  lastStamp=null;
 }
@@ -1222,7 +1238,7 @@ $("evDel").addEventListener("click",()=>{$("evDlg").close();saveEvents(events.fi
 function renderHome(){
  $("hEvent").textContent=cfg.event||"Bingo event";
  const rows=cfg.teams.map((t,i)=>({t,...score(i)})).sort((a,b)=>b.pts-a.pts||b.tiles-a.tiles);
- $("sTeams").textContent=cfg.teams.length;$("sTiles").textContent=marks.size;
+ $("sTeams").textContent=cfg.teams.length;$("sTiles").textContent=(()=>{const L=new Set(layout());return[...marks].filter(k=>L.has(+k.split("-")[1])).length})();
  $("sDrops").textContent=[...info.entries()].filter(([k,v])=>v.drop&&marks.has(k)).length;
  $("top3").innerHTML=rows.slice(0,3).map((r,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${color(r.t.color)}"></i><span class="nm">${esc(r.t.name)}</span><span class="pt">${fmt(r.pts)}</span></li>`).join("");
 }
@@ -1802,6 +1818,8 @@ $("teamForm").addEventListener("submit",async e=>{e.preventDefault();$("teamDlg"
  const next=structuredClone(cfg);next.teams=teams;next.event=$("evName").value.trim();saveCfg(next)});
 
 $("resetBtn").addEventListener("click",()=>{if(adminOnly())$("confirmDlg").showModal()});
+$("shuffleBtn").addEventListener("click",()=>{if(adminOnly())$("shufDlg").showModal()});
+$("shufDlg").addEventListener("close",()=>{if($("shufDlg").returnValue!=="yes"||!isAdmin)return;const next=structuredClone(cfg);next.layout=randLayout();if(editing){editing=false;$("editBtn").setAttribute("aria-pressed","false")}saveCfg(next)});
 $("confirmDlg").addEventListener("close",async()=>{
  if($("confirmDlg").returnValue!=="yes"||!isAdmin)return;
  const all=[...marks];marks.clear();render();
@@ -2024,7 +2042,7 @@ route();render();
  for(const id of ["botw","sotw"])db.doc("board/"+id).onSnapshot(s=>{wk[id]=cleanWk(s.exists?s.data():null,id==="botw");renderWeeks()},()=>{});
  db.doc("board/config").onSnapshot(s=>{
   if(s.exists){const d=s.data()||{};
-   cfg={event:typeof d.event==="string"?d.event:DEFAULT.event,live:d.live!==false,about:typeof d.about==="string"?d.about.slice(0,1500):"",staff:cleanStaff(d.staff),discord:typeof d.discord==="string"?d.discord.slice(0,120):"",wom:Number.isInteger(+d.wom)&&+d.wom>0?+d.wom:0,
+   cfg={layout:Array.isArray(d.layout)?d.layout.slice(0,25).map(n=>Math.floor(+n)):undefined,event:typeof d.event==="string"?d.event:DEFAULT.event,live:d.live!==false,about:typeof d.about==="string"?d.about.slice(0,1500):"",staff:cleanStaff(d.staff),discord:typeof d.discord==="string"?d.discord.slice(0,120):"",wom:Number.isInteger(+d.wom)&&+d.wom>0?+d.wom:0,
     teams:Array.isArray(d.teams)&&d.teams.length?d.teams.slice(0,20).map(t=>({name:String(t?.name??"Team"),color:color(t?.color),pw:PWRE.test(t?.pw)?t.pw:""})):DEFAULT.teams,
     tiles:Array.isArray(d.tiles)&&d.tiles.length===64?d.tiles.map(t=>({icons:iconList(t?.icons),label:String(t?.label??""),drops:Array.isArray(t?.drops)?t.drops.map(x=>String(x).slice(0,80)).slice(0,40):[]})):DEFAULT.tiles};
   }
