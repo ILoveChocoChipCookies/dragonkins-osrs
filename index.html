@@ -634,7 +634,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 <div class="rwrap">
   <div class="rhead"><div><h2>Tile Race</h2><p id="rStatus">Pick your team, complete your tile, race to the finish.</p></div></div>
   <nav class="rteams" id="rTeams" aria-label="Choose your team"></nav>
-  <div style="margin:-4px 0 12px"><button class="symb" type="button" id="symR" data-symfor="t" hidden>Change team icon</button></div>
+  <div style="margin:-4px 0 12px"><button class="symb" type="button" id="symR" data-symfor="rt" hidden>Change team icon</button></div>
   <div class="rgrid">
     <div class="rboard" id="rBoard"></div>
     <aside class="rside">
@@ -651,7 +651,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
         <li><b>Ladders</b>: land at the bottom, then complete that tile to climb to the top (instead of rolling). <b>Snakes</b> slide you down as soon as you land on the head. Neither moves you more than 6 tiles.</li>
         <li>Red skull tiles are extra-hard tasks. First team to complete the last tile wins.</li></ul></section>
       <section class="rpanel"><h3>Race log</h3><ol class="rlog" id="rLog"></ol></section>
-      <section class="rpanel" id="rAdmin" hidden><h3>Admin</h3><div class="rbtns"><button class="btn" id="rLiveBtn"></button><button class="btn" id="rEditBtn" aria-pressed="false">Edit tiles</button><button class="btn gold" id="rRandBtn">Randomise board</button><button class="btn danger" id="rResetBtn">Reset race</button></div><p style="font-size:13px;color:var(--mute);margin:10px 0 0">Move a team by picking a tile next to its name in Standings.</p></section>
+      <section class="rpanel" id="rAdmin" hidden><h3>Admin</h3><div class="rbtns"><button class="btn" id="rLiveBtn"></button><button class="btn" id="rEditBtn" aria-pressed="false">Edit tiles</button><button class="btn" id="rpEditBtn">Edit players</button><button class="btn gold" id="rRandBtn">Randomise board</button><button class="btn danger" id="rResetBtn">Reset race</button></div><p style="font-size:13px;color:var(--mute);margin:10px 0 0">Move a team by picking a tile next to its name in Standings.</p></section>
     </aside>
   </div>
 </div>
@@ -1090,6 +1090,8 @@ input[type=password]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;
 <dialog id="shufDlg"><form method="dialog"><h3>Randomise the bingo board?</h3><p>Picks 25 new tiles for the 5×5 board from all 64. Each row keeps its difficulty: row 1 uses the easiest tiles, row 5 the hardest, and every tile keeps its points. Marks on tiles that leave the board stop counting, so press Reset marks first if the event hasn't started.</p><div class="rbtns" style="justify-content:flex-end"><button class="btn" value="no">Cancel</button><button class="btn gold" value="yes">Randomise</button></div></form></dialog>
 <dialog id="symDlg" style="width:min(640px,94vw)"><form method="dialog"><h3 id="symT">Choose an icon</h3><p style="margin:0;color:var(--mute);font-size:14px">Pick a clan motif symbol or keep the helm. Everyone sees the change.</p><div id="symGrid"></div><p id="symErr" style="color:#ff8a7a;font-size:14px;min-height:1.2em;margin:8px 0 0"></p><div class="rbtns" style="justify-content:flex-end"><button class="btn" value="no">Close</button></div></form></dialog>
 <dialog id="spwDlg"><form id="spwForm"><h3 id="spwT">Player</h3><label for="spwIn">Enter your Nella Says password to play as this player.</label><input type="password" id="spwIn" autocomplete="current-password"><p id="spwErr" role="alert" style="color:#ff8a7a;min-height:1.2em"></p><div class="rbtns" style="justify-content:flex-end"><button class="btn" type="button" id="spwCancel">Cancel</button><button class="btn gold">Unlock</button></div></form></dialog>
+<dialog id="rpDlg" style="width:min(680px,94vw)"><form id="rpForm"><h3>Tile race players</h3><p style="margin:0 0 8px;color:var(--mute);font-size:14px">Up to 20 players or teams for the race, separate from the bingo teams. Set a password to stop others moving for them. Leave a password blank to keep the current one (or none). Leave a name blank to remove that player. With no players here, the race uses the bingo teams.</p><div id="rpList" style="max-height:55vh;overflow:auto;padding-right:4px"></div><div class="rbtns" style="justify-content:flex-end"><button class="btn" type="button" id="rpCancel">Cancel</button><button class="btn gold" type="submit">Save players</button></div></form></dialog>
+<dialog id="rpwDlg"><form id="rpwForm"><h3 id="rpwT">Player</h3><label for="rpwIn">Enter the password to race as this player.</label><input type="password" id="rpwIn" autocomplete="current-password"><p id="rpwErr" role="alert" style="color:#ff8a7a;min-height:1.2em"></p><div class="rbtns" style="justify-content:flex-end"><button class="btn" type="button" id="rpwCancel">Cancel</button><button class="btn gold">Unlock</button></div></form></dialog>
 <dialog id="liveDlg"><form method="dialog">
   <h3 id="liveDlgT">Stop the bingo event?</h3><p id="liveDlgP">Stamping will lock, the board keeps its final results, and the event leaves the Home page. You can start it again any time.</p>
   <div class="row"><button class="btn" value="no">Cancel</button><button class="btn gold" value="yes" id="liveDlgOk">Stop event</button></div>
@@ -1131,7 +1133,8 @@ var MOTIFS=["Arrows","Axe and pickaxe","Bob","Bones","Cabbage","Comedy","Compass
 var tsym={};
 function motifUrl(k){return"https://oldschool.runescape.wiki/images/Clan_symbol_-_"+k.replace(/ /g,"_")+".png"}
 var motifOK=true;try{const im=new Image();im.onerror=()=>{motifOK=false;if(typeof symAll==="function")symAll()};im.src=motifUrl("Skull")}catch(e){}
-function symOf(o){if(!o||!motifOK)return"";let k=cfg.teams.indexOf(o),v=k>=0?tsym["t"+k]:"";if(!v&&typeof says!=="undefined"&&says&&says.players){k=says.players.indexOf(o);if(k>=0)v=tsym["p"+k]}return MOTIFS.includes(v)?v:""}
+function symOf(o){if(!o||!motifOK)return"";let k=cfg.teams.indexOf(o),v=k>=0?tsym["t"+k]:"";if(!v&&typeof says!=="undefined"&&says&&says.players){k=says.players.indexOf(o);if(k>=0)v=tsym["p"+k]}
+ if(!v&&typeof race!=="undefined"&&race&&race.players){k=race.players.indexOf(o);if(k>=0)v=tsym["r"+k]}return MOTIFS.includes(v)?v:""}
 function symV(o){const v=symOf(o);return v?`;--s:url('${motifUrl(v)}')`:""}
 function symA(o){return symOf(o)?" data-sym":""}
 async function hashPw(p){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dragonkins-bingo:"+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
@@ -1737,7 +1740,7 @@ rkGuide();
 
 /* ---------- team / player icons (clan motif symbols) ---------- */
 var symKey="";
-function symOpen(kind){const idx=kind==="t"?team:sMe;if(idx<0)return;const o=kind==="t"?cfg.teams[idx]:says.players[idx];if(!o)return;
+function symOpen(kind){if(kind==="rt")kind=race.players&&race.players.length?"r":"t";const idx=kind==="t"?(location.hash==="#race"?rTm:team):kind==="r"?rTm:sMe;if(idx<0)return;const o=kind==="t"?cfg.teams[idx]:kind==="r"?race.players[idx]:says.players[idx];if(!o)return;
  symKey=kind+idx;const cur=tsym[symKey]||"";$("symT").textContent=`Choose an icon for ${o.name}`;$("symErr").textContent="";
  const c=kind==="t"?color(o.color):o.color;
  $("symGrid").innerHTML=[["","Helm"],...MOTIFS.map(m=>[m,m])].map(([k,l])=>`<button type="button" data-sympick="${esc(k)}" aria-pressed="${k===cur}"><i class="helm" style="--c:${c}${k?`;--s:url('${motifUrl(k)}')`:""}"${k?" data-sym":""}></i>${esc(l)}</button>`).join("");
@@ -1755,6 +1758,21 @@ $("spwForm").addEventListener("submit",async e=>{e.preventDefault();const i=sPwF
  try{localStorage.setItem("saysUnlock"+i,h)}catch(x){}$("spwDlg").close();
  sMe=i;try{localStorage.setItem("saysMe",String(sMe))}catch(x){}renderSays();
  if(says.live&&!sT(sMe).task){const m=sT(sMe);await saveSP(sMe,{...m,...sDeal(sMe)})}});
+
+/* ---------- tile race players ---------- */
+$("rpEditBtn").addEventListener("click",()=>{if(!adminOnly())return;
+ const list=[...(race.players||[])];while(list.length<20)list.push({name:"",color:PALETTE[list.length],pw:""});
+ $("rpList").innerHTML=list.map((p,i)=>`<div class="prow"><span>${i+1}</span><input type="text" maxlength="24" value="${esc(p.name)}" aria-label="Player ${i+1} name" placeholder="Player or team name"><input type="password" maxlength="40" autocomplete="new-password" aria-label="Player ${i+1} password" placeholder="${p.pw?"Password set (type to change)":"Password (optional)"}"><input type="color" value="${p.color}" aria-label="Player ${i+1} colour"></div>`).join("");
+ $("rpDlg").showModal()});
+$("rpCancel").addEventListener("click",()=>$("rpDlg").close());
+$("rpForm").addEventListener("submit",async e=>{e.preventDefault();const old=race.players||[],players=[];
+ for(const [i,r] of [...$("rpList").querySelectorAll(".prow")].entries()){const name=r.querySelector("input[type=text]").value.trim();if(!name)continue;const np=r.querySelector("input[type=password]").value;
+  const prev=old.find(p=>p.name===name)||old[i];players.push({name,color:r.querySelector("input[type=color]").value,pw:np?await hashRPw(np):(prev&&prev.name===name?prev.pw:"")})}
+ $("rpDlg").close();await saveRace({...race,players});rSay(players.length?`Saved ${players.length} race player${players.length===1?"":"s"}. Reset the race if it hasn't started yet.`:"The race now uses the bingo teams.")});
+$("rpwCancel").addEventListener("click",()=>$("rpwDlg").close());
+$("rpwForm").addEventListener("submit",async e=>{e.preventDefault();const i=rPwFor,p=race.players[i];if(!p)return;
+ const h=await hashRPw($("rpwIn").value);if(h!==p.pw){$("rpwErr").textContent="That password isn't right.";return}
+ try{localStorage.setItem("raceUnlock"+i,h)}catch(x){}$("rpwDlg").close();rSelect(i)});
 function route(){
  let v=location.hash.slice(1);if(!VIEWS[v])v="home";
  const tabOf=k=>k==="bingo"||k==="race"||k==="says"?"events":k;
@@ -1832,6 +1850,7 @@ async function saveCfg(next){
  catch(e){cfg=prev;render();say("Only the board owner or editors can change the board.")}
 }
 
+var pwAfter=null;
 function selectTeam(t){team=t;try{localStorage.setItem("bingoTeam",t)}catch(x){}render()}
 let pwTeam=-1;
 $("teams").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const t=+b.dataset.t;
@@ -1842,7 +1861,8 @@ $("pwForm").addEventListener("submit",async e=>{e.preventDefault();
  let h="";try{h=await hashPw($("pwIn").value)}catch(x){$("pwErr").textContent="This browser can't check passwords.";return}
  if(h!==cfg.teams[pwTeam]?.pw){$("pwErr").textContent="Wrong password. Try again.";$("pwIn").select();return}
  try{localStorage.setItem("bingoUnlock"+pwTeam,h)}catch(x){}
- $("pwDlg").close();selectTeam(pwTeam)});
+ $("pwDlg").close();if(pwAfter){const f=pwAfter;pwAfter=null;f()}else selectTeam(pwTeam)});
+$("pwCancel").addEventListener("click",()=>{pwAfter=null});
 $("board").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;const i=+b.dataset.i;
  if(editing&&isAdmin)openTile(i);else toggle(i)});
 $("editBtn").addEventListener("click",()=>{if(!editing&&!adminOnly())return;editing=!editing;$("editBtn").setAttribute("aria-pressed",editing);$("editBtn").textContent=editing?"Done editing":"Edit board";render()});
@@ -1887,7 +1907,7 @@ $("confirmDlg").addEventListener("close",async()=>{
 });
 
 const RACE_DEFAULT=[{"label": "Boss tile", "color": "white", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "yellow", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "yellow", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 10, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Start Over", "color": "red", "kind": "restart", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Repeat last tile", "color": "purple", "kind": "repeat", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "yellow", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Complete any 2 previous tiles", "color": "red", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 7, "tier": -1}, {"label": "Boss tile", "color": "yellow", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 19, "tier": -1}, {"label": "Skip 2 tiles", "color": "purple", "kind": "skip", "n": 2, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "yellow", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 14, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "1 level in RC / Agility", "color": "red", "kind": "task", "n": 0, "icon": "", "drops": ["Runecraft level", "Agility level"], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "yellow", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 27, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Back 2 tiles", "color": "purple", "kind": "back", "n": 2, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "yellow", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 21, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "yellow", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Clue worth over 500k", "color": "green", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "yellow", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 35, "tier": -1}, {"label": "Repeat last tile", "color": "purple", "kind": "repeat", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "yellow", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 30, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Jar Drop", "color": "red", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "yellow", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 43, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Skip 2 tiles", "color": "purple", "kind": "skip", "n": 2, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "yellow", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Back 2 tiles", "color": "purple", "kind": "back", "n": 2, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 39, "tier": -1}, {"label": "Boss tile", "color": "yellow", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "blue", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}, {"label": "Boss tile", "color": "white", "kind": "task", "n": 0, "icon": "", "drops": [], "jump": 0, "tier": -1}];
-let race={live:true,tiles:RACE_DEFAULT}, rteams={}, rEditing=false;
+var race={live:true,tiles:RACE_DEFAULT,players:[]}, rteams={}, rEditing=false;
 const SKULL='<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ddd" d="M4 1h8v1h1v1h1v6h-1v2h-1v2H4v-2H3V9H2V3h1V2h1z"/><path fill="#111" d="M4 5h3v3H4zM9 5h3v3H9zM7 9h2v1H7zM5 12h1v1H5zM7 12h1v1H7zM9 12h1v1H9z"/><path fill="#e22" d="M5 6h1v1H5zM10 6h1v1h-1z"/></svg>';
 const ARROW_F='<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#fff" stroke="#000" d="M1 6h8V2l6 6-6 6v-4H1z"/></svg>';
 const ARROW_B='<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#fff" stroke="#000" d="M15 6H7V2L1 8l6 6v-4h8z"/></svg>';
@@ -1897,7 +1917,13 @@ const RN=()=>race.tiles.length, RL=()=>race.tiles.length-1;
 function cleanRace(d){d=d&&typeof d==="object"?d:{};
  const okLen=Array.isArray(d.tiles)&&d.tiles.length>=16&&d.tiles.length<=64&&d.tiles.length%8===0,D=i=>RACE_DEFAULT[i]||RACE_DEFAULT[0];
  const t=okLen?d.tiles.map((x,i)=>({label:String(x?.label??"").slice(0,40)||"Tile",color:RCOL.includes(x?.color)?x.color:"blue",kind:["task","repeat","skip","back","restart"].includes(x?.kind)?x.kind:"task",n:Math.min(9,Math.max(0,Math.floor(+x?.n||0))),icon:ICONS.includes(x?.icon)?x.icon:"",tier:Number.isInteger(x?.tier)&&x.tier>=0&&x.tier<=7?x.tier:-1,jump:x?.jump===undefined?0:Math.min(64,Math.max(0,Math.floor(+x.jump||0))),drops:Array.isArray(x?.drops)?x.drops.map(v=>String(v).slice(0,80)).filter(Boolean).slice(0,30):[]})):RACE_DEFAULT;
- return{live:d.live!==false,tiles:t}}
+ return{live:d.live!==false,tiles:t,players:Array.isArray(d.players)?d.players.slice(0,20).map(p=>({name:String(p?.name??"").trim().slice(0,24),color:color(p?.color),pw:PWRE.test(p?.pw)?p.pw:""})).filter(p=>p.name):[]}}
+function RPL(){return race.players&&race.players.length?race.players:cfg.teams}
+var rTm=-1;try{const v=localStorage.getItem("raceMe");if(v!==null&&+v>=0&&+v<20)rTm=+v}catch(e){}
+async function hashRPw(p){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dragonkins-race:"+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function rUnl(i){if(!(race.players&&race.players.length))return unlocked(i);const pw=race.players[i]?.pw;if(!pw)return true;try{return localStorage.getItem("raceUnlock"+i)===pw}catch(e){return false}}
+function rSelect(i){rTm=i;try{localStorage.setItem("raceMe",String(i))}catch(e){}renderRace()}
+var rPwFor=-1;
 function cleanRTeam(d){d=d||{};return{pos:Math.min(63,Math.max(0,Math.floor(+d.pos||0))),finished:!!d.finished,finishedAt:+d.finishedAt||0,log:Array.isArray(d.log)?d.log.slice(-80).map(l=>({from:Math.min(63,Math.max(0,+l?.from||0)),to:Math.min(63,Math.max(0,+l?.to||0)),drop:String(l?.drop||"").slice(0,80),note:String(l?.note||"").slice(0,120),at:+l?.at||0,admin:!!l?.admin,fin:!!l?.fin,roll:Math.min(4,Math.max(0,Math.floor(+l?.roll||0)))})):[]}}
 const rT=t=>rteams[t]||cleanRTeam(null);
 const rPlace=i=>{const r=Math.floor(i/8),p=i%8;return{row:RN()/8-r,col:(r%2?7-p:p)+1}};
@@ -1912,8 +1938,11 @@ function resolveMove(from,roll){const L=RL();let to=Math.min(L,from+(roll||1)),n
   else break}
  return{to:Math.min(L,to),notes}}
 function rIcon(t){if(t.kind==="skip")return ARROW_F;if(t.kind==="back")return ARROW_B;if(t.kind==="repeat")return REPEAT;if(t.kind==="restart"||(t.color==="red"&&!t.icon))return SKULL;return t.icon?`<img src="icons/${t.icon}.png" alt="">`:""}
-function rStandings(){return cfg.teams.map((tm,i)=>({tm,i,...rT(i)})).sort((a,b)=>(b.finished-a.finished)||(a.finished&&b.finished?a.finishedAt-b.finishedAt:0)||b.pos-a.pos||((a.log.at(-1)?.at||0)-(b.log.at(-1)?.at||0)))}
-function renderRace(){
+function rStandings(){return RPL().map((tm,i)=>({tm,i,...rT(i)})).sort((a,b)=>(b.finished-a.finished)||(a.finished&&b.finished?a.finishedAt-b.finishedAt:0)||b.pos-a.pos||((a.log.at(-1)?.at||0)-(b.log.at(-1)?.at||0)))}
+var raceLoaded=!window.claude;
+function renderRace(){if(rTm>=0&&raceLoaded&&(rTm>=RPL().length||!rUnl(rTm))){rTm=-1}
+ if(rTm>=RPL().length||(rTm>=0&&!rUnl(rTm))){const k=rTm;rTm=-1;try{renderRace0()}finally{rTm=k}return}renderRace0()}
+function renderRace0(){
  const on=race.live;
  $("rfBadge").textContent=on?"Live now":"Ended";$("rfBadge").classList.toggle("off",!on);$("rfGo").textContent=on?"Open the tile race":"View final standings";
  $("rLiveBtn").textContent=on?"Stop race":"Start race";$("rLiveBtn2").textContent=on?"Stop race":"Start race";
@@ -1922,18 +1951,18 @@ function renderRace(){
  $("homeRace").hidden=!on;
  if(on){const all=st.flatMap(r=>r.log.map(l=>({...l,tm:r.tm})));
   $("hrInfo").textContent=`Snakes and ladders, OSRS style. ${RN()} boss tiles that get harder as you climb: get the drop, roll the dice, climb the ladders and dodge the snakes.`;
-  $("hrTeams").textContent=cfg.teams.length;$("hrRolls").textContent=all.filter(l=>l.roll).length;
+  $("hrTeams").textContent=RPL().length;$("hrRolls").textContent=all.filter(l=>l.roll).length;
   $("hrLad").textContent=all.reduce((n,l)=>n+(l.note.match(/climbed a ladder|completed the ladder tile/g)||[]).length,0);
   $("hrSnk").textContent=all.reduce((n,l)=>n+(l.note.match(/slid down a snake/g)||[]).length,0);
   const last=all.filter(l=>!l.admin).sort((a,b)=>b.at-a.at)[0];
   $("hrLast").hidden=!last;
   if(last)$("hrLast").innerHTML=last.fin?`<b>${esc(last.tm.name)}</b> finished the race!`:`<b>${esc(last.tm.name)}</b>${last.drop?` got ${esc(last.drop)},`:""} rolled ${last.roll||1} and moved to tile ${last.to+1}${last.note?` (${esc(last.note)})`:""}.`;
   $("hrTop").innerHTML=st.slice(0,3).map((r,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${color(r.tm.color)}${symV(r.tm)}"${symA(r.tm)}></i><span class="nm">${esc(r.tm.name)}</span><span class="pt">${r.finished?"🏁":`${r.pos+1}<small> / ${RN()}</small>`}</span><span class="bar"><span style="width:${r.finished?100:Math.round((r.pos+1)/RN()*100)}%"></span></span></li>`).join("")}
- $("rStatus").textContent=!on?"This race has ended. The board shows the final positions.":team<0?"Pick your team, complete your tile, race to the finish.":`Racing as ${cfg.teams[team].name}.`;
- $("symR").hidden=!(motifOK&&team>=0&&unlocked(team));if(team>=0)$("symR").innerHTML=`<i class="helm" style="--c:${color(cfg.teams[team]?.color)}${symV(cfg.teams[team])}"${symA(cfg.teams[team])}></i>Change team icon`;
- $("rTeams").innerHTML=cfg.teams.map((t,i)=>`<button class="chip" style="--c:${color(t.color)}${symV(t)}" data-rt="${i}" aria-pressed="${i===team}"><i class="helm"${symA(t)}></i>${esc(t.name)}${t.pw&&!unlocked(i)?`<svg aria-label="locked"><use href="#i-lock"/></svg>`:""}</button>`).join("");
- const mine=team>=0?rT(team):null;
- $("rBoard").innerHTML=race.tiles.map((t,i)=>{const p=rPlace(i),here=cfg.teams.map((tm,k)=>rT(k).pos===i&&!rT(k).finished?{tm,k}:null).filter(Boolean);
+ $("rStatus").textContent=!on?"This race has ended. The board shows the final positions.":rTm<0?"Pick your name, complete your tile, race to the finish.":`Racing as ${RPL()[rTm].name}.`;
+ $("symR").hidden=!(motifOK&&rTm>=0&&rUnl(rTm));if(rTm>=0)$("symR").innerHTML=`<i class="helm" style="--c:${color(RPL()[rTm]?.color)}${symV(RPL()[rTm])}"${symA(RPL()[rTm])}></i>Change rTm icon`;
+ $("rTeams").innerHTML=RPL().map((t,i)=>`<button class="chip" style="--c:${color(t.color)}${symV(t)}" data-rt="${i}" aria-pressed="${i===rTm}"><i class="helm"${symA(t)}></i>${esc(t.name)}${t.pw&&!rUnl(i)?`<svg aria-label="locked"><use href="#i-lock"/></svg>`:""}</button>`).join("");
+ const mine=rTm>=0?rT(rTm):null;
+ $("rBoard").innerHTML=race.tiles.map((t,i)=>{const p=rPlace(i),here=RPL().map((tm,k)=>rT(k).pos===i&&!rT(k).finished?{tm,k}:null).filter(Boolean);
   const dir=(i%8===7)?"↑":(Math.floor(i/8)%2?"←":"→");
   const tag=t.kind==="skip"?`+${t.n||2}`:t.kind==="back"?`-${t.n||2}`:t.jump?(t.jump-1>i?`▲${t.jump}`:`▼${t.jump}`):"";
   return `<div class="rt c-${t.color}${mine&&mine.pos===i&&!mine.finished?" mine":""}${mine&&(mine.finished||i<mine.pos)?" done":""}" style="grid-row:${p.row};grid-column:${p.col}" data-ri="${i}" title="${i+1}. ${esc(t.label)}">
@@ -1941,16 +1970,16 @@ function renderRace(){
    <span class="pc">${here.slice(0,5).map(({tm,k})=>`<i class="helm${rAnim.has(k)?" rhid":""}" data-tk="${k}" style="--c:${color(tm.color)}${symV(tm)}"${symA(tm)} title="${esc(tm.name)}"></i>`).join("")}</span>${i<RL()?`<span class="dir">${dir}</span>`:""}</div>`}).join("");
  rMoves();
  // current panel
- if(team<0)$("rCur").innerHTML=`<h3>Your tile</h3><p style="margin:0;color:var(--mute)">Pick your team above to see your tile and mark it done.</p>`;
- else{const m=rT(team),t=race.tiles[m.pos],prev=m.pos>0?race.tiles[m.pos-1]:null;
+ if(rTm<0)$("rCur").innerHTML=`<h3>Your tile</h3><p style="margin:0;color:var(--mute)">Pick your name above to see your tile and mark it done.</p>`;
+ else{const m=rT(rTm),t=race.tiles[m.pos],prev=m.pos>0?race.tiles[m.pos-1]:null;
   const task=t.kind==="repeat"&&prev?`Get the drop from tile ${m.pos}: ${prev.label}`:t.label;
-  $("rCur").innerHTML=m.finished?`<h3>Your tile</h3><p style="margin:0;color:#fff3d6;font-size:18px">${esc(cfg.teams[team].name)} has finished the race!</p>${isAdmin?`<div class="rbtns"><button class="btn" id="rUndo">Undo last move</button></div>`:""}<p id="rMsg" role="status"></p>`
+  $("rCur").innerHTML=m.finished?`<h3>Your tile</h3><p style="margin:0;color:#fff3d6;font-size:18px">${esc(RPL()[rTm].name)} has finished the race!</p>${isAdmin?`<div class="rbtns"><button class="btn" id="rUndo">Undo last move</button></div>`:""}<p id="rMsg" role="status"></p>`
   :`<h3>Your tile</h3><div class="cur"><span class="big rt c-${t.color}" style="aspect-ratio:auto">${m.pos+1}</span><div><b>${esc(task)}</b><span>Tile ${m.pos+1} of ${RN()}${t.tier>=0?` · ${["Easy","Medium","Hard","Elite"][t.tier>>1]}`:""}${t.drops.length?` · ${t.drops.length} possible drops`:""}</span></div></div>${rLadder(m.pos)>=0?`<p class="rlad">🪜 Ladder! Complete this tile to climb to tile ${rLadder(m.pos)+1}.</p>`:""}
    <div class="rbtns"><button class="btn gold" id="rDone"${on?"":" disabled"}>Mark tile done</button>${m.log.length&&isAdmin?`<button class="btn" id="rUndo">Undo last move</button>`:""}</div><p id="rMsg" role="status"></p>`}
  // standings
  $("rStand").innerHTML=st.map((r,k)=>`<li class="${k===0&&(r.finished||r.pos>0)?"win":""}"><span class="k">${k+1}</span><i class="helm" style="--c:${color(r.tm.color)}${symV(r.tm)}"${symA(r.tm)}></i><span class="nm">${esc(r.tm.name)}<small>${r.finished?"Finished":`Tile ${r.pos+1}: ${esc(race.tiles[r.pos].label)}`}</small></span>${isAdmin?`<select data-rmove="${r.i}" aria-label="Move ${esc(r.tm.name)}">${race.tiles.map((t,j)=>`<option value="${j}"${!r.finished&&r.pos===j?" selected":""}>${j+1}</option>`).join("")}<option value="fin"${r.finished?" selected":""}>Done</option></select>`:`<span class="ps">${r.finished?"🏁":r.pos+1}</span>`}</li>`).join("");
  // log
- const all=[];cfg.teams.forEach((tm,i)=>rT(i).log.forEach(l=>all.push({tm,l})));all.sort((a,b)=>b.l.at-a.l.at);
+ const all=[];RPL().forEach((tm,i)=>rT(i).log.forEach(l=>all.push({tm,l})));all.sort((a,b)=>b.l.at-a.l.at);
  $("rLog").innerHTML=all.length?all.slice(0,25).map(({tm,l})=>`<li><b style="--c:${color(tm.color)}">${esc(tm.name)}</b> ${l.admin?"moved by an admin to":l.fin?"finished the race!":`completed tile ${l.from+1}${l.drop?` with ${esc(l.drop)}`:""}${l.roll?`, rolled ${l.roll}`:""}, now on`} ${l.fin?"":`tile ${l.to+1}`}${l.note?`<br><span>${esc(l.note)}</span>`:""}</li>`).join(""):`<li><span>No moves yet.</span></li>`;
  $("rEditBtn").textContent=rEditing?"Done editing":"Edit tiles";
  drawJumps();
@@ -1982,7 +2011,7 @@ const rbRO=new ResizeObserver(()=>drawJumps());rbRO.observe($("rBoard"));
 /* ---------- tile race piece animation ---------- */
 var rAnim=new Set(),rPrev=null,rQ=new Map();
 var rReduce=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}})();
-function rMoves(){const now=cfg.teams.map((_,k)=>({pos:rT(k).pos,fin:rT(k).finished}));
+function rMoves(){const now=RPL().map((_,k)=>({pos:rT(k).pos,fin:rT(k).finished}));
  if(!rPrev||rPrev.length!==now.length){rPrev=now;return}
  const bd=$("rBoard"),vis=bd&&bd.offsetParent!==null&&!rReduce;
  now.forEach((n,k)=>{const p=rPrev[k];if(p.pos===n.pos&&p.fin===n.fin)return;if(!vis)return;
@@ -1995,7 +2024,7 @@ function rSpot(bd,i){const el=bd.querySelector(`.rt[data-ri="${i}"]`);if(!el)ret
 function rTf(x,y,s,rot){return`translate(${x}px,${y}px) translate(-50%,-50%) scale(${s}) rotate(${rot||0}deg)`}
 function rFollow(el){if(!el)return;const r=el.getBoundingClientRect(),h=innerHeight;if(r.top<80||r.bottom>h-20)try{el.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}}
 function rTrail(box,x,y,sz,col){const t=document.createElement("i");t.className="rtrail";t.style.cssText=`--c:${col};left:${x}px;top:${y}px;width:${sz}px;height:${sz}px`;box.append(t);setTimeout(()=>t.remove(),700)}
-function rFly(k,from,to,roll,fin){const bd=$("rBoard"),box=bd.parentElement;const tm=cfg.teams[k];if(!tm)return;
+function rFly(k,from,to,roll,fin){const bd=$("rBoard"),box=bd.parentElement;const tm=RPL()[k];if(!tm)return;
  const pts=[];if(roll&&to!==from){const land=Math.min(RL(),from+roll);for(let i=from+1;i<=land;i++)pts.push({i,hop:true});if(land!==to)pts.push({i:to,hop:false})}else pts.push({i:to,hop:false});
  const start=rSpot(bd,from);if(!start)return;const sp=[start,...pts.map(q=>{const s=rSpot(bd,q.i);return s?{...s,hop:q.hop}:null})].filter(Boolean);if(sp.length<2)return;
  rAnim.add(k);bd.querySelectorAll(`.helm[data-tk="${k}"]`).forEach(h=>h.classList.add("rhid"));
@@ -2019,32 +2048,33 @@ function rFly(k,from,to,roll,fin){const bd=$("rBoard"),box=bd.parentElement;cons
  setTimeout(step,100)}
 function rSay(m){const p=$("rMsg");if(p)p.textContent=m}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(!b)return;const t=+b.dataset.rt;
- if(unlocked(t))return selectTeam(t);
- pwTeam=t;$("pwTitle").textContent=cfg.teams[t].name;$("pwIn").value="";$("pwErr").textContent="";$("pwDlg").showModal();$("pwIn").focus()});
+ if(rUnl(t))return rSelect(t);
+ if(!(race.players&&race.players.length)){pwTeam=t;pwAfter=()=>rSelect(t);$("pwTitle").textContent=cfg.teams[t].name;$("pwIn").value="";$("pwErr").textContent="";$("pwDlg").showModal();$("pwIn").focus();return}
+ rPwFor=t;$("rpwT").textContent=RPL()[t].name;$("rpwIn").value="";$("rpwErr").textContent="";$("rpwDlg").showModal();$("rpwIn").focus()});
 async function saveRTeam(t,next){const prev=rteams[t];rteams[t]=next;renderRace();if(!db)return true;
  try{await db.doc("race/t"+t).set(next);return true}catch(x){rteams[t]=prev;renderRace();rSay(x&&x.code==="invalid_argument"?"You can view the race but not move. Ask an admin for Contributor access.":"That move didn't save. Try again.");return false}}
 document.addEventListener("click",e=>{
- if(e.target.closest("#rDone")){if(!race.live||team<0)return;const m=rT(team),t=race.tiles[m.pos],prev=m.pos>0?race.tiles[m.pos-1]:null;
+ if(e.target.closest("#rDone")){if(!race.live||rTm<0)return;const m=rT(rTm),t=race.tiles[m.pos],prev=m.pos>0?race.tiles[m.pos-1]:null;
   const drops=t.kind==="repeat"&&prev?prev.drops:t.drops;
   $("rDoneT").textContent=`Tile ${m.pos+1}: ${t.kind==="repeat"&&prev?"Repeat "+prev.label:t.label}`;
-  $("rDoneP").textContent=m.pos===RL()?"This is the last tile. Marking it done finishes the race for your team.":rLadder(m.pos)>=0?`This tile has a ladder. After you confirm, your team climbs to tile ${rLadder(m.pos)+1} instead of rolling.`:"After you confirm, your team rolls a 4-sided dice and moves forward 1 to 4 tiles.";
+  $("rDoneP").textContent=m.pos===RL()?"This is the last tile. Marking it done finishes the race for you.":rLadder(m.pos)>=0?`This tile has a ladder. After you confirm, you climb to tile ${rLadder(m.pos)+1} instead of rolling.`:"After you confirm, you roll a 4-sided dice and moves forward 1 to 4 tiles.";
   $("rDropBox").hidden=!drops.length;$("rDropSel").innerHTML=`<option value="">Choose a drop…</option>`+drops.map((d,n)=>`<option value="${n}">${esc(d)}</option>`).join("");
   $("rDoneErr").textContent="";$("rDoneDlg").showModal()}
- if(e.target.closest("#rUndo")){if(team<0||!adminOnly())return;const m=rT(team),l=m.log.at(-1);if(!l)return;
-  saveRTeam(team,{pos:l.from,finished:false,finishedAt:0,log:m.log.slice(0,-1)}).then(ok=>ok&&rSay("Last move undone."))}
+ if(e.target.closest("#rUndo")){if(rTm<0||!adminOnly())return;const m=rT(rTm),l=m.log.at(-1);if(!l)return;
+  saveRTeam(rTm,{pos:l.from,finished:false,finishedAt:0,log:m.log.slice(0,-1)}).then(ok=>ok&&rSay("Last move undone."))}
  const ti=e.target.closest(".rt[data-ri]");if(ti&&rEditing&&isAdmin)openRTile(+ti.dataset.ri);
 });
 $("rDoneCancel").addEventListener("click",()=>$("rDoneDlg").close());
-$("rDoneForm").addEventListener("submit",async e=>{e.preventDefault();const m=rT(team),t=race.tiles[m.pos],prev=m.pos>0?race.tiles[m.pos-1]:null;
+$("rDoneForm").addEventListener("submit",async e=>{e.preventDefault();const m=rT(rTm),t=race.tiles[m.pos],prev=m.pos>0?race.tiles[m.pos-1]:null;
  const drops=t.kind==="repeat"&&prev?prev.drops:t.drops;let drop="";
  if(drops.length){const v=$("rDropSel").value;if(v===""){$("rDoneErr").textContent="Choose a drop first.";return}drop=drops[+v]}
  $("rDoneDlg").close();
- if(m.pos===RL()){await saveRTeam(team,{pos:RL(),finished:true,finishedAt:Date.now(),log:[...m.log,{from:RL(),to:RL(),drop,note:"",at:Date.now(),fin:true}].slice(-80)});rSay("You finished the race!");return}
+ if(m.pos===RL()){await saveRTeam(rTm,{pos:RL(),finished:true,finishedAt:Date.now(),log:[...m.log,{from:RL(),to:RL(),drop,note:"",at:Date.now(),fin:true}].slice(-80)});rSay("You finished the race!");return}
  const lad=rLadder(m.pos);
- if(lad>=0){const from=m.pos;if(await saveRTeam(team,{pos:lad,finished:false,finishedAt:0,log:[...m.log,{from,to:lad,drop,roll:0,note:`completed the ladder tile and climbed from tile ${from+1} to tile ${lad+1}`,at:Date.now()}].slice(-80)}))rSay(`Ladder climbed! Now on tile ${lad+1}.`);return}
+ if(lad>=0){const from=m.pos;if(await saveRTeam(rTm,{pos:lad,finished:false,finishedAt:0,log:[...m.log,{from,to:lad,drop,roll:0,note:`completed the ladder tile and climbed from tile ${from+1} to tile ${lad+1}`,at:Date.now()}].slice(-80)}))rSay(`Ladder climbed! Now on tile ${lad+1}.`);return}
  const roll=rollD4(),r=resolveMove(m.pos,roll),from=m.pos;
  showRoll(roll,r,from);
- if(!await saveRTeam(team,{pos:r.to,finished:false,finishedAt:0,log:[...m.log,{from,to:r.to,drop,roll,note:r.notes.join("; "),at:Date.now()}].slice(-80)})){$("rollDlg").close();return}
+ if(!await saveRTeam(rTm,{pos:r.to,finished:false,finishedAt:0,log:[...m.log,{from,to:r.to,drop,roll,note:r.notes.join("; "),at:Date.now()}].slice(-80)})){$("rollDlg").close();return}
  rSay(`Rolled ${roll}. Now on tile ${r.to+1}.`)});
 function rollD4(){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return 1+(a[0]%4)}catch(x){return 1+Math.floor(Math.random()*4)}}
 function showRoll(roll,r,from){const face=$("dieN"),out=$("rollOut");out.textContent="Rolling…";$("rollOk").disabled=true;$("rollDlg").showModal();
@@ -2057,7 +2087,7 @@ document.addEventListener("change",e=>{const s2=e.target.closest("[data-rmove]")
  saveRTeam(t,{pos:to,finished:fin,finishedAt:fin?Date.now():0,log:[...m.log,{from:m.pos,to,drop:"",note:"",at:Date.now(),admin:true}].slice(-80)})});
 function askRLive(){if(!adminOnly())return;saveRace({...race,live:!race.live})}
 $("rLiveBtn").addEventListener("click",askRLive);$("rLiveBtn2").addEventListener("click",askRLive);
-async function saveRace(next){const prev=race;race=cleanRace(next);renderRace();renderLive();if(!db)return;try{await db.doc("board/race").set({live:race.live,tiles:race.tiles})}catch(x){race=prev;renderRace();renderLive();rSay("Only admins can change the race.")}}
+async function saveRace(next){const prev=race;race=cleanRace(next);renderRace();renderLive();if(!db)return;try{await db.doc("board/race").set({live:race.live,tiles:race.tiles,players:race.players})}catch(x){race=prev;renderRace();renderLive();rSay("Only admins can change the race.")}}
 $("rEditBtn").addEventListener("click",()=>{if(!adminOnly())return;rEditing=!rEditing;renderRace();rSay(rEditing?"Editing: click a tile to change it.":"")});
 let rEditIdx=-1;
 function alert0r(m){$("rtErr").textContent=m}
@@ -2081,7 +2111,7 @@ $("rRandBtn").addEventListener("click",()=>{if(adminOnly())$("rRandDlg").showMod
 $("rRandDlg").addEventListener("close",()=>{if($("rRandDlg").returnValue!=="yes"||!isAdmin)return;saveRace({...race,tiles:randomTiles()});rSay("New random board made from the bingo drops.")});
 $("rResetBtn").addEventListener("click",()=>{if(adminOnly())$("rResetDlg").showModal()});
 $("rResetDlg").addEventListener("close",async()=>{if($("rResetDlg").returnValue!=="yes"||!isAdmin)return;
- const blank={pos:0,finished:false,finishedAt:0,log:[]};for(let i=0;i<cfg.teams.length;i++){rteams[i]=blank;if(db){try{await db.doc("race/t"+i).set(blank)}catch(x){}}}renderRace();rSay("Race reset.")});
+ const blank={pos:0,finished:false,finishedAt:0,log:[]};for(let i=0;i<RPL().length;i++){rteams[i]=blank;if(db){try{await db.doc("race/t"+i).set(blank)}catch(x){}}}renderRace();rSay("Race reset.")});
 
 route();render();
 
@@ -2091,9 +2121,9 @@ route();render();
   $("tools").hidden=!isAdmin;$("adminNote").hidden=isAdmin;$("dcAdmin").hidden=!isAdmin;if(isAdmin)$("dcIn").value=cfg.discord||"";renderWeeks();renderStaff();renderEvents();renderLive();renderAbout();renderHiscores();renderRace();renderSays();renderWom();renderRanks();if(isAdmin){womKey="";womLoad()}if(!isAdmin&&editing){editing=false;render()}})();
  try{db=window.claude&&await window.claude.use("db")}catch(e){db=null}
  if(!db){clearTimeout(timer);$("status").innerHTML="<b>Practice mode</b> · stamps aren't shared here. Open the shared link to play with your clan.";return}
- db.doc("board/race").onSnapshot(s=>{race=cleanRace(s.exists?s.data():null);renderRace();renderLive()},()=>{});
+ db.doc("board/race").onSnapshot(s=>{race=cleanRace(s.exists?s.data():null);raceLoaded=true;renderRace();renderLive()},()=>{});
  db.collection("race").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^t(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanRTeam(d.data())}rteams=n;renderRace()},()=>{});
- db.collection("teamicons").onSnapshot(s=>{const n={};for(const d of s.docs)if(/^[tp]\d{1,2}$/.test(d.id)){const v=d.data()?.sym;if(MOTIFS.includes(v))n[d.id]=v}tsym=n;symAll()},()=>{});
+ db.collection("teamicons").onSnapshot(s=>{const n={};for(const d of s.docs)if(/^[tpr]\d{1,2}$/.test(d.id)){const v=d.data()?.sym;if(MOTIFS.includes(v))n[d.id]=v}tsym=n;symAll()},()=>{});
  db.doc("board/ranks").onSnapshot(s=>{rkData=rkClean(s.exists?s.data():null);renderRanks()},()=>{});
  db.doc("board/says").onSnapshot(s=>{says=cleanSays(s.exists?s.data():null);saysLoaded=true;renderSays();renderLive()},()=>{});
  db.collection("says").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^p(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanSP(d.data())}sp=n;renderSays()},()=>{});
