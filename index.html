@@ -1429,7 +1429,7 @@ function calItems(){const out=[];
  for(const h of (typeof hist!=="undefined"?hist:[])){if(!h.start)continue;have.add(h.id);out.push({id:h.id,cat:h.type==="sotw"?"sotw":"botw",title:h.title||(h.type==="sotw"?"Skill of the Week":"Boss of the Week"),start:h.start,end:h.end&&h.end>=h.start?h.end:h.start})}
  for(const w of womCal)if(!have.has(w.id)&&w.start)out.push(w);
  for(const y of new Set([calYr,new Date().getFullYear(),new Date().getFullYear()+1]))out.push({id:"bday-"+y,cat:"bday",title:"Dragonkins clan birthday",start:`${y}-11-30`,end:`${y}-11-30`,desc:"Happy birthday, Dragonkins! Another year of bossing, skilling and good times together."});
- return out.sort((a,b)=>a.start.localeCompare(b.start)||a.title.localeCompare(b.title))}
+ const seen=new Set();return out.filter(i=>{const k1="id:"+i.id,k2=[i.cat,i.title.toLowerCase(),i.start,i.end].join("|");if(seen.has(k1)||seen.has(k2))return false;seen.add(k1);seen.add(k2);return true}).sort((a,b)=>a.start.localeCompare(b.start)||a.title.localeCompare(b.title))}
 function calOn(items,day){return items.filter(i=>i.start<=day&&day<=i.end)}
 function renderCal(){if(!$("calYear"))return;
  const items=calItems(),today=ymd(new Date());if(!calSel)calSel=today;
@@ -1769,7 +1769,7 @@ function womLabel(c,kind){const m=womMetricsOf(c);
 function womDay(iso,end){const d=new Date(iso);if(isNaN(d))return"";if(end)d.setTime(d.getTime()-1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
 function womEntries(det){return(Array.isArray(det?.participations)?det.participations:[]).map(p=>{const ds=Array.isArray(p?.deltas)?p.deltas:[];const d=ds.find(x=>x?.metric==="total")||ds[0];
  const v=Math.max(0,Math.floor(+(d?.values?.gained??p?.progress?.gained??0)||0));return{name:String(p?.player?.displayName||"").slice(0,24),score:v}}).filter(x=>x.name&&x.score>0)}
-async function womAllComps(id,force){let all=[];for(let off=0;off<500;off+=50){const L=await womGet(`/groups/${id}/competitions?limit=50&offset=${off}`,force);if(!Array.isArray(L))break;all=all.concat(L);if(L.length<50)break}return all}
+async function womAllComps(id,force){const all=new Map();for(let off=0;off<500;off+=50){const L=await womGet(`/groups/${id}/competitions?limit=50&offset=${off}`,force);if(!Array.isArray(L))break;let fresh=0;for(const c of L)if(c&&c.id!=null&&!all.has(c.id)){all.set(c.id,c);fresh++}if(L.length<50||!fresh)break}return[...all.values()]}
 var womPast=[],womImporting=false,womCount=null;
 function womRec(x,kind,det){const en=womEntries(det);if(!en.length)return null;const lb=womLabel(x,kind);
  return{id:"wom-"+x.id,type:kind,title:lb.title,icon:lb.icon,start:womDay(x.startsAt),end:womDay(x.endsAt,true),entries:en.sort((a,b)=>b.score-a.score).slice(0,100)}}
