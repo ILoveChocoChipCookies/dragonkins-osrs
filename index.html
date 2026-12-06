@@ -246,7 +246,9 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 
 <div id="v-calendar" hidden>
 <style>
-#v-calendar{min-height:calc(100vh - 66px);background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(90,156,232,.16),transparent 70%),linear-gradient(180deg,#0a1420,#070e16)}
+#v-calendar{min-height:calc(100vh - 66px);background:linear-gradient(180deg,rgba(4,12,24,.35) 0%,rgba(4,12,24,.55) 45%,rgba(3,9,18,.8) 100%),url(calendar-bg.jpg) center top/cover fixed no-repeat,#06101c}
+@supports (-webkit-touch-callout:none){#v-calendar{background-attachment:scroll}}
+.calhead h2{text-shadow:0 3px 0 #010f1f,0 0 16px rgba(0,0,0,.8)}.calhead .sub,.calkey{color:#e3ecf5!important;text-shadow:0 1px 4px #000}
 .cals{max-width:1320px;margin:0 auto;padding:clamp(28px,4vw,56px) 16px 60px}
 .calhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .calhead h2{font:700 clamp(32px,4.4vw,48px)/1.1 'Pixelify Sans',monospace;color:var(--gold);margin:0}
@@ -262,7 +264,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 @media(max-width:1250px) and (min-width:1001px){.calyear{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.calyear{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(max-width:520px){.calyear{grid-template-columns:minmax(0,1fr)}}
-.calm{background:rgba(15,28,42,.9);border:2px solid #1b3048;border-radius:14px;padding:12px 10px 10px;transition:border-color .25s,box-shadow .25s}
+.calm{background:rgba(9,22,38,.78);backdrop-filter:blur(3px);border:2px solid #1b3048;border-radius:14px;padding:12px 10px 10px;transition:border-color .25s,box-shadow .25s}
 .calm.now{border-color:#305a8a;box-shadow:inset 0 0 0 1px #203b5a}
 .calm:hover{border-color:#5a9ce8;box-shadow:0 0 0 1px rgba(120,180,255,.4),0 0 22px rgba(90,156,232,.35)}
 .calm h3{display:flex;justify-content:space-between;align-items:baseline;font:700 18px/1.2 'Chakra Petch',system-ui,sans-serif;color:#e0eaf5;margin:0 4px 8px}
