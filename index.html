@@ -975,6 +975,15 @@ img.acct{width:auto;height:13px;border:0;border-radius:0;image-rendering:pixelat
 .nella .ntorso{position:absolute;left:35.444%;top:44.75%;width:26.556%;height:auto}
 .nella .nhead{position:absolute;left:42.556%;top:34.964%;width:13.222%;height:auto;transform-origin:47.9% 95%;animation:nlook 8s ease-in-out infinite}
 .nella.talk .nhead{animation:nnod .28s ease-in-out infinite alternate}
+.nella .nhand{position:absolute;height:auto}
+.nella .nhand.l{left:35.444%;top:56.371%;width:5.111%;transform-origin:78% 8%;animation:ntapL 5.2s ease-in-out infinite}
+.nella .nhand.r{left:53.889%;top:57.492%;width:4.333%;transform-origin:79% 8%;animation:ntapR 6.4s ease-in-out 1.3s infinite}
+@keyframes ntapL{0%,58%,100%{transform:rotate(0)}62%{transform:rotate(7deg)}66%{transform:rotate(0)}70%{transform:rotate(6deg)}74%{transform:rotate(0)}78%{transform:rotate(7deg)}82%{transform:rotate(0)}}
+@keyframes ntapR{0%,40%,100%{transform:rotate(0) translateY(0)}48%{transform:rotate(-4deg) translateY(-1.5%)}60%{transform:rotate(-4deg) translateY(-1.5%)}68%{transform:rotate(0) translateY(0)}}
+.nella.talk .nhand.l{animation:ntalkL .9s ease-in-out infinite alternate}
+.nella.talk .nhand.r{animation:ntalkR 1.1s ease-in-out infinite alternate}
+@keyframes ntalkL{from{transform:rotate(0)}to{transform:rotate(9deg) translate(-3%,-4%)}}
+@keyframes ntalkR{from{transform:rotate(0)}to{transform:rotate(-8deg) translate(2%,-5%)}}
 .nella.talk .nup{animation-duration:2.2s}
 @keyframes nbreathe{0%,100%{transform:none}50%{transform:translateY(-.35%) scale(1.008,1.02)}}
 @keyframes nlook{0%,100%{transform:rotate(0)}20%{transform:rotate(-3deg)}35%{transform:rotate(-3deg)}55%{transform:rotate(0)}70%{transform:rotate(2.5deg)}85%{transform:rotate(2.5deg)}}
@@ -984,7 +993,7 @@ img.acct{width:auto;height:13px;border:0;border-radius:0;image-rendering:pixelat
 @keyframes naura{0%,100%{opacity:.5;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
 @keyframes nember{0%{opacity:0;transform:translate(0,0) scale(1)}10%{opacity:1}70%{opacity:.8}100%{opacity:0;transform:translate(18px,-260px) scale(.4)}}
 @keyframes ntalk{from{transform:scaleY(1)}to{transform:scaleY(1.012) translateY(-1px)}}
-@media(prefers-reduced-motion:reduce){.scard .nella,.nella .nglow,.nella .aura,.nella .embers i,.nella .nup,.nella .nhead,.nella.talk .nhead{animation:none}.nella .embers{display:none}}
+@media(prefers-reduced-motion:reduce){.scard .nella,.nella .nglow,.nella .aura,.nella .embers i,.nella .nup,.nella .nhead,.nella.talk .nhead,.nella .nhand,.nella.talk .nhand{animation:none!important}.nella .embers{display:none}}
 @media(max-width:620px){.scard{grid-template-columns:minmax(0,1fr)}.scard .nella{width:100%;max-width:380px;margin:0 auto}}
 .bubble{position:relative;background:#ebf1f8;color:#001832;border-radius:18px;padding:20px 22px;box-shadow:0 8px 0 #4a85c9,0 16px 30px rgba(0,0,0,.45)}
 .bubble::before{content:"";position:absolute;left:-16px;top:46px;border:12px solid transparent;border-right:18px solid #ebf1f8;border-left:0}
@@ -1032,7 +1041,7 @@ img.acct{width:auto;height:13px;border:0;border-radius:0;image-rendering:pixelat
   <nav class="rteams" id="sPlayers" aria-label="Choose your name"></nav>
   <div style="margin:-4px 0 12px"><button class="symb" type="button" id="symS" data-symfor="p" hidden>Change my icon</button></div>
   <div class="sgrid">
-    <section class="scard" id="sBox"><div class="sfx" id="sFx" role="alert" hidden></div><div class="nella" id="sNella"><span class="aura" aria-hidden="true"></span><img class="nbody" src="nella-throne.png" alt="Nella sitting on a throne of skulls"><img class="nglow" src="nella-glow.png" alt="" aria-hidden="true"><span class="nup" aria-hidden="true"><img class="ntorso" src="nella-torso.png" alt=""><img class="nhead" src="nella-head.png" alt=""></span><span class="embers" aria-hidden="true"><i style="--x:12%;--d:0s;--t:5.5s;--s:4px"></i><i style="--x:24%;--d:1.8s;--t:6.5s;--s:3px"></i><i style="--x:33%;--d:3.1s;--t:5s;--s:5px"></i><i style="--x:45%;--d:0.7s;--t:7s;--s:3px"></i><i style="--x:58%;--d:2.4s;--t:6s;--s:4px"></i><i style="--x:66%;--d:4.2s;--t:5.2s;--s:3px"></i><i style="--x:74%;--d:1.1s;--t:6.8s;--s:5px"></i><i style="--x:85%;--d:3.6s;--t:5.8s;--s:4px"></i><i style="--x:20%;--d:5s;--t:6.2s;--s:3px"></i><i style="--x:52%;--d:4.6s;--t:5.4s;--s:4px"></i></span></div><div class="bubble" id="sCard"></div></section>
+    <section class="scard" id="sBox"><div class="sfx" id="sFx" role="alert" hidden></div><div class="nella" id="sNella"><span class="aura" aria-hidden="true"></span><img class="nbody" src="nella-throne.png" alt="Nella sitting on a throne of skulls"><img class="nglow" src="nella-glow.png" alt="" aria-hidden="true"><span class="nup" aria-hidden="true"><img class="ntorso" src="nella-torso.png" alt=""><img class="nhead" src="nella-head.png" alt=""><img class="nhand l" src="nella-handL.png" alt=""><img class="nhand r" src="nella-handR.png" alt=""></span><span class="embers" aria-hidden="true"><i style="--x:12%;--d:0s;--t:5.5s;--s:4px"></i><i style="--x:24%;--d:1.8s;--t:6.5s;--s:3px"></i><i style="--x:33%;--d:3.1s;--t:5s;--s:5px"></i><i style="--x:45%;--d:0.7s;--t:7s;--s:3px"></i><i style="--x:58%;--d:2.4s;--t:6s;--s:4px"></i><i style="--x:66%;--d:4.2s;--t:5.2s;--s:3px"></i><i style="--x:74%;--d:1.1s;--t:6.8s;--s:5px"></i><i style="--x:85%;--d:3.6s;--t:5.8s;--s:4px"></i><i style="--x:20%;--d:5s;--t:6.2s;--s:3px"></i><i style="--x:52%;--d:4.6s;--t:5.4s;--s:4px"></i></span></div><div class="bubble" id="sCard"></div></section>
     <aside class="rside">
       <section class="rpanel"><h3>Scores</h3><ol class="rstand stand2" id="sStand"></ol></section>
       <section class="rpanel"><h3>How it works</h3><ul class="rrules">
