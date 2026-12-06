@@ -127,6 +127,15 @@ button,input,select{font:inherit;color:inherit}
 .steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px;max-width:760px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;background:rgba(15,28,42,.88);border:2px solid #1b3048;border-radius:14px;padding:14px 18px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:linear-gradient(#74aff2,#3379c9);color:#001832;font-weight:700;font-size:22px}
+.steps li{position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.3,1.4,.5,1),border-color .25s,box-shadow .25s,background-color .25s}
+.steps li::before{transition:transform .45s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.steps li::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:35%;background:linear-gradient(100deg,transparent,rgba(160,205,255,.22),transparent);transform:skewX(-18deg);pointer-events:none;opacity:0}
+.steps li:hover{transform:translateX(8px) translateY(-2px);border-color:#5a9ce8;background-color:rgba(20,38,58,.95);box-shadow:0 0 0 1px rgba(120,180,255,.5),0 0 26px rgba(90,156,232,.5),0 12px 30px rgba(0,0,0,.45)}
+.steps li:hover::before{transform:rotate(-8deg) scale(1.15);box-shadow:0 0 16px rgba(138,193,255,.9)}
+.steps li:hover::after{animation:stepshine .8s ease-out}
+.steps li:hover a{color:#fff!important}
+@keyframes stepshine{0%{left:-40%;opacity:1}100%{left:120%;opacity:1}}
+@media(prefers-reduced-motion:reduce){.steps li,.steps li::before{transition:none}.steps li:hover,.steps li:hover::before{transform:none}.steps li:hover::after{animation:none}}
 .samp{font-size:13px;color:var(--mute);margin:14px 0 0}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px;border-top:1px solid #1b3048}
 </style>
