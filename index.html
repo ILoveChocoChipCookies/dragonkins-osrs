@@ -37,9 +37,12 @@ button,input,select{font:inherit;color:inherit}
 .tabs a{gap:8px}.tabs svg{width:18px;height:18px;fill:currentColor;flex:none;shape-rendering:crispEdges}.tabs .stab svg{fill:#ff6b7d}
 .tabs .dtab svg{shape-rendering:auto;fill:#8a93ff}.tabs .dtab[aria-current] svg{fill:#a3aaff}
 .tabs a[hidden]{display:none!important}
+.tabs .ts{display:none}
+@media(max-width:700px){.tabs .tl{display:none}.tabs .ts{display:inline}.tabs a{font-size:10.5px!important;padding:6px 2px!important}}
 .tabs a:hover{background:#2a2017}
 .tabs a[aria-current=page]{border-color:var(--gold);background:#3c2d1c;color:var(--gold2)}
-@media(max-width:900px) and (min-width:701px){.tabs a{padding:6px 10px!important;font-size:16px}}
+@media(max-width:1420px) and (min-width:901px){.tabs a{padding:6px 11px;font-size:17px;white-space:nowrap}}
+@media(max-width:900px) and (min-width:701px){.tabs a{padding:6px 7px!important;font-size:14px;white-space:nowrap}.tabs svg{display:none}}
 @media(max-width:700px){.topnav{flex-wrap:wrap;row-gap:6px;padding-bottom:8px}.tabs{width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}.tabs a{flex-direction:column;justify-content:center;gap:3px;font-size:11px;line-height:1.1;padding:6px 2px!important;min-height:52px;text-align:center}.tabs svg{width:20px;height:20px}}
 @media(max-width:480px){.brand{font-size:18px}.tabs a{padding:6px 14px}}
 [hidden]{display:none!important}
@@ -105,7 +108,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 </style>
 <nav class="topnav" aria-label="Site">
   <a class="brand" href="#home" id="tabHome" aria-label="Dragonkins home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 1 7h2v8h4v-5h2v5h4V7h2L8 1Z"/></svg><span>DRAGONKINS</span></a>
-  <div class="tabs"><a href="#events" id="tabEvents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h2v2h6V1h2v2h2v12H1V3h2zM3 6v7h10V6z"/><path d="M4 7h3v3H4z"/></svg>Events</a><a href="#leaderboards" id="tabLeaderboards"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h8v2h3v3l-1 2h-2.3A4 4 0 0 1 9 10.5V12h2v1h1v2H4v-2h1v-1h2v-1.5A4 4 0 0 1 4.3 8H2L1 6V3h3V1Zm-1 4v1l.4.6H4V5H3Zm9 0v1.6h.6L13 6V5h-1Z"/></svg>Leaderboards</a><a href="#discord" id="tabDiscord" class="dtab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.2a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 11.9 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.6ZM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Discord</a><a href="#support" id="tabSupport" class="stab"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v1h1v1h2V3h1V2h4v1h1v5h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3V9H2V8H1V3h1z"/></svg>Support</a><a href="#ranks" id="tabRanks" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l2 4 4 .5-3 3 1 4.5-4-2-4 2 1-4.5-3-3L6 4z"/><path d="M3 13h10v3H3z"/></svg>Ranks</a><a href="#about" id="tabAbout"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 0h6v2H5zM3 2h3v3H3zM10 2h3v5h-3zM8 7h3v2H8zM6 8h3v3H6zM6 13h3v3H6z"/></svg>Who are we</a></div>
+  <div class="tabs"><a href="#events" id="tabEvents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h2v2h6V1h2v2h2v12H1V3h2zM3 6v7h10V6z"/><path d="M4 7h3v3H4z"/></svg>Events</a><a href="#leaderboards" id="tabLeaderboards"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h8v2h3v3l-1 2h-2.3A4 4 0 0 1 9 10.5V12h2v1h1v2H4v-2h1v-1h2v-1.5A4 4 0 0 1 4.3 8H2L1 6V3h3V1Zm-1 4v1l.4.6H4V5H3Zm9 0v1.6h.6L13 6V5h-1Z"/></svg><span class="tl">Leaderboards</span><span class="ts">Scores</span></a><a href="#discord" id="tabDiscord" class="dtab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.2a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 11.9 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.6ZM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Discord</a><a href="#support" id="tabSupport" class="stab"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v1h1v1h2V3h1V2h4v1h1v5h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3V9H2V8H1V3h1z"/></svg>Support</a><a href="#members" id="tabMembers"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v3H4zM9 2h3v3H9zM2 6h7v5H2zM9 6h5v5H9zM3 12h2v3H3zM6 12h2v3H6zM10 12h2v3h-2z"/></svg>Members</a><a href="#ranks" id="tabRanks" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l2 4 4 .5-3 3 1 4.5-4-2-4 2 1-4.5-3-3L6 4z"/><path d="M3 13h10v3H3z"/></svg>Ranks</a><a href="#about" id="tabAbout"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 0h6v2H5zM3 2h3v3H3zM10 2h3v5h-3zM8 7h3v2H8zM6 8h3v3H6zM6 13h3v3H6z"/></svg><span class="tl">Who are we</span><span class="ts">About</span></a></div>
 </nav>
 
 <div id="v-home">
@@ -667,6 +670,46 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 </div>
 </div>
 
+<div id="v-members" hidden>
+<style>
+#v-members{min-height:calc(100vh - 66px);background:linear-gradient(180deg,rgba(12,9,6,.5) 0%,rgba(12,9,6,.82) 35%,rgba(12,9,6,.95) 70%),url(ranks-bg.jpg) center 30%/cover fixed no-repeat,#120e09}
+.mw{max-width:1280px;margin:0 auto;padding:clamp(24px,3.5vw,48px) 16px 60px}
+.mw>h2{font:700 clamp(32px,4.4vw,48px)/1.1 'Pixelify Sans',monospace;color:var(--gold);margin:0;text-shadow:0 3px 0 #1d1206,0 0 16px rgba(0,0,0,.8)}
+.mw>.sub{color:#d9ccb1;margin:8px 0 18px}
+.mstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 16px}
+@media(max-width:760px){.mstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mstats div{background:rgba(36,27,19,.92);border:2px solid #5b4632;border-radius:14px;padding:12px 14px}
+.mstats b{display:block;font:700 26px/1 'Chakra Petch',system-ui,sans-serif;color:var(--gold2)}.mstats span{font-size:14px;color:var(--mute)}
+.mbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:0 0 12px}
+.mbar .seg{background:rgba(36,27,19,.92);border-color:#5b4632}
+#mFind{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid #5b4632;background:#16100b;color:var(--ink);font-size:16px;width:min(100%,260px)}
+.mbox{background:rgba(30,23,16,.95);border-color:#5b4632;overflow-x:auto}
+.mt{min-width:900px}.mt th{background:rgba(255,255,255,.03);border-bottom-color:#5b4632;white-space:nowrap}
+.mt th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}.mt th button:hover{color:var(--gold2)}
+.mt th[aria-sort] button{color:var(--gold2)}.mt th .ar{font-size:11px}
+.mt td{white-space:nowrap}.mt td.nm{min-width:170px}.mt .nm button{all:unset;cursor:pointer;font-weight:700;color:#fff3d6}.mt .nm button:hover{color:var(--gold2);text-decoration:underline}
+.mt .nm small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.acct{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:7px;vertical-align:0;border:1px solid #000}
+.acct.ironman{background:#8d8f96}.acct.hardcore{background:#b02a20}.acct.ultimate{background:#e8e8e8}
+.mload{padding:30px;text-align:center;color:var(--mute)}
+#mDlg{width:min(640px,94vw)}
+.mp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.mp div{background:rgba(255,255,255,.04);border-radius:10px;padding:10px}.mp b{display:block;font:700 20px/1.1 'Chakra Petch',system-ui,sans-serif;color:var(--gold2)}.mp span{font-size:13px;color:var(--mute)}
+.mph{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;max-height:220px;overflow:auto}
+.mph li{display:flex;justify-content:space-between;gap:10px;background:rgba(255,255,255,.04);border-radius:8px;padding:6px 10px;font-size:14px}
+.mlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mlinks a{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+</style>
+<div class="mw">
+  <h2>Members</h2>
+  <p class="sub" id="mSub">Every Dragonkins member, live from Wise Old Man.</p>
+  <div class="mstats"><div><b id="mSN">–</b><span>members</span></div><div><b id="mSL">–</b><span>average total level</span></div><div><b id="mSX">–</b><span>combined XP</span></div><div><b id="mSB">–</b><span>combined EHB</span></div><div><b id="mSC">–</b><span>collection log slots</span></div></div>
+  <div class="mbar"><div class="seg" id="mSeg"><button type="button" data-mf="all" aria-pressed="true">All</button><button type="button" data-mf="staff">Staff</button><button type="button" data-mf="templar">Templar &amp; special</button><button type="button" data-mf="iron">Ironmen</button><button type="button" data-mf="new">Joined this month</button></div>
+  <input type="search" id="mFind" placeholder="Find a member" aria-label="Find a member"></div>
+  <div class="hsbox mbox"><table class="hs mt"><thead><tr id="mHead"></tr></thead><tbody id="mBody"><tr><td class="mload" colspan="10">Loading members…</td></tr></tbody></table></div>
+  <div class="hsmore"><button class="btn" type="button" id="mMore" hidden></button></div>
+</div>
+</div>
+
 <div id="v-ranks" hidden>
 <style>
 #v-ranks{min-height:calc(100vh - 66px);background:linear-gradient(180deg,rgba(12,9,6,.45) 0%,rgba(12,9,6,.7) 35%,rgba(12,9,6,.9) 70%),url(ranks-bg.jpg) center 35%/cover fixed no-repeat,#120e09}
@@ -1105,6 +1148,7 @@ input[type=password]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;
 <dialog id="spwDlg"><form id="spwForm"><h3 id="spwT">Player</h3><label for="spwIn">Enter your Nella Says password to play as this player.</label><input type="password" id="spwIn" autocomplete="current-password"><p id="spwErr" role="alert" style="color:#ff8a7a;min-height:1.2em"></p><div class="rbtns" style="justify-content:flex-end"><button class="btn" type="button" id="spwCancel">Cancel</button><button class="btn gold">Unlock</button></div></form></dialog>
 <dialog id="rpDlg" style="width:min(680px,94vw)"><form id="rpForm"><h3>Tile race players</h3><p style="margin:0 0 8px;color:var(--mute);font-size:14px">Up to 20 players or teams for the race, separate from the bingo teams. Set a password to stop others moving for them. Leave a password blank to keep the current one (or none). Leave a name blank to remove that player. With no players here, the race uses the bingo teams.</p><div id="rpList" style="max-height:55vh;overflow:auto;padding-right:4px"></div><div class="rbtns" style="justify-content:flex-end"><button class="btn" type="button" id="rpCancel">Cancel</button><button class="btn gold" type="submit">Save players</button></div></form></dialog>
 <dialog id="rpwDlg"><form id="rpwForm"><h3 id="rpwT">Player</h3><label for="rpwIn">Enter the password to race as this player.</label><input type="password" id="rpwIn" autocomplete="current-password"><p id="rpwErr" role="alert" style="color:#ff8a7a;min-height:1.2em"></p><div class="rbtns" style="justify-content:flex-end"><button class="btn" type="button" id="rpwCancel">Cancel</button><button class="btn gold">Unlock</button></div></form></dialog>
+<dialog id="mDlg"><form method="dialog"><h3 id="mDT">Member</h3><div id="mDB"></div><div class="rbtns" style="justify-content:flex-end;margin-top:12px"><button class="btn">Close</button></div></form></dialog>
 <dialog id="liveDlg"><form method="dialog">
   <h3 id="liveDlgT">Stop the bingo event?</h3><p id="liveDlgP">Stamping will lock, the board keeps its final results, and the event leaves the Home page. You can start it again any time.</p>
   <div class="row"><button class="btn" value="no">Cancel</button><button class="btn gold" value="yes" id="liveDlgOk">Stop event</button></div>
@@ -1280,7 +1324,7 @@ function renderHome(){
  $("sDrops").textContent=[...info.entries()].filter(([k,v])=>v.drop&&marks.has(k)).length;
  $("top3").innerHTML=rows.slice(0,3).map((r,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${color(r.t.color)}${symV(r.t)}"${symA(r.t)}></i><span class="nm">${esc(r.t.name)}</span><span class="pt">${fmt(r.pts)}</span></li>`).join("");
 }
-const VIEWS={home:"Dragonkins OSRS",ranks:"Rank tracker · Dragonkins OSRS",race:"Tile Race · Events · Dragonkins OSRS",says:"Nella Says · Events · Dragonkins OSRS",support:"Support the clan · Dragonkins OSRS",about:"Who are we · Dragonkins OSRS",events:"Events · Dragonkins OSRS",bingo:"Bingo · Events · Dragonkins OSRS",leaderboards:"Clan hiscores · Dragonkins OSRS",discord:"Discord · Dragonkins OSRS"};
+const VIEWS={home:"Dragonkins OSRS",members:"Members · Dragonkins OSRS",ranks:"Rank tracker · Dragonkins OSRS",race:"Tile Race · Events · Dragonkins OSRS",says:"Nella Says · Events · Dragonkins OSRS",support:"Support the clan · Dragonkins OSRS",about:"Who are we · Dragonkins OSRS",events:"Events · Dragonkins OSRS",bingo:"Bingo · Events · Dragonkins OSRS",leaderboards:"Clan hiscores · Dragonkins OSRS",discord:"Discord · Dragonkins OSRS"};
 const SKILLS=["Attack","Strength","Defence","Ranged","Prayer","Magic","Runecraft","Construction","Hitpoints","Agility","Herblore","Thieving","Crafting","Fletching","Slayer","Hunter","Mining","Smithing","Fishing","Cooking","Firemaking","Woodcutting","Farming","Sailing"];
 const skIcon=t=>SKILLS.includes(t)?`<img class="sk" src="skills/${t.toLowerCase()}.png" alt="">`:"";
 let wk={botw:cleanWk(null,true),sotw:cleanWk(null,false)};
@@ -1800,12 +1844,56 @@ $("chatAdmin").addEventListener("submit",e=>{e.preventDefault();if(!adminOnly())
  const m=/discord(?:app)?\.com\/channels\/(\d{5,25})\/(\d{5,25})/.exec(v)||/^(\d{5,25})\/(\d{5,25})$/.exec(v);
  if(v&&!m){say("That isn't a Discord channel link. Right-click the channel in Discord and choose Copy Link.");return}
  const next=structuredClone(cfg);next.chat=m?`${m[1]}/${m[2]}`:"";saveCfg(next);chatShown=""});
+/* ---------- Members page (Wise Old Man) ---------- */
+var mState={ok:null,rows:[],key:""},mSort={k:"lvl",d:-1},mFilt="all",mAll=false;
+var M_COLS=[["n","Name"],["role","Rank"],["joined","Joined"],["lvl","Total level"],["xp","XP"],["ehp","EHP"],["ehb","EHB"],["clog","Collection log"],["pts","Clan points"]];
+function mRoleLabel(r){return RK&&RK[r]?RK[r].l:r?r.replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase()):"Member"}
+function mRoleRank(r){const k=RK&&RK[r];if(!k)return 0;return k.kind==="staff"?100+(4-RK_STAFF.findIndex(x=>x[0]===r)):k.kind==="champ"?60:k.kind==="special"?50:k.i||0}
+async function mLoad(force){const id=womId();if(!id)return;const key=id+"";if(!force&&mState.key===key&&mState.ok)return renderMembers();mState.key=key;
+ try{const [g,ov,cl]=await Promise.all([womGet(`/groups/${id}`,force),womGet(`/groups/${id}/hiscores?metric=overall&limit=500`,force).catch(()=>[]),womGet(`/groups/${id}/hiscores?metric=collections_logged&limit=500`,force).catch(()=>[])]);
+  const lv=new Map((Array.isArray(ov)?ov:[]).map(x=>[x?.player?.id,x?.data])),cg=new Map((Array.isArray(cl)?cl:[]).map(x=>[x?.player?.id,x?.data]));
+  const pts=new Map(tally().map(r=>[rkNorm(r.name),r.pts]));
+  mState.rows=(Array.isArray(g?.memberships)?g.memberships:[]).map(m=>{const p=m.player||{},o=lv.get(p.id)||{},c=cg.get(p.id)||{};
+   return{n:String(p.displayName||""),user:String(p.username||p.displayName||""),type:String(p.type||"regular"),role:String(m.role||""),joined:String(m.createdAt||"").slice(0,10),
+    lvl:+o.level>0?+o.level:0,xp:+(o.experience??p.exp)||0,ehp:+p.ehp||0,ehb:+p.ehb||0,clog:+c.score>0?+c.score:0,pts:pts.get(rkNorm(p.displayName))||0,updated:p.updatedAt||""}}).filter(r=>r.n);
+  mState.ok=true}catch(e){mState.ok=false}
+ renderMembers()}
+function mFmt(n,d){return n?Number(n).toLocaleString(undefined,{maximumFractionDigits:d||0}):"–"}
+function mShort(n){return n>=1e9?(n/1e9).toFixed(2)+"B":n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(0)+"K":String(n)}
+function renderMembers(){if(!$("v-members"))return;const st=mState;
+ $("mHead").innerHTML=M_COLS.map(([k,l])=>`<th class="${["lvl","xp","ehp","ehb","clog","pts"].includes(k)?"r":""}"${mSort.k===k?` aria-sort="${mSort.d>0?"ascending":"descending"}"`:""}><button type="button" data-ms="${k}">${l}${mSort.k===k?`<span class="ar">${mSort.d>0?"▲":"▼"}</span>`:""}</button></th>`).join("");
+ document.querySelectorAll("[data-mf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mf===mFilt));
+ if(st.ok!==true){$("mBody").innerHTML=`<tr><td class="mload" colspan="9">${st.ok===false||!womId()?"Wise Old Man can't be reached from this copy of the site. The members list shows on the GitHub site.":"Loading members…"}</td></tr>`;$("mMore").hidden=true;return}
+ const R=st.rows,n=R.length,lv=R.filter(r=>r.lvl);
+ $("mSN").textContent=n.toLocaleString();$("mSL").textContent=lv.length?Math.round(lv.reduce((a,r)=>a+r.lvl,0)/lv.length).toLocaleString():"–";
+ $("mSX").textContent=mShort(R.reduce((a,r)=>a+r.xp,0));$("mSB").textContent=Math.round(R.reduce((a,r)=>a+r.ehb,0)).toLocaleString();$("mSC").textContent=R.reduce((a,r)=>a+r.clog,0).toLocaleString();
+ $("mSub").textContent=`Every Dragonkins member, live from Wise Old Man. Click a name for their profile.`;
+ const q=rkNorm($("mFind").value),month=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+ let list=R.filter(r=>q?rkNorm(r.n).includes(q):mFilt==="staff"?RK[r.role]?.kind==="staff":mFilt==="templar"?r.role==="templar"||RK[r.role]?.kind==="special"||r.role==="smiter":mFilt==="iron"?r.type!=="regular"&&r.type!=="unknown":mFilt==="new"?r.joined>=month:true);
+ const k=mSort.k,d=mSort.d;list.sort((a,b)=>{let x=a[k],y=b[k];if(k==="role"){x=mRoleRank(a.role);y=mRoleRank(b.role)}if(typeof x==="string")return d*x.localeCompare(y);return d*(x-y)||a.n.localeCompare(b.n)});
+ const lim=mAll||q?2000:50;$("mMore").hidden=list.length<=50||!!q;$("mMore").textContent=mAll?"Show fewer":`See more (${list.length-50} more)`;
+ $("mBody").innerHTML=list.length?list.slice(0,lim).map(r=>`<tr><td class="nm"><button type="button" data-mp="${esc(r.n)}">${esc(r.n)}${["ironman","hardcore","ultimate"].includes(r.type)?`<span class="acct ${r.type}" title="${r.type==="ironman"?"Ironman":r.type==="hardcore"?"Hardcore ironman":"Ultimate ironman"}" aria-label="${r.type}"></span>`:""}</button></td><td>${RK[r.role]?rkBadge(r.role):esc(mRoleLabel(r.role))}</td><td>${r.joined?esc(rkDate(r.joined)):"–"}</td><td class="r">${mFmt(r.lvl)}</td><td class="r">${r.xp?mShort(r.xp):"–"}</td><td class="r">${mFmt(r.ehp)}</td><td class="r">${mFmt(r.ehb)}</td><td class="r">${mFmt(r.clog)}</td><td class="r"><b style="color:var(--gold2)">${r.pts||"–"}</b></td></tr>`).join(""):`<tr><td class="mload" colspan="9">No members match.</td></tr>`}
+document.addEventListener("click",e=>{let b;
+ if((b=e.target.closest("[data-ms]"))){const k=b.dataset.ms;mSort=mSort.k===k?{k,d:-mSort.d}:{k,d:["n","role","joined"].includes(k)?(k==="joined"?1:k==="role"?-1:1):-1};renderMembers();return}
+ if((b=e.target.closest("[data-mf]"))){mFilt=b.dataset.mf;mAll=false;$("mFind").value="";renderMembers();return}
+ if((b=e.target.closest("[data-mp]"))){mProfile(b.dataset.mp);return}});
+$("mFind").addEventListener("input",renderMembers);$("mMore").addEventListener("click",()=>{mAll=!mAll;renderMembers()});
+function mProfile(name){const r=mState.rows.find(x=>x.n===name);if(!r)return;const k=rkNorm(name);
+ const wk2=hist.map(w=>{const s=[...w.entries].sort((a,b)=>b.score-a.score),i=s.findIndex(e=>rkNorm(e.name)===k);return i<0?null:{w,i,score:s[i].score}}).filter(Boolean).sort((a,b)=>(b.w.end||"").localeCompare(a.w.end||""));
+ const place=i=>i===0?"🥇 1st":i===1?"🥈 2nd":i===2?"🥉 3rd":`${i+1}th`;
+ $("mDT").textContent=r.n;
+ $("mDB").innerHTML=`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${RK[r.role]?rkBadge(r.role):esc(mRoleLabel(r.role))}<span style="color:var(--mute);font-size:14px">${r.joined?`Joined ${esc(rkDate(r.joined))} (${rkSince(r.joined)})`:""}${r.type!=="regular"&&r.type!=="unknown"?` · ${esc(r.type)}`:""}</span></div>
+ <div class="mp"><div><b>${mFmt(r.lvl)}</b><span>total level</span></div><div><b>${r.xp?mShort(r.xp):"–"}</b><span>total XP</span></div><div><b>${mFmt(r.clog)}</b><span>collection log</span></div><div><b>${mFmt(r.ehp)}</b><span>EHP</span></div><div><b>${mFmt(r.ehb)}</b><span>EHB</span></div><div><b>${r.pts||0}</b><span>clan points</span></div></div>
+ <h4 style="margin:10px 0 0;color:var(--gold2)">Boss and Skill of the week</h4>${wk2.length?`<ul class="mph">${wk2.slice(0,30).map(x=>`<li><span>${esc(x.w.title)} <small style="color:var(--mute)">${x.w.type==="botw"?"BOTW":"SOTW"}${x.w.end?" · "+esc(rkDate(x.w.end)):""}</small></span><span>${place(x.i)} · ${x.score.toLocaleString()} ${x.w.type==="botw"?"kc":"xp"}</span></li>`).join("")}</ul>`:`<p style="color:var(--mute);margin:6px 0 0">No finished weeks yet.</p>`}
+ <div class="mlinks"><a class="btn" href="https://wiseoldman.net/players/${encodeURIComponent(r.user)}" target="_blank" rel="noopener">Wise Old Man profile</a><a class="btn" href="https://secure.runescape.com/m=hiscore_oldschool/hiscorepersonal?user1=${encodeURIComponent(r.n)}" target="_blank" rel="noopener">OSRS hiscores</a>${isAdmin?`<a class="btn" href="#ranks">Rank tracker</a>`:""}</div>`;
+ $("mDlg").showModal()}
 function route(){
  let v=location.hash.slice(1);if(!VIEWS[v])v="home";
  const tabOf=k=>k==="bingo"||k==="race"||k==="says"?"events":k;
  for(const k in VIEWS)$("v-"+k).hidden=k!==v;
- for(const k of ["home","about","events","leaderboards","discord","support","ranks"]){const t=$("tab"+k[0].toUpperCase()+k.slice(1));if(k===tabOf(v))t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")}
+ for(const k of ["home","about","events","leaderboards","discord","support","ranks","members"]){const t=$("tab"+k[0].toUpperCase()+k.slice(1));if(k===tabOf(v))t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")}
  document.title=VIEWS[v];window.scrollTo(0,0);
+ if(v==="members"){renderMembers();mLoad()}
 }
 const DCRE=/^https:\/\/(discord\.gg|(www\.)?discord\.com\/invite)\/[A-Za-z0-9-]{2,40}\/?$/;
 function renderDiscord(){
