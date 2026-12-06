@@ -37,6 +37,17 @@ button,input,select{font:inherit;color:inherit}
 .tabs a{gap:8px}.tabs svg{width:18px;height:18px;fill:currentColor;flex:none;shape-rendering:crispEdges}.tabs .stab svg{fill:#ff6b7d}
 .tabs .dtab svg{shape-rendering:auto;fill:#8a93ff}.tabs .dtab[aria-current] svg{fill:#a3aaff}
 .tabs a[hidden]{display:none!important}
+.tabs a,.brand{position:relative;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background-color .2s,box-shadow .2s,color .2s}
+.tabs a::after{content:"";position:absolute;left:14%;right:14%;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);transform:scaleX(0);transition:transform .25s ease-out;pointer-events:none}
+.tabs a:hover{transform:translateY(-2px);color:var(--gold2);box-shadow:0 6px 16px rgba(0,0,0,.35),0 0 14px rgba(90,156,232,.25)}
+.tabs a:hover::after,.tabs a:focus-visible::after{transform:scaleX(1)}
+.tabs a:hover svg{animation:tabpop .45s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover{transform:translateY(-2px);box-shadow:0 0 18px rgba(90,156,232,.35)}
+.brand:hover svg{animation:tabpop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tabpop{0%{transform:none}35%{transform:translateY(-4px) scale(1.25) rotate(-8deg)}65%{transform:translateY(0) scale(.95) rotate(4deg)}100%{transform:none}}
+.tabs a[aria-current=page]::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.tabs a,.brand{transition:none}.tabs a:hover,.brand:hover{transform:none}.tabs a:hover svg,.brand:hover svg{animation:none}}
+@media(max-width:700px){.tabs a::after{bottom:2px}}
 .tabs .ts{display:none}
 @media(max-width:700px){.tabs .tl{display:none}.tabs .ts{display:inline}.tabs a{font-size:10.5px!important;padding:6px 2px!important}}
 .tabs a:hover{background:#132131}
