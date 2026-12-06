@@ -244,7 +244,8 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .memh h3 svg{width:20px;height:20px;fill:var(--gold2);shape-rendering:crispEdges}
 .memh .btn{min-height:36px;padding:4px 12px;font-size:14px}
 .memv{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#08111b;box-shadow:inset 0 0 0 1px #24384f}
-.memv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease,transform 6s ease;transform:scale(1.04);cursor:zoom-in}
+.membg{position:absolute;inset:-20px;background:center/cover no-repeat;filter:blur(16px) brightness(.55);transition:background-image .7s}
+.memv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s ease,transform 6s ease;transform:scale(1.04);cursor:zoom-in}
 .memv img.on{opacity:1;transform:scale(1)}
 .memcap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(180deg,transparent,rgba(2,8,14,.88));color:#eef3f9;font-weight:600;font-size:15px;pointer-events:none;text-shadow:0 1px 3px #000}
 .memcap small{display:block;font-weight:400;font-size:12px;color:#a9bdd2}
@@ -1470,19 +1471,20 @@ $("evDel").addEventListener("click",()=>{$("evDlg").close();saveEvents(events.fi
 
 /* ---------- Clan memories ---------- */
 var mems=[],memI=0,memT=null,memHover=false;
+const MEM_BUILTIN=[{src:"memories/m01.jpg",cap:"Corporeal Beast mass trip"},{src:"memories/m02.jpg",cap:"Clan group trip, May 2025"},{src:"memories/m03.jpg",cap:"Out in the ice with the crew"},{src:"memories/m04.jpg",cap:"Corp cave crew, June 2025"},{src:"memories/m05.jpg",cap:"Clan outing in the snow"},{src:"memories/m06.jpg",cap:"Big clan meetup"},{src:"memories/m07.jpg",cap:"Gathering at the notice board"},{src:"memories/m08.jpg",cap:"Hanging out with Weety"},{src:"memories/m09.jpg",cap:"Saurfang and friends"},{src:"memories/m10.jpg",cap:"Another Corp mass"},{src:"memories/m11.jpg",cap:"Corp with Nella Love and the team"},{src:"memories/m12.jpg",cap:"Clan trip in the caves"},{src:"memories/m13.jpg",cap:"Cave adventures"},{src:"memories/m14.jpg",cap:"BB Divine's Armadyl crossbow drop"}];
 function memSrc(m){return m.img?"/_blob/"+m.img:m.src}
 function cleanMems(d){return Array.isArray(d?.list)?d.list.slice(0,60).map(m=>({id:String(m?.id||"").slice(0,20),img:/^[A-Za-z0-9_.:-]{1,160}$/.test(m?.img||"")?m.img:"",src:typeof m?.src==="string"&&(/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(m.src)&&m.src.length<900000||/^[\w\/.-]+\.(jpe?g|png|webp|gif)$/i.test(m.src))?m.src:"",cap:String(m?.cap||"").slice(0,80)})).filter(m=>m.id&&(m.img||m.src)):[]}
-function allMems(){const st=(Array.isArray(window.DK_MEMORIES)?window.DK_MEMORIES:[]).map((x,i)=>typeof x==="string"?{id:"s"+i,src:x,cap:""}:{id:"s"+i,src:String(x?.src||""),cap:String(x?.cap||"").slice(0,80)}).filter(m=>m.src);return[...st,...mems]}
+function allMems(){const st=[...MEM_BUILTIN,...(Array.isArray(window.DK_MEMORIES)?window.DK_MEMORIES:[])].map((x,i)=>typeof x==="string"?{id:"s"+i,src:x,cap:""}:{id:"s"+i,src:String(x?.src||""),cap:String(x?.cap||"").slice(0,80)}).filter(m=>m.src);return[...st,...mems]}
 function renderMems(){const L=allMems(),v=$("memV");$("memEdit").hidden=!isAdmin;
  if(!L.length){v.innerHTML=`<div class="memempty"><div><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v11H1zM3 5v7h10V5z"/><path d="M4 11l3-4 2 2 1-1 2 3zM10 6h2v2h-2z"/></svg>${isAdmin?"No photos yet. Use <b>Manage photos</b> to add your first clan memory.":"Clan photos coming soon."}</div></div>`;$("memDots").innerHTML="";return}
  if(memI>=L.length)memI=0;
- v.innerHTML=L.map((m,i)=>`<img src="${esc(memSrc(m))}" alt="${esc(m.cap||"Clan memory")}" data-mi="${i}" loading="${i?"lazy":"eager"}"${i===memI?' class="on"':""}>`).join("")+`<div class="memcap" id="memCapT"></div>`+(L.length>1?`<button class="memnav p" type="button" id="memPrev" aria-label="Previous photo">‹</button><button class="memnav n" type="button" id="memNext" aria-label="Next photo">›</button>`:"");
+ v.innerHTML=`<div class="membg" id="memBg"></div>`+L.map((m,i)=>`<img src="${esc(memSrc(m))}" alt="${esc(m.cap||"Clan memory")}" data-mi="${i}" loading="${i?"lazy":"eager"}"${i===memI?' class="on"':""}>`).join("")+`<div class="memcap" id="memCapT"></div>`+(L.length>1?`<button class="memnav p" type="button" id="memPrev" aria-label="Previous photo">‹</button><button class="memnav n" type="button" id="memNext" aria-label="Next photo">›</button>`:"");
  $("memDots").innerHTML=L.length>1?L.map((m,i)=>`<button type="button" data-md="${i}" aria-label="Photo ${i+1} of ${L.length}"${i===memI?' aria-current="true"':""}></button>`).join(""):"";
  memShow(memI)}
 function memShow(i){const L=allMems();if(!L.length)return;memI=(i+L.length)%L.length;
  document.querySelectorAll("#memV img").forEach(im=>im.classList.toggle("on",+im.dataset.mi===memI));
  document.querySelectorAll("#memDots button").forEach(b=>b.setAttribute("aria-current",+b.dataset.md===memI?"true":"false"));
- const m=L[memI],c=$("memCapT");if(c){c.hidden=!m.cap;c.innerHTML=m.cap?`${esc(m.cap)}<small>${memI+1} of ${L.length}</small>`:""}
+ const m=L[memI],c=$("memCapT"),bg=$("memBg");if(bg)bg.style.backgroundImage=`url("${memSrc(m).replace(/"/g,"%22")}")`;if(c){c.hidden=!m.cap;c.innerHTML=m.cap?`${esc(m.cap)}<small>${memI+1} of ${L.length}</small>`:""}
  memTimer()}
 function memTimer(){clearTimeout(memT);if(matchMedia("(prefers-reduced-motion: reduce)").matches||allMems().length<2)return;memT=setTimeout(()=>{if(!memHover&&!document.hidden&&!$("v-home").hidden)memShow(memI+1);else memTimer()},6000)}
 $("memV").addEventListener("mouseenter",()=>memHover=true);$("memV").addEventListener("mouseleave",()=>memHover=false);
