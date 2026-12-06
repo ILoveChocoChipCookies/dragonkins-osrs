@@ -5,6 +5,8 @@
    Run DK_resetLocal() in the browser console to go back to the snapshot. */
 /* Wise Old Man group ID for everyone visiting this copy (0 = not set). */
 window.DK_WOM=10639;
+/* Discord channel for the home page chat, as "serverId/channelId" (blank = hidden). */
+window.DK_CHAT="";
 (function(){
 if(window.claude)return;
 var KEY="dragonkins-local-db-v2";

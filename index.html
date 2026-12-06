@@ -155,6 +155,11 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
   <ol class="evlist hlive" id="homeOthers"></ol>
 </div>
 
+<div class="wrap sec" id="homeChat" style="padding-top:0" hidden>
+  <h2>Clan chat</h2>
+  <p class="sub" id="chatSub">Live from our Discord. Sign in with Discord to join the conversation.</p>
+  <div class="chatbox" id="chatBox"></div>
+</div>
 <div class="wrap sec" style="padding-top:0">
   <h2>What we do</h2>
   <p class="sub">A clan for players who like to play together.</p>
@@ -355,6 +360,11 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
   <form class="dcadmin" id="dcAdmin" hidden>
     <label for="dcIn" style="margin-top:0">Admin: Discord invite link</label>
     <div class="r"><input type="text" id="dcIn" placeholder="https://discord.gg/yourcode" inputmode="url"><button class="btn gold">Save link</button></div>
+  </form>
+  <form class="dcadmin" id="chatAdmin" hidden>
+    <label for="chatIn" style="margin-top:0">Admin: Discord channel for the home page chat</label>
+    <div class="r"><input type="text" id="chatIn" placeholder="https://discord.com/channels/123…/456…" inputmode="url"><button class="btn gold">Save channel</button></div>
+    <p style="margin:8px 0 0;font-size:13px;color:var(--mute)">In Discord, right-click the channel and choose Copy Link, then paste it here. The WidgetBot bot must be added to the server first (widgetbot.io). Leave blank and save to hide the chat.</p>
   </form>
 </section>
 </div>
@@ -867,6 +877,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;max-width:1
 #symGrid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:12px;border:2px solid #5b4632;background:#1c140d;color:var(--ink);cursor:pointer;font-size:12px;line-height:1.15;text-align:center}
 #symGrid button[aria-pressed=true]{border-color:var(--gold);background:#3c2d1c}
 #symGrid i{width:46px;height:46px}
+.chatbox{border-radius:16px;overflow:hidden;border:3px solid #5865f2;box-shadow:0 18px 40px rgba(0,0,0,.45);background:#313338;height:min(560px,70vh)}
+.chatbox iframe{display:block;width:100%;height:100%;border:0}
+.chatnote{padding:24px;color:#dbdee1;text-align:center}
 .tpts{position:absolute;right:5%;top:4%;z-index:2;font:700 clamp(10px,1.3vw,14px)/1 'Chakra Petch',system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.6);border-radius:6px;padding:2px 5px}
 .board.b5 .lbl{font-size:clamp(11px,1.6vw,16px)}
 .board{
@@ -1773,6 +1786,20 @@ $("rpwCancel").addEventListener("click",()=>$("rpwDlg").close());
 $("rpwForm").addEventListener("submit",async e=>{e.preventDefault();const i=rPwFor,p=race.players[i];if(!p)return;
  const h=await hashRPw($("rpwIn").value);if(h!==p.pw){$("rpwErr").textContent="That password isn't right.";return}
  try{localStorage.setItem("raceUnlock"+i,h)}catch(x){}$("rpwDlg").close();rSelect(i)});
+
+/* ---------- Discord chat (WidgetBot) on the home page ---------- */
+function chatId(){const c=cfg.chat||(typeof window.DK_CHAT==="string"?window.DK_CHAT:"");return/^\d{5,25}\/\d{5,25}$/.test(c)?c:""}
+var chatShown="";
+function renderChat(){const id=chatId(),sec=$("homeChat");$("chatAdmin").hidden=!isAdmin;if(isAdmin&&document.activeElement!==$("chatIn"))$("chatIn").value=id?`https://discord.com/channels/${id}`:"";
+ const blocked=!!window.claude&&!window.DK_LOCAL;
+ sec.hidden=!id||(blocked&&!isAdmin);if(!id)return;
+ if(blocked){$("chatBox").innerHTML=`<p class="chatnote">The live Discord chat shows on the GitHub site. This copy of the page can't show other websites inside it.</p>`;chatShown="";return}
+ if(chatShown===id)return;chatShown=id;const [srv,ch]=id.split("/");
+ $("chatBox").innerHTML=`<iframe src="https://e.widgetbot.io/channels/${srv}/${ch}" title="Dragonkins Discord chat" loading="lazy" allow="clipboard-write; fullscreen"></iframe>`}
+$("chatAdmin").addEventListener("submit",e=>{e.preventDefault();if(!adminOnly())return;const v=$("chatIn").value.trim();
+ const m=/discord(?:app)?\.com\/channels\/(\d{5,25})\/(\d{5,25})/.exec(v)||/^(\d{5,25})\/(\d{5,25})$/.exec(v);
+ if(v&&!m){say("That isn't a Discord channel link. Right-click the channel in Discord and choose Copy Link.");return}
+ const next=structuredClone(cfg);next.chat=m?`${m[1]}/${m[2]}`:"";saveCfg(next);chatShown=""});
 function route(){
  let v=location.hash.slice(1);if(!VIEWS[v])v="home";
  const tabOf=k=>k==="bingo"||k==="race"||k==="says"?"events":k;
@@ -1808,7 +1835,7 @@ function render(){
  if(team>=cfg.teams.length||(team>=0&&!unlocked(team)))team=-1;
  $("event").textContent=cfg.event||"";
  renderTeams();renderBoard();renderBoardLb();
- renderFeed();renderHome();renderDiscord();renderWeeks();renderRace();renderSays();renderHiscores();renderStaff();renderEvents();renderLive();renderAbout();
+ renderFeed();renderHome();renderDiscord();renderChat();renderWeeks();renderRace();renderSays();renderHiscores();renderStaff();renderEvents();renderLive();renderAbout();
  $("hint").textContent=!isLive()&&!editing?"This event has ended. The board shows the final results.":editing?"Editing: click a tile to change its name, icon and drops.":(team<0?"Pick your team to start stamping. Locked teams ask for a password.":`Stamping as ${cfg.teams[team].name}. Click a tile to mark it done, click again to undo.`);
 }
 
@@ -2118,7 +2145,7 @@ route();render();
 (async()=>{
  const timer=setTimeout(()=>{if(!live)$("status").textContent="The shared board can't be reached yet. You can still practise here."},10000);
  (async()=>{try{const u=window.claude&&await window.claude.use("user");isAdmin=!!(u&&await u.canEdit())}catch(e){isAdmin=false}
-  $("tools").hidden=!isAdmin;$("adminNote").hidden=isAdmin;$("dcAdmin").hidden=!isAdmin;if(isAdmin)$("dcIn").value=cfg.discord||"";renderWeeks();renderStaff();renderEvents();renderLive();renderAbout();renderHiscores();renderRace();renderSays();renderWom();renderRanks();if(isAdmin){womKey="";womLoad()}if(!isAdmin&&editing){editing=false;render()}})();
+  $("tools").hidden=!isAdmin;$("adminNote").hidden=isAdmin;$("dcAdmin").hidden=!isAdmin;if(isAdmin)$("dcIn").value=cfg.discord||"";renderWeeks();renderStaff();renderEvents();renderLive();renderAbout();renderHiscores();renderRace();renderSays();renderWom();renderRanks();renderChat();if(isAdmin){womKey="";womLoad()}if(!isAdmin&&editing){editing=false;render()}})();
  try{db=window.claude&&await window.claude.use("db")}catch(e){db=null}
  if(!db){clearTimeout(timer);$("status").innerHTML="<b>Practice mode</b> · stamps aren't shared here. Open the shared link to play with your clan.";return}
  db.doc("board/race").onSnapshot(s=>{race=cleanRace(s.exists?s.data():null);raceLoaded=true;renderRace();renderLive()},()=>{});
@@ -2132,7 +2159,7 @@ route();render();
  for(const id of ["botw","sotw"])db.doc("board/"+id).onSnapshot(s=>{wk[id]=cleanWk(s.exists?s.data():null,id==="botw");renderWeeks()},()=>{});
  db.doc("board/config").onSnapshot(s=>{
   if(s.exists){const d=s.data()||{};
-   cfg={layout:Array.isArray(d.layout)?d.layout.slice(0,25).map(n=>Math.floor(+n)):undefined,event:typeof d.event==="string"?d.event:DEFAULT.event,live:d.live!==false,about:typeof d.about==="string"?d.about.slice(0,1500):"",staff:cleanStaff(d.staff),discord:typeof d.discord==="string"?d.discord.slice(0,120):"",wom:Number.isInteger(+d.wom)&&+d.wom>0?+d.wom:0,
+   cfg={layout:Array.isArray(d.layout)?d.layout.slice(0,25).map(n=>Math.floor(+n)):undefined,event:typeof d.event==="string"?d.event:DEFAULT.event,live:d.live!==false,about:typeof d.about==="string"?d.about.slice(0,1500):"",staff:cleanStaff(d.staff),discord:typeof d.discord==="string"?d.discord.slice(0,120):"",chat:typeof d.chat==="string"&&/^\d{5,25}\/\d{5,25}$/.test(d.chat)?d.chat:"",wom:Number.isInteger(+d.wom)&&+d.wom>0?+d.wom:0,
     teams:Array.isArray(d.teams)&&d.teams.length?d.teams.slice(0,20).map(t=>({name:String(t?.name??"Team"),color:color(t?.color),pw:PWRE.test(t?.pw)?t.pw:""})):DEFAULT.teams,
     tiles:Array.isArray(d.tiles)&&d.tiles.length===64?d.tiles.map(t=>({icons:iconList(t?.icons),label:String(t?.label??""),drops:Array.isArray(t?.drops)?t.drops.map(x=>String(x).slice(0,80)).slice(0,40):[]})):DEFAULT.tiles};
   }
