@@ -234,12 +234,53 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 </div>
 
 <div class="wrap sec" style="padding-top:0" id="join">
+<style>
+.joinlay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.joinlay{grid-template-columns:minmax(0,1fr)}}
+.mem{background:rgba(15,28,42,.9);border:2px solid #1b3048;border-radius:16px;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:border-color .25s,box-shadow .25s}
+.mem:hover,.mem:focus-within{border-color:#5a9ce8;box-shadow:0 0 0 1px rgba(120,180,255,.5),0 0 28px rgba(90,156,232,.45),0 14px 34px rgba(0,0,0,.45)}
+.memh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 10px}
+.memh h3{font:700 21px/1.2 'Chakra Petch',system-ui,sans-serif;color:var(--gold);margin:0;display:flex;align-items:center;gap:8px}
+.memh h3 svg{width:20px;height:20px;fill:var(--gold2);shape-rendering:crispEdges}
+.memh .btn{min-height:36px;padding:4px 12px;font-size:14px}
+.memv{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#08111b;box-shadow:inset 0 0 0 1px #24384f}
+.memv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease,transform 6s ease;transform:scale(1.04);cursor:zoom-in}
+.memv img.on{opacity:1;transform:scale(1)}
+.memcap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(180deg,transparent,rgba(2,8,14,.88));color:#eef3f9;font-weight:600;font-size:15px;pointer-events:none;text-shadow:0 1px 3px #000}
+.memcap small{display:block;font-weight:400;font-size:12px;color:#a9bdd2}
+.memnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:2px solid rgba(138,193,255,.6);background:rgba(4,12,22,.7);color:#e6f0fa;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;opacity:.85;transition:opacity .2s,background-color .2s,transform .2s}
+.memnav:hover,.memnav:focus-visible{opacity:1;background:#3379c9;transform:translateY(-50%) scale(1.08)}
+.memnav.p{left:8px}.memnav.n{right:8px}
+.memdots{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:10px}
+.memdots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:#2c435c;cursor:pointer;transition:background-color .2s,transform .2s}
+.memdots button[aria-current=true]{background:var(--gold2);transform:scale(1.3)}
+.memdots button:hover{background:#5a9ce8}
+.memempty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);background:radial-gradient(ellipse at 50% 40%,#13263b,#08111b)}
+.memempty svg{width:48px;height:48px;fill:#3d6a9c;shape-rendering:crispEdges;margin:0 auto 8px;display:block}
+#memBig{max-width:min(1100px,94vw);padding:10px;background:#060d16}
+#memBig img{display:block;max-width:100%;max-height:80vh;margin:0 auto;border-radius:10px}
+#memBig p{margin:10px 4px 2px;color:#d7dfe9}
+.memlist{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px;max-height:46vh;overflow:auto}
+.memlist li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(255,255,255,.04);border-radius:10px;padding:6px}
+.memlist img{width:72px;height:45px;object-fit:cover;border-radius:6px}
+.memlist input{min-height:38px}
+@media(prefers-reduced-motion:reduce){.memv img{transition:none;transform:none}}
+</style>
+  <div class="joinlay">
+  <div>
   <h2>How to join</h2>
   <p class="sub">New members are welcome. There are two ways to join:</p>
   <ol class="steps">
     <li><span>Join our clan in game as a <b>Guest</b> and request an invite from one of our members.</span></li>
     <li><span>Join our <a href="#discord" style="color:var(--gold2)">Discord</a> and request an invite in game.</span></li>
   </ol>
+  </div>
+  <section class="mem" aria-labelledby="memH">
+    <div class="memh"><h3 id="memH"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v11H1zM3 5v7h10V5z"/><path d="M4 11l3-4 2 2 1-1 2 3zM10 6h2v2h-2z"/></svg>Clan memories</h3><button class="btn" type="button" id="memEdit" hidden>Manage photos</button></div>
+    <div class="memv" id="memV" tabindex="0" aria-roledescription="carousel" aria-label="Clan memories photos. Use the arrow keys to switch." aria-live="polite"></div>
+    <div class="memdots" id="memDots"></div>
+  </section>
+  </div>
 </div>
 <footer>Site designed and created by Nella Love</footer>
 </div>
@@ -1150,6 +1191,16 @@ input[type=password]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;
   <label>Teams (colour, name and password). Up to 20 teams: blank names at the end are left out. A blank password keeps the current one.</label><div id="teamRows"></div>
   <div class="row"><button class="btn" type="button" id="tmCancel">Cancel</button><button class="btn gold" value="ok">Save</button></div>
 </form></dialog>
+<dialog id="memBig"><form method="dialog"><img id="memBigImg" alt=""><p id="memBigCap"></p><div class="row"><button class="btn">Close</button></div></form></dialog>
+<dialog id="memDlg"><form id="memForm">
+  <h3>Clan memories</h3>
+  <label for="memFile">Add a photo</label><input type="file" id="memFile" accept="image/png,image/jpeg,image/webp,image/gif">
+  <label for="memCap">Caption (optional)</label><input type="text" id="memCap" maxlength="80" placeholder="Our first Nex kill, March 2026">
+  <div class="row" style="justify-content:flex-start"><button class="btn gold" type="button" id="memAdd">Add photo</button></div>
+  <p id="memMsg" style="font-size:13px;color:var(--mute);margin:6px 0 0">PNG, JPG, WebP or GIF. Big photos are shrunk automatically.</p>
+  <ul class="memlist" id="memList"></ul>
+  <div class="row"><button class="btn" type="button" id="memClose">Done</button></div>
+</form></dialog>
 <dialog id="evDlg"><form id="evForm">
   <h3 id="evDlgT">Add event</h3>
   <label for="evTitle">Event name</label><input type="text" id="evTitle" maxlength="60" required>
@@ -1416,6 +1467,47 @@ $("evForm").addEventListener("submit",async e=>{e.preventDefault();const item={i
   btn.disabled=false;btn.textContent="Save event"}
  $("evDlg").close();saveEvents([...events.filter(x=>x.id!==item.id),item])});
 $("evDel").addEventListener("click",()=>{$("evDlg").close();saveEvents(events.filter(x=>x.id!==evEdit))});
+
+/* ---------- Clan memories ---------- */
+var mems=[],memI=0,memT=null,memHover=false;
+function memSrc(m){return m.img?"/_blob/"+m.img:m.src}
+function cleanMems(d){return Array.isArray(d?.list)?d.list.slice(0,60).map(m=>({id:String(m?.id||"").slice(0,20),img:/^[A-Za-z0-9_.:-]{1,160}$/.test(m?.img||"")?m.img:"",src:typeof m?.src==="string"&&(/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(m.src)&&m.src.length<900000||/^[\w\/.-]+\.(jpe?g|png|webp|gif)$/i.test(m.src))?m.src:"",cap:String(m?.cap||"").slice(0,80)})).filter(m=>m.id&&(m.img||m.src)):[]}
+function allMems(){const st=(Array.isArray(window.DK_MEMORIES)?window.DK_MEMORIES:[]).map((x,i)=>typeof x==="string"?{id:"s"+i,src:x,cap:""}:{id:"s"+i,src:String(x?.src||""),cap:String(x?.cap||"").slice(0,80)}).filter(m=>m.src);return[...st,...mems]}
+function renderMems(){const L=allMems(),v=$("memV");$("memEdit").hidden=!isAdmin;
+ if(!L.length){v.innerHTML=`<div class="memempty"><div><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v11H1zM3 5v7h10V5z"/><path d="M4 11l3-4 2 2 1-1 2 3zM10 6h2v2h-2z"/></svg>${isAdmin?"No photos yet. Use <b>Manage photos</b> to add your first clan memory.":"Clan photos coming soon."}</div></div>`;$("memDots").innerHTML="";return}
+ if(memI>=L.length)memI=0;
+ v.innerHTML=L.map((m,i)=>`<img src="${esc(memSrc(m))}" alt="${esc(m.cap||"Clan memory")}" data-mi="${i}" loading="${i?"lazy":"eager"}"${i===memI?' class="on"':""}>`).join("")+`<div class="memcap" id="memCapT"></div>`+(L.length>1?`<button class="memnav p" type="button" id="memPrev" aria-label="Previous photo">‹</button><button class="memnav n" type="button" id="memNext" aria-label="Next photo">›</button>`:"");
+ $("memDots").innerHTML=L.length>1?L.map((m,i)=>`<button type="button" data-md="${i}" aria-label="Photo ${i+1} of ${L.length}"${i===memI?' aria-current="true"':""}></button>`).join(""):"";
+ memShow(memI)}
+function memShow(i){const L=allMems();if(!L.length)return;memI=(i+L.length)%L.length;
+ document.querySelectorAll("#memV img").forEach(im=>im.classList.toggle("on",+im.dataset.mi===memI));
+ document.querySelectorAll("#memDots button").forEach(b=>b.setAttribute("aria-current",+b.dataset.md===memI?"true":"false"));
+ const m=L[memI],c=$("memCapT");if(c){c.hidden=!m.cap;c.innerHTML=m.cap?`${esc(m.cap)}<small>${memI+1} of ${L.length}</small>`:""}
+ memTimer()}
+function memTimer(){clearTimeout(memT);if(matchMedia("(prefers-reduced-motion: reduce)").matches||allMems().length<2)return;memT=setTimeout(()=>{if(!memHover&&!document.hidden&&!$("v-home").hidden)memShow(memI+1);else memTimer()},6000)}
+$("memV").addEventListener("mouseenter",()=>memHover=true);$("memV").addEventListener("mouseleave",()=>memHover=false);
+$("memV").addEventListener("click",e=>{if(e.target.id==="memPrev")return memShow(memI-1);if(e.target.id==="memNext")return memShow(memI+1);
+ const im=e.target.closest("img[data-mi]");if(!im)return;const m=allMems()[+im.dataset.mi];$("memBigImg").src=memSrc(m);$("memBigImg").alt=m.cap||"Clan memory";$("memBigCap").textContent=m.cap||"";$("memBigCap").hidden=!m.cap;$("memBig").showModal()});
+$("memDots").addEventListener("click",e=>{const b=e.target.closest("[data-md]");if(b)memShow(+b.dataset.md)});
+$("memV").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")memShow(memI-1);if(e.key==="ArrowRight")memShow(memI+1)});
+let mTX=null;$("memV").addEventListener("touchstart",e=>{mTX=e.touches[0].clientX},{passive:true});$("memV").addEventListener("touchend",e=>{if(mTX==null)return;const dx=e.changedTouches[0].clientX-mTX;mTX=null;if(Math.abs(dx)>40)memShow(memI+(dx<0?1:-1))});
+async function saveMems(list){const prev=mems;mems=list;renderMems();renderMemList();if(!db)return;try{await db.doc("board/memories").set({list})}catch(x){mems=prev;renderMems();renderMemList();$("memMsg").textContent="That didn't save. Photos may be too big for this copy of the site; try fewer or smaller photos."}}
+function renderMemList(){$("memList").innerHTML=mems.length?mems.map(m=>`<li><img src="${esc(memSrc(m))}" alt=""><input type="text" maxlength="80" value="${esc(m.cap)}" data-mc="${esc(m.id)}" aria-label="Caption"><div style="display:flex;gap:4px"><button class="btn" type="button" data-mu="${esc(m.id)}" aria-label="Move earlier">↑</button><button class="btn danger" type="button" data-mx="${esc(m.id)}">Remove</button></div></li>`).join(""):`<li style="grid-template-columns:1fr;color:var(--mute)">No photos added yet.</li>`}
+$("memEdit").addEventListener("click",()=>{if(!adminOnly())return;$("memFile").value="";$("memCap").value="";$("memMsg").textContent="PNG, JPG, WebP or GIF. Big photos are shrunk automatically.";renderMemList();$("memDlg").showModal()});
+$("memClose").addEventListener("click",()=>$("memDlg").close());
+$("memForm").addEventListener("submit",e=>e.preventDefault());
+async function memDataUrl(f){const bm=await createImageBitmap(f),k=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.8)}
+$("memAdd").addEventListener("click",async()=>{if(!adminOnly())return;const f=$("memFile").files[0];if(!f){$("memMsg").textContent="Choose a photo first.";return}
+ if(f.size>20*1024*1024){$("memMsg").textContent="That photo is over 20 MB. Choose a smaller one.";return}
+ const btn=$("memAdd");btn.disabled=true;btn.textContent="Uploading…";const item={id:Date.now().toString(36),img:"",src:"",cap:$("memCap").value.trim()};
+ try{if(assets){const r=await assets.upload(await shrink(f));item.img=r.id}else item.src=await memDataUrl(f)}
+ catch(x){$("memMsg").textContent="The photo didn't upload. Try a smaller image.";btn.disabled=false;btn.textContent="Add photo";return}
+ btn.disabled=false;btn.textContent="Add photo";$("memFile").value="";$("memCap").value="";$("memMsg").textContent="Photo added.";
+ memI=allMems().length;await saveMems([...mems,item])});
+$("memList").addEventListener("click",e=>{const x=e.target.closest("[data-mx]"),u=e.target.closest("[data-mu]");
+ if(x)saveMems(mems.filter(m=>m.id!==x.dataset.mx));
+ if(u){const i=mems.findIndex(m=>m.id===u.dataset.mu);if(i>0){const L=[...mems];[L[i-1],L[i]]=[L[i],L[i-1]];saveMems(L)}}});
+$("memList").addEventListener("change",e=>{const c=e.target.closest("[data-mc]");if(c)saveMems(mems.map(m=>m.id===c.dataset.mc?{...m,cap:c.value.trim().slice(0,80)}:m))});
 /* ---------- Calendar ---------- */
 var CAL_CATS={bday:["Clan birthday","#ff7ab8"],event:["Clan event","#5a9ce8"],botw:["Boss of the Week","#e0565b"],sotw:["Skill of the Week","#4fbf6a"],pvm:["PvM and raids","#ff8a3d"],skill:["Skilling","#2fc7b0"],social:["Social","#c77dff"],comp:["Competition","#f0c23c"],other:["Other","#8aa0b8"]};
 var CAL_AUTO=new Set(["botw","sotw","bday"]);
@@ -2094,7 +2186,7 @@ function render(){
  if(team>=cfg.teams.length||(team>=0&&!unlocked(team)))team=-1;
  $("event").textContent=cfg.event||"";
  renderTeams();renderBoard();renderBoardLb();
- renderFeed();renderHome();renderDiscord();renderChat();renderWeeks();renderRace();renderSays();renderHiscores();renderStaff();renderEvents();renderLive();renderAbout();
+ renderFeed();renderHome();renderDiscord();renderChat();renderWeeks();renderRace();renderSays();renderHiscores();renderStaff();renderEvents();renderLive();renderAbout();renderMems();
  $("hint").textContent=!isLive()&&!editing?"This event has ended. The board shows the final results.":editing?"Editing: click a tile to change its name, icon and drops.":(team<0?"Pick your team to start stamping. Locked teams ask for a password.":`Stamping as ${cfg.teams[team].name}. Click a tile to mark it done, click again to undo.`);
 }
 
@@ -2404,7 +2496,7 @@ route();render();
 (async()=>{
  const timer=setTimeout(()=>{if(!live)$("status").textContent="The shared board can't be reached yet. You can still practise here."},10000);
  (async()=>{try{const u=window.claude&&await window.claude.use("user");isAdmin=!!(u&&await u.canEdit())}catch(e){isAdmin=false}
-  $("tools").hidden=!isAdmin;$("adminNote").hidden=isAdmin;$("dcAdmin").hidden=!isAdmin;if(isAdmin)$("dcIn").value=cfg.discord||"";renderWeeks();renderStaff();renderEvents();renderLive();renderAbout();renderHiscores();renderRace();renderSays();renderWom();renderRanks();renderChat();if(isAdmin){womKey="";womLoad()}if(!isAdmin&&editing){editing=false;render()}})();
+  $("tools").hidden=!isAdmin;$("adminNote").hidden=isAdmin;$("dcAdmin").hidden=!isAdmin;if(isAdmin)$("dcIn").value=cfg.discord||"";renderWeeks();renderStaff();renderEvents();renderLive();renderAbout();renderMems();renderHiscores();renderRace();renderSays();renderWom();renderRanks();renderChat();if(isAdmin){womKey="";womLoad()}if(!isAdmin&&editing){editing=false;render()}})();
  try{db=window.claude&&await window.claude.use("db")}catch(e){db=null}
  if(!db){clearTimeout(timer);$("status").innerHTML="<b>Practice mode</b> · stamps aren't shared here. Open the shared link to play with your clan.";return}
  db.doc("board/race").onSnapshot(s=>{race=cleanRace(s.exists?s.data():null);raceLoaded=true;renderRace();renderLive()},()=>{});
@@ -2414,6 +2506,7 @@ route();render();
  db.doc("board/says").onSnapshot(s=>{says=cleanSays(s.exists?s.data():null);saysLoaded=true;renderSays();renderLive()},()=>{});
  db.collection("says").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^p(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanSP(d.data())}sp=n;renderSays()},()=>{});
  db.doc("board/history").onSnapshot(s=>{const d=s.exists?s.data():null;hist=cleanHist(d);histSkip=new Set(Array.isArray(d?.skip)?d.skip.map(String).filter(x=>/^wom-\d+$/.test(x)).slice(-500):[]);renderHiscores()},()=>{});
+ db.doc("board/memories").onSnapshot(s=>{mems=cleanMems(s.exists?s.data():null);renderMems()},()=>{});
  db.doc("board/events").onSnapshot(s=>{events=cleanEvents(s.exists?s.data():null);renderEvents()},()=>{});
  for(const id of ["botw","sotw"])db.doc("board/"+id).onSnapshot(s=>{wk[id]=cleanWk(s.exists?s.data():null,id==="botw");renderWeeks()},()=>{});
  db.doc("board/config").onSnapshot(s=>{

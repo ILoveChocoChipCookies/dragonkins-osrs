@@ -42,3 +42,5 @@ window.DK_LOCAL=true;
 window.DK_resetLocal=function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
 window.claude={use:async function(n){return n==="db"?db:n==="user"?user:null}};
 })();
+/* Clan memories photos shown to everyone on this copy, e.g. ["memories/nex.jpg", {src:"memories/party.jpg", cap:"Drop party 2026"}]. */
+window.DK_MEMORIES=window.DK_MEMORIES||[];
