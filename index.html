@@ -732,6 +732,11 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .rkt td{vertical-align:middle}
 .rkt .nm small,.rkt td small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
 .rkb{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:3px 10px;border-radius:999px;background:var(--rc,#555);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.5);white-space:nowrap}
+.hs .rkb[style*="--rc"],.rkb[style*="--rc"]{display:inline-flex;height:auto;min-width:0;place-items:initial;border-radius:999px}
+.rkb .rki{width:16px;height:16px;object-fit:contain;image-rendering:pixelated;margin-left:-4px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.rkguide .rki{width:16px;height:16px;object-fit:contain;image-rendering:pixelated;vertical-align:-3px;margin-right:6px}
+.role .rimg{width:44px;height:44px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 0 #000)}
+.role .rimg+svg{display:none}
 .rkb.dark{color:#1d1206;text-shadow:none}
 .rkn{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .rkn .go{background:linear-gradient(#5fd06a,#2f9c3a);border:0;color:#08240c;font-weight:700;border-radius:999px;padding:4px 12px;cursor:pointer;font-size:14px}
@@ -1239,7 +1244,8 @@ const ROLES=[["owner","Owner",'<svg viewBox="0 0 16 16" aria-hidden="true" shape
 function cleanStaff(x){x=x&&typeof x==="object"?x:{};const o={};for(const [k] of ROLES)o[k]=Array.isArray(x[k])?x[k].map(n=>String(n).slice(0,30)).filter(Boolean).slice(0,20):[];return o}
 function renderStaff(){
  const st=cleanStaff(cfg.staff);
- $("staffGrid").innerHTML=ROLES.map(([k,label,ic],i)=>`<div class="role${i<2?" top":""}">${ic}<h3>${label}</h3><ul>${st[k].length?st[k].map(n=>`<li>${k==="admin"?esc(n).replace(/\u{1F451}/gu,'<span class="silver">\u{1F451}</span>'):esc(n)}</li>`).join(""):`<li class="tba">To be announced</li>`}</ul></div>`).join("");
+ const RIC={owner:"owner",deputy:"deputy_owner",senior:"general",admin:"captain"};
+ $("staffGrid").innerHTML=ROLES.map(([k,label,ic],i)=>`<div class="role${i<2?" top":""}"><img class="rimg" src="${rkIconUrl(RIC[k])}" alt="" onerror="this.remove()">${ic}<h3>${label}</h3><ul>${st[k].length?st[k].map(n=>`<li>${k==="admin"?esc(n).replace(/\u{1F451}/gu,'<span class="silver">\u{1F451}</span>'):esc(n)}</li>`).join(""):`<li class="tba">To be announced</li>`}</ul></div>`).join("");
  $("staffEdit").hidden=!isAdmin;
 }
 $("staffEdit").addEventListener("click",()=>{if(!adminOnly())return;const st=cleanStaff(cfg.staff);
@@ -1689,7 +1695,10 @@ function rkInfo(m,wom){const w=wom?wom.get(rkNorm(m.n)):null,role=w&&RK[w.role]?
  const claim=templarPlus?m.t.filter(k=>k!==cur):[];
  const bloodHint=templarPlus&&cur!=="blood"&&m.j&&m.j<=RK_BLOOD_BY&&!m.t.includes("blood");
  return{cur,role,auto,ev,elig,next,need,claim,bloodHint,left:!!wom&&!w,inGame:role&&m.c&&m.c!==role?role:""}}
-function rkBadge(k){const r=RK[k]||RK.guest;const dark=["templar","general","owner","deputy_owner","captain","recruit"].includes(k);return`<span class="rkb${dark?" dark":""}" style="--rc:${r.c}">${esc(r.l)}</span>`}
+var RK_ICON={guest:"Guest",gnome_child:"Gnome_Child",recruit:"Recruit",sergeant:"Sergeant",sapphire:"Sapphire",ruby:"Ruby",dragonstone:"Dragonstone",onyx:"Onyx",dragon:"Dragon",templar:"Templar",achiever:"Achiever",blood:"Blood",crusader:"Crusader",defiler:"Defiler",infantry:"Infantry",maxed:"Maxed",merchant:"Merchant",oak:"Oak",paladin:"Paladin",quester:"Quester",sniper:"Sniper",tzkal:"TzKal",smiter:"Smiter",owner:"Owner",deputy_owner:"Deputy_owner",general:"General",captain:"Captain"};
+function rkIconUrl(k){return RK_ICON&&RK_ICON[k]?`https://oldschool.runescape.wiki/images/Clan_icon_-_${RK_ICON[k]}.png`:""}
+function rkIcon(k){const u=rkIconUrl(k);return u?`<img class="rki" src="${u}" alt="" loading="lazy" onerror="this.remove()">`:""}
+function rkBadge(k){const r=RK[k]||RK.guest;const dark=["templar","general","owner","deputy_owner","captain","recruit"].includes(k);return`<span class="rkb${dark?" dark":""}" style="--rc:${r.c}">${rkIcon(k)}${esc(r.l)}</span>`}
 function rkDate(d){if(!d)return"";const x=new Date(d+"T00:00");return isNaN(x)?d:x.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}
 function rkSince(d){if(!d)return"";const x=new Date(d+"T00:00"),mo=Math.floor((Date.now()-x)/(30.44*864e5));return mo<1?"new":mo<12?`${mo} mo`:`${Math.floor(mo/12)} yr ${mo%12} mo`}
 function rkMatch(f,i){return f==="all"?true:f==="elig"?!!i.elig:f==="near"?!i.elig&&i.need===1:f==="templar"?i.cur==="templar":f==="special"?["special","champ","staff"].includes(RK[i.cur].kind):f==="staff"?RK[i.cur].kind==="staff":f==="left"?i.left:true}
@@ -1791,7 +1800,7 @@ $("rkFile").addEventListener("change",async()=>{const f=$("rkFile").files[0];$("
   const k=rkNorm(n);if(idx.has(k)){ms[idx.get(k)]={...ms[idx.get(k)],...m};updated++}else{idx.set(k,ms.length);ms.push(m);added++}}
  if(!added&&!updated){rkSay("No members found in that file. It needs a Name column.");return}
  rkSave({...rkData,members:ms},`Imported ${added} new and updated ${updated} member${updated===1?"":"s"}.`)});
-function rkGuide(){const li=(k)=>`<li><b>${esc(RK[k].l)}</b>: ${RK[k].kind==="ladder"?(RK[k].req==null?"Guest":`${RK[k].req} event${RK[k].req===1?"":"s"}`):esc(RK[k].d)}</li>`;
+function rkGuide(){const li=(k)=>`<li>${rkIcon(k)}<b>${esc(RK[k].l)}</b>: ${RK[k].kind==="ladder"?(RK[k].req==null?"Guest":`${RK[k].req} event${RK[k].req===1?"":"s"}`):esc(RK[k].d)}</li>`;
  $("rkGuide").innerHTML=`<div><h4>Event ranks</h4><ul>${RK_LADDER.map(x=>li(x[0])).join("")}</ul></div><div><h4>Special ranks (Templar, verified by an admin)</h4><ul>${RK_SPECIAL.map(x=>li(x[0])).join("")}</ul></div><div><h4>Champion and staff</h4><ul>${li("smiter")}<li>Overrides any other rank until the next big event's winners.</li>${RK_STAFF.map(x=>li(x[0])).join("")}</ul></div>`}
 rkGuide();
 
