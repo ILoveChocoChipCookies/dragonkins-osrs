@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dragonkins OSRS</title>
-<script src="local-db.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="supabase-db.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -33,6 +34,10 @@ button,input,select{font:inherit;color:inherit}
 .brand:hover{background:#132131}
 .brand[aria-current=page]{border-color:var(--gold);background:#162d47;color:var(--gold2)}
 .tabs{display:flex;gap:6px}
+.authnav{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;border-radius:999px;border:1px solid #2c435c;background:rgba(12,23,35,.8);color:var(--mute);font:600 13px/1 'Rubik',system-ui,sans-serif;cursor:pointer;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.authnav svg{width:13px;height:13px;fill:currentColor;flex:none}
+.authnav:hover{color:var(--gold2);border-color:#5a9ce8}
+.authnav.on{color:#9be3b0;border-color:#2f7a4a}
 .tabs a{display:flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:10px;border:2px solid transparent;color:var(--ink);text-decoration:none;font-weight:700;font-size:18px}
 .tabs a{gap:8px}.tabs svg{width:18px;height:18px;fill:currentColor;flex:none;shape-rendering:crispEdges}.tabs .stab svg{fill:#ff6b7d}
 .tabs .dtab svg{shape-rendering:auto;fill:#8a93ff}.tabs .dtab[aria-current] svg{fill:#a3aaff}
@@ -151,6 +156,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 </style>
 <nav class="topnav" aria-label="Site">
   <a class="brand" href="#home" id="tabHome" aria-label="Dragonkins home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 1 7h2v8h4v-5h2v5h4V7h2L8 1Z"/></svg><span>DRAGONKINS</span></a>
+  <span id="authBar" hidden><button type="button" class="authnav" id="authBtn" title="Admin sign in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2h1v8H4V7zm2 0h2V5a1 1 0 0 0-2 0z"/></svg><span id="authTxt">Admin</span></button></span>
   <div class="tabs"><a href="#events" id="tabEvents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h2v2h6V1h2v2h2v12H1V3h2zM3 6v7h10V6z"/><path d="M4 7h3v3H4z"/></svg>Events</a><a href="#calendar" id="tabCalendar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v12H1zM3 7v6h10V7z"/><path d="M4 1h2v3H4zM10 1h2v3h-2zM4 8h2v2H4zM7 8h2v2H7zM10 8h2v2h-2zM4 11h2v1H4zM7 11h2v1H7z"/></svg><span class="tl">Calendar</span><span class="ts">Cal</span></a><a href="#leaderboards" id="tabLeaderboards"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h8v2h3v3l-1 2h-2.3A4 4 0 0 1 9 10.5V12h2v1h1v2H4v-2h1v-1h2v-1.5A4 4 0 0 1 4.3 8H2L1 6V3h3V1Zm-1 4v1l.4.6H4V5H3Zm9 0v1.6h.6L13 6V5h-1Z"/></svg><span class="tl">Leaderboards</span><span class="ts">Scores</span></a><a href="#discord" id="tabDiscord" class="dtab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.2a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 11.9 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.6ZM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Discord</a><a href="#support" id="tabSupport" class="stab"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h4v1h1v1h2V3h1V2h4v1h1v5h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3V9H2V8H1V3h1z"/></svg>Support</a><a href="#members" id="tabMembers"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v3H4zM9 2h3v3H9zM2 6h7v5H2zM9 6h5v5H9zM3 12h2v3H3zM6 12h2v3H6zM10 12h2v3h-2z"/></svg>Members</a><a href="#ranks" id="tabRanks" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l2 4 4 .5-3 3 1 4.5-4-2-4 2 1-4.5-3-3L6 4z"/><path d="M3 13h10v3H3z"/></svg>Ranks</a></div>
 </nav>
 
@@ -1206,6 +1212,15 @@ input[type=password]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;
   <ul class="memlist" id="memList"></ul>
   <div class="row"><button class="btn" type="button" id="memClose">Done</button></div>
 </form></dialog>
+<dialog id="authDlg"><form id="authForm">
+  <h3 id="authT">Admin sign in</h3>
+  <p id="authInfo" style="margin:0 0 10px;color:var(--mute);font-size:14px">For clan staff only. Visitors don't need an account.</p>
+  <div id="authEmailBox"><label for="authEmail">Username</label><input type="text" id="authEmail" autocomplete="username" maxlength="30" autocapitalize="off" spellcheck="false" required></div>
+  <label for="authPw" id="authPwL">Password</label><input type="password" id="authPw" autocomplete="current-password" minlength="8" required>
+  <p id="authMsg" role="status" style="font-size:14px;color:#ffb3a7;margin:8px 0 0;min-height:1em"></p>
+  <p id="authForgotNote" style="font-size:13px;color:var(--mute);margin:6px 0 0">Forgot your password? Ask the clan owner to reset it.</p>
+  <div class="row"><button class="btn" type="button" id="authForgot" hidden>Forgot password?</button><button class="btn" type="button" id="authCancel">Cancel</button><button class="btn gold" id="authGo">Sign in</button></div>
+</form></dialog>
 <dialog id="evDlg"><form id="evForm">
   <h3 id="evDlgT">Add event</h3>
   <label for="evTitle">Event name</label><input type="text" id="evTitle" maxlength="60" required>
@@ -1366,6 +1381,7 @@ function randLayout(){const rnd=n=>{try{const a=new Uint32Array(1);crypto.getRan
  return BANDS.flatMap(b=>{const pool=b.flatMap(r=>[0,1,2,3,4,5,6,7].map(c=>r*8+c));for(let i=pool.length-1;i>0;i--){const j=rnd(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}return pool.slice(0,5)})}
 const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
 function say(m){$("msg").textContent=m}
+function blobUrl(id){return typeof window.DK_BLOB==="function"?window.DK_BLOB(id):"/_blob/"+id}
 
 function score(t){const L=layout();
  let tiles=0,tp=0;for(const i of L)if(has(t,i)){tiles++;tp+=rowPts(i)}
@@ -1434,7 +1450,7 @@ $("liveDlg").addEventListener("close",()=>{if($("liveDlg").returnValue!=="yes"||
 function evCard(e,kind,adm){const d=pd(e.date);
  const badge=kind==="live"?`<span class="badge">Live now</span>`:e.status==="ended"?`<span class="badge off">Ended</span>`:"";
  const acts=adm?`<div class="acts">${e.status==="scheduled"?`<button class="btn go" data-evs="live" data-id="${esc(e.id)}">Go live</button>`:e.status==="live"?`<button class="btn" data-evs="ended" data-id="${esc(e.id)}">End event</button>`:`<button class="btn" data-evs="scheduled" data-id="${esc(e.id)}">Reopen</button>`}<button class="btn" data-ev="${esc(e.id)}">Edit</button></div>`:"";
- return `<li class="ev${kind==="past"?" past":""}${kind==="live"?" on":""}"><div class="dt"><b>${d.getDate()}</b><span>${d.toLocaleDateString(undefined,{month:"short"})}</span></div><div>${badge}<h4>${esc(e.title)}</h4><p class="tm">${d.toLocaleDateString(undefined,{weekday:"long"})}${e.end?" to "+pd(e.end).toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"}):""}${e.time?" · "+esc(e.time):""}</p>${e.desc?`<p>${esc(e.desc)}</p>`:""}${e.img?`<a class="pic" href="/_blob/${e.img}" target="_blank" rel="noopener"><img src="/_blob/${e.img}" alt="${esc(e.title)}" loading="lazy"></a>`:""}</div>${acts}</li>`}
+ return `<li class="ev${kind==="past"?" past":""}${kind==="live"?" on":""}"><div class="dt"><b>${d.getDate()}</b><span>${d.toLocaleDateString(undefined,{month:"short"})}</span></div><div>${badge}<h4>${esc(e.title)}</h4><p class="tm">${d.toLocaleDateString(undefined,{weekday:"long"})}${e.end?" to "+pd(e.end).toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"}):""}${e.time?" · "+esc(e.time):""}</p>${e.desc?`<p>${esc(e.desc)}</p>`:""}${e.img?`<a class="pic" href="${blobUrl(e.img)}" target="_blank" rel="noopener"><img src="${blobUrl(e.img)}" alt="${esc(e.title)}" loading="lazy"></a>`:""}</div>${acts}</li>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-evs]");if(!b||!adminOnly())return;const st=b.dataset.evs,id=b.dataset.id;
  saveEvents(events.map(x=>x.id===id?{...x,status:st}:x));say(st==="live"?"Event is live.":st==="ended"?"Event ended.":"Event reopened.")});
 function renderEvents(){
@@ -1459,7 +1475,7 @@ function showPrev(src){$("evPrev").hidden=!src;if(src)$("evPrev").src=src;$("evI
 $("evImg").addEventListener("change",()=>{const f=$("evImg").files[0];evFile=f||null;if(f){if(f.size>20*1024*1024){$("evImgMsg").textContent="That picture is over 20 MB. Choose a smaller one.";evFile=null;$("evImg").value="";return}showPrev(URL.createObjectURL(f))}});
 $("evImgRm").addEventListener("click",()=>{evFile=null;evImgId="";$("evImg").value="";showPrev("")});
 async function shrink(f){if(f.type==="image/gif"||f.size<1.5e6)return f;try{const bm=await createImageBitmap(f),k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||f),"image/jpeg",.86))}catch(x){return f}}
-function openEv(e){evEdit=e?e.id:null;evFile=null;evImgId=e?.img||"";$("evImg").value="";showPrev(evImgId?"/_blob/"+evImgId:"");$("evImgBox").hidden=!assets&&!evImgId;$("evImgMsg").textContent="PNG, JPG, WebP or GIF. Big photos are shrunk automatically.";$("evDlgT").textContent=e?"Edit event":"Add event";$("evTitle").value=e?.title||"";$("evDate").value=e?.date||"";$("evTime").value=e?.time||"";$("evEnd").value=e?.end||"";$("evCat").value=e?.cat||"event";$("evDesc").value=e?.desc||"";$("evDel").hidden=!e;$("evDlg").showModal()}
+function openEv(e){evEdit=e?e.id:null;evFile=null;evImgId=e?.img||"";$("evImg").value="";showPrev(evImgId?blobUrl(evImgId):"");$("evImgBox").hidden=!assets&&!evImgId;$("evImgMsg").textContent="PNG, JPG, WebP or GIF. Big photos are shrunk automatically.";$("evDlgT").textContent=e?"Edit event":"Add event";$("evTitle").value=e?.title||"";$("evDate").value=e?.date||"";$("evTime").value=e?.time||"";$("evEnd").value=e?.end||"";$("evCat").value=e?.cat||"event";$("evDesc").value=e?.desc||"";$("evDel").hidden=!e;$("evDlg").showModal()}
 $("evAdd").addEventListener("click",()=>{if(adminOnly())openEv(null)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ev]");if(!b||!adminOnly())return;openEv(events.find(x=>x.id===b.dataset.ev))});
 $("evCancel").addEventListener("click",()=>$("evDlg").close());
@@ -1473,10 +1489,33 @@ $("evForm").addEventListener("submit",async e=>{e.preventDefault();const item={i
  $("evDlg").close();saveEvents([...events.filter(x=>x.id!==item.id),item])});
 $("evDel").addEventListener("click",()=>{$("evDlg").close();saveEvents(events.filter(x=>x.id!==evEdit))});
 
+
+/* ---------- Admin sign-in (own-domain copy with Supabase) ---------- */
+var authMode="in";
+const ADMIN_DOMAIN="admins.dragonkinsosrs.com";
+function authEmailOf(n){n=String(n||"").trim();return n.includes("@")?n:n.toLowerCase().replace(/[^a-z0-9._-]+/g,"-").replace(/^-+|-+$/g,"")+"@"+ADMIN_DOMAIN}
+function authNameOf(u){const m=u?.user_metadata?.name;if(m)return m;const e=u?.email||"";return e.endsWith("@"+ADMIN_DOMAIN)?e.split("@")[0]:e}
+function renderAuth(){const sb=window.DK_sb;$("authBar").hidden=!sb;if(!sb)return;
+ sb.auth.getSession().then(({data})=>{const u=data?.session?.user;$("authTxt").textContent=u?authNameOf(u):"Admin";if(u)sb.from("admins").select("name,role").eq("email",u.email).maybeSingle().then(r=>{const n=r?.data?.name;if(n){$("authTxt").textContent=n+(r.data.role==="owner"?" · Owner":"");$("authBtn").title=`Signed in as ${n}. Click to sign out.`}}).catch(()=>{});$("authBtn").title=u?`Signed in as ${authNameOf(u)}. Click to sign out.`:"Admin sign in";$("authBtn").classList.toggle("on",!!u);$("authBtn").dataset.out=u?"1":""})}
+function authOpen(mode){authMode=mode;const setPw=mode==="set";$("authT").textContent=setPw?"Choose your password":"Admin sign in";
+ $("authInfo").textContent=setPw?"Pick a password of at least 8 characters. You'll use it with your email to sign in.":"For clan staff only. Visitors don't need an account.";
+ $("authEmailBox").hidden=setPw;$("authEmail").required=!setPw;$("authForgotNote").hidden=setPw;$("authPwL").textContent=setPw?"New password":"Password";
+ $("authPw").autocomplete=setPw?"new-password":"current-password";$("authPw").value="";$("authMsg").textContent="";$("authGo").textContent=setPw?"Save password":"Sign in";$("authDlg").showModal()}
+$("authBtn").addEventListener("click",async()=>{const sb=window.DK_sb;if(!sb)return;if($("authBtn").dataset.out){await sb.auth.signOut();say("Signed out.");return}authOpen("in")});
+$("authCancel").addEventListener("click",()=>$("authDlg").close());
+$("authForgot").addEventListener("click",async()=>{const sb=window.DK_sb,em=$("authEmail").value.trim();if(!em){$("authMsg").textContent="Type your email first, then click Forgot password.";return}
+ const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});$("authMsg").style.color=error?"#ffb3a7":"#9be3b0";$("authMsg").textContent=error?"That didn't work. Try again in a minute.":"If that email is an admin, a reset link is on its way."});
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();const sb=window.DK_sb;if(!sb)return;$("authMsg").style.color="#ffb3a7";$("authGo").disabled=true;
+ try{if(authMode==="set"){const {error}=await sb.auth.updateUser({password:$("authPw").value});if(error)throw error;$("authDlg").close();say("Password saved. You're signed in.")}
+  else{const {error}=await sb.auth.signInWithPassword({email:authEmailOf($("authEmail").value),password:$("authPw").value});if(error)throw error;$("authDlg").close();say("Signed in.")}}
+ catch(x){$("authMsg").textContent=authMode==="set"?"That password couldn't be saved. Use at least 8 characters.":"Wrong username or password."}
+ finally{$("authGo").disabled=false}});
+addEventListener("dk-auth",renderAuth);
+addEventListener("dk-setpw",()=>authOpen("set"));
 /* ---------- Clan memories ---------- */
 var mems=[],memI=0,memT=null,memHover=false;
 const MEM_BUILTIN=[{src:"memories/m01.jpg",cap:"Corporeal Beast mass trip"},{src:"memories/m02.jpg",cap:"Clan group trip, May 2025"},{src:"memories/m03.jpg",cap:"Out in the ice with the crew"},{src:"memories/m04.jpg",cap:"Corp cave crew, June 2025"},{src:"memories/m05.jpg",cap:"Clan outing in the snow"},{src:"memories/m06.jpg",cap:"Big clan meetup"},{src:"memories/m07.jpg",cap:"Gathering at the notice board"},{src:"memories/m08.jpg",cap:"Hanging out with Weety"},{src:"memories/m09.jpg",cap:"Saurfang and friends"},{src:"memories/m10.jpg",cap:"Another Corp mass"},{src:"memories/m11.jpg",cap:"Corp with Nella Love and the team"},{src:"memories/m12.jpg",cap:"Clan trip in the caves"},{src:"memories/m13.jpg",cap:"Cave adventures"},{src:"memories/m14.jpg",cap:"BB Divine's Armadyl crossbow drop"}];
-function memSrc(m){return m.img?"/_blob/"+m.img:m.src}
+function memSrc(m){return m.img?blobUrl(m.img):m.src}
 function cleanMems(d){return Array.isArray(d?.list)?d.list.slice(0,60).map(m=>({id:String(m?.id||"").slice(0,20),img:/^[A-Za-z0-9_.:-]{1,160}$/.test(m?.img||"")?m.img:"",src:typeof m?.src==="string"&&(/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(m.src)&&m.src.length<900000||/^[\w\/.-]+\.(jpe?g|png|webp|gif)$/i.test(m.src))?m.src:"",cap:String(m?.cap||"").slice(0,80)})).filter(m=>m.id&&(m.img||m.src)):[]}
 function allMems(){const st=[...MEM_BUILTIN,...(Array.isArray(window.DK_MEMORIES)?window.DK_MEMORIES:[])].map((x,i)=>typeof x==="string"?{id:"s"+i,src:x,cap:""}:{id:"s"+i,src:String(x?.src||""),cap:String(x?.cap||"").slice(0,80)}).filter(m=>m.src);return[...st,...mems]}
 function renderMems(){const L=allMems(),v=$("memV");$("memEdit").hidden=!isAdmin;
@@ -2501,8 +2540,9 @@ route();render();
 
 (async()=>{
  const timer=setTimeout(()=>{if(!live)$("status").textContent="The shared board can't be reached yet. You can still practise here."},10000);
- (async()=>{try{const u=window.claude&&await window.claude.use("user");isAdmin=!!(u&&await u.canEdit())}catch(e){isAdmin=false}
-  $("tools").hidden=!isAdmin;$("adminNote").hidden=isAdmin;$("dcAdmin").hidden=!isAdmin;if(isAdmin)$("dcIn").value=cfg.discord||"";renderWeeks();renderStaff();renderEvents();renderLive();renderAbout();renderMems();renderHiscores();renderRace();renderSays();renderWom();renderRanks();renderChat();if(isAdmin){womKey="";womLoad()}if(!isAdmin&&editing){editing=false;render()}})();
+ const checkAdmin=async()=>{try{const u=window.claude&&await window.claude.use("user");isAdmin=!!(u&&await u.canEdit())}catch(e){isAdmin=false}
+  renderAuth();$("tools").hidden=!isAdmin;$("adminNote").hidden=isAdmin;$("dcAdmin").hidden=!isAdmin;if(isAdmin)$("dcIn").value=cfg.discord||"";renderWeeks();renderStaff();renderEvents();renderLive();renderAbout();renderMems();renderHiscores();renderRace();renderSays();renderWom();renderRanks();renderChat();if(isAdmin){womKey="";womLoad()}if(!isAdmin&&editing){editing=false;render()}};
+ checkAdmin();addEventListener("dk-auth",checkAdmin);
  try{db=window.claude&&await window.claude.use("db")}catch(e){db=null}
  if(!db){clearTimeout(timer);$("status").innerHTML="<b>Practice mode</b> · stamps aren't shared here. Open the shared link to play with your clan.";return}
  db.doc("board/race").onSnapshot(s=>{race=cleanRace(s.exists?s.data():null);raceLoaded=true;renderRace();renderLive()},()=>{});
