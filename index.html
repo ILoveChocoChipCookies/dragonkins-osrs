@@ -634,6 +634,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 <div class="rwrap">
   <div class="rhead"><div><h2>Tile Race</h2><p id="rStatus">Pick your team, complete your tile, race to the finish.</p></div></div>
   <nav class="rteams" id="rTeams" aria-label="Choose your team"></nav>
+  <div style="margin:-4px 0 12px"><button class="symb" type="button" id="symR" data-symfor="t" hidden>Change team icon</button></div>
   <div class="rgrid">
     <div class="rboard" id="rBoard"></div>
     <aside class="rside">
@@ -798,6 +799,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 <div class="swrap">
   <div class="shead"><h2>Nella Says</h2><p id="sStatus">Pick your name, then do what Nella says.</p></div>
   <nav class="rteams" id="sPlayers" aria-label="Choose your name"></nav>
+  <div style="margin:-4px 0 12px"><button class="symb" type="button" id="symS" data-symfor="p" hidden>Change my icon</button></div>
   <div class="sgrid">
     <section class="scard" id="sBox"><div class="sfx" id="sFx" role="alert" hidden></div><div class="nella" id="sNella"><span class="aura" aria-hidden="true"></span><img class="nbody" src="nella-throne.png" alt="Nella sitting on a throne of skulls"><img class="nglow" src="nella-glow.png" alt="" aria-hidden="true"><span class="nup" aria-hidden="true"><img class="ntorso" src="nella-torso.png" alt=""><img class="nhead" src="nella-head.png" alt=""></span><span class="embers" aria-hidden="true"><i style="--x:12%;--d:0s;--t:5.5s;--s:4px"></i><i style="--x:24%;--d:1.8s;--t:6.5s;--s:3px"></i><i style="--x:33%;--d:3.1s;--t:5s;--s:5px"></i><i style="--x:45%;--d:0.7s;--t:7s;--s:3px"></i><i style="--x:58%;--d:2.4s;--t:6s;--s:4px"></i><i style="--x:66%;--d:4.2s;--t:5.2s;--s:3px"></i><i style="--x:74%;--d:1.1s;--t:6.8s;--s:5px"></i><i style="--x:85%;--d:3.6s;--t:5.8s;--s:4px"></i><i style="--x:20%;--d:5s;--t:6.2s;--s:3px"></i><i style="--x:52%;--d:4.6s;--t:5.4s;--s:4px"></i></span></div><div class="bubble" id="sCard"></div></section>
     <aside class="rside">
@@ -848,6 +850,7 @@ h1{font:700 clamp(52px,9vw,96px)/1 'Pixelify Sans',ui-monospace,monospace;margin
 .hint{text-align:center;color:#e8dcc4;text-shadow:0 1px 3px #000;font-size:15px;margin:6px 16px 0}
 </style>
 <nav class="teams" id="teams" aria-label="Choose your team"></nav>
+<div style="text-align:center;margin:-4px 0 10px"><button class="symb" type="button" id="symB" data-symfor="t" hidden>Change team icon</button></div>
 <p class="hint" id="hint">Pick your team, then click a tile to stamp it done.</p>
 
 <style>
@@ -855,6 +858,13 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;max-width:1
 @media(max-width:1000px){main{grid-template-columns:minmax(0,1fr)}}
 .board{display:grid;grid-template-columns:auto repeat(8,minmax(0,1fr));gap:clamp(3px,.8vw,8px);width:min(100%,940px);margin:0 auto;}
 .board.b5{grid-template-columns:auto repeat(5,minmax(0,1fr));width:min(100%,760px);gap:clamp(4px,1vw,10px)}
+.helm[data-sym]{-webkit-mask:none!important;mask:none!important;background:var(--s) center/74% no-repeat,radial-gradient(circle closest-side,var(--c) 0 80%,#120c06 83% 100%)!important;border-radius:50%;image-rendering:pixelated}
+.symb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:2px dashed #8a6a30;background:rgba(20,14,8,.85);color:var(--gold2);font-weight:700;cursor:pointer;font-size:14px}
+.symb i{width:24px;height:24px}
+#symGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;max-height:58vh;overflow:auto;margin-top:10px}
+#symGrid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:12px;border:2px solid #5b4632;background:#1c140d;color:var(--ink);cursor:pointer;font-size:12px;line-height:1.15;text-align:center}
+#symGrid button[aria-pressed=true]{border-color:var(--gold);background:#3c2d1c}
+#symGrid i{width:46px;height:46px}
 .tpts{position:absolute;right:5%;top:4%;z-index:2;font:700 clamp(10px,1.3vw,14px)/1 'Pixelify Sans',monospace;color:#fff;background:rgba(0,0,0,.6);border-radius:6px;padding:2px 5px}
 .board.b5 .lbl{font-size:clamp(11px,1.6vw,16px)}
 .board{
@@ -1076,6 +1086,7 @@ input[type=password]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;
 <div class="rbtns" style="justify-content:space-between;margin-top:12px"><span id="rkEvN" style="color:var(--mute);align-self:center">0 selected</span><span style="display:flex;gap:8px"><button class="btn" type="button" id="rkEvCancel">Cancel</button><button class="btn gold" type="submit">Add 1 event</button></span></div>
 </form></dialog>
 <dialog id="shufDlg"><form method="dialog"><h3>Randomise the bingo board?</h3><p>Picks 25 new tiles for the 5×5 board from all 64. Each row keeps its difficulty: row 1 uses the easiest tiles, row 5 the hardest, and every tile keeps its points. Marks on tiles that leave the board stop counting, so press Reset marks first if the event hasn't started.</p><div class="rbtns" style="justify-content:flex-end"><button class="btn" value="no">Cancel</button><button class="btn gold" value="yes">Randomise</button></div></form></dialog>
+<dialog id="symDlg" style="width:min(640px,94vw)"><form method="dialog"><h3 id="symT">Choose an icon</h3><p style="margin:0;color:var(--mute);font-size:14px">Pick a clan motif symbol or keep the helm. Everyone sees the change.</p><div id="symGrid"></div><p id="symErr" style="color:#ff8a7a;font-size:14px;min-height:1.2em;margin:8px 0 0"></p><div class="rbtns" style="justify-content:flex-end"><button class="btn" value="no">Close</button></div></form></dialog>
 <dialog id="liveDlg"><form method="dialog">
   <h3 id="liveDlgT">Stop the bingo event?</h3><p id="liveDlgP">Stamping will lock, the board keeps its final results, and the event leaves the Home page. You can start it again any time.</p>
   <div class="row"><button class="btn" value="no">Cancel</button><button class="btn gold" value="yes" id="liveDlgOk">Stop event</button></div>
@@ -1113,6 +1124,13 @@ const key=(t,i)=>t+"-"+i;
 const has=(t,i)=>marks.has(key(t,i));
 const PALETTE=["#d2483c","#4a7ad6","#4fa548","#d9a52e","#9a5cc6","#d07a2c","#3aa6a0","#c94f86","#7a8c2e","#2e6e8c","#b5651d","#6a4fc9","#e07070","#5fb8d6","#8fd16a","#e8d25a","#a0522d","#708090","#e39ad0","#ffffff"];
 const PWRE=/^[0-9a-f]{64}$/;
+var MOTIFS=["Arrows","Axe and pickaxe","Bob","Bones","Cabbage","Comedy","Compass","Defence","Dragon med helm","Fish","Heart","Holy star of Saradomin","Hunter","Icon of Guthix","Iron","Mask","Party hat","Rake and spade","Ring","Robin hat","Rose","Skull","Swords","Tragedy","Ultimate iron","Unholy symbol of Zamorak","Wizard hat"];
+var tsym={};
+function motifUrl(k){return"https://oldschool.runescape.wiki/images/Clan_symbol_-_"+k.replace(/ /g,"_")+".png"}
+var motifOK=true;try{const im=new Image();im.onerror=()=>{motifOK=false;if(typeof symAll==="function")symAll()};im.src=motifUrl("Skull")}catch(e){}
+function symOf(o){if(!o||!motifOK)return"";let k=cfg.teams.indexOf(o),v=k>=0?tsym["t"+k]:"";if(!v&&typeof says!=="undefined"&&says&&says.players){k=says.players.indexOf(o);if(k>=0)v=tsym["p"+k]}return MOTIFS.includes(v)?v:""}
+function symV(o){const v=symOf(o);return v?`;--s:url('${motifUrl(v)}')`:""}
+function symA(o){return symOf(o)?" data-sym":""}
 async function hashPw(p){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dragonkins-bingo:"+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 function unlocked(t){const pw=cfg.teams[t]?.pw;if(!pw)return true;try{return localStorage.getItem("bingoUnlock"+t)===pw}catch(e){return false}}
 const rowPts=i=>1+1.5*Math.floor(i/8);
@@ -1133,7 +1151,8 @@ function score(t){const L=layout();
 }
 
 function renderTeams(){
- $("teams").innerHTML=cfg.teams.map((t,i)=>`<button class="chip" style="--c:${color(t.color)}" data-t="${i}" aria-pressed="${i===team}"><i class="helm"></i>${esc(t.name)}${t.pw&&!unlocked(i)?`<svg aria-label="locked"><use href="#i-lock"/></svg>`:""}</button>`).join("");
+ $("symB").hidden=!(motifOK&&team>=0&&unlocked(team));if(team>=0)$("symB").innerHTML=`<i class="helm" style="--c:${color(cfg.teams[team]?.color)}${symV(cfg.teams[team])}"${symA(cfg.teams[team])}></i>Change team icon`;
+ $("teams").innerHTML=cfg.teams.map((t,i)=>`<button class="chip" style="--c:${color(t.color)}${symV(t)}" data-t="${i}" aria-pressed="${i===team}"><i class="helm"${symA(t)}></i>${esc(t.name)}${t.pw&&!unlocked(i)?`<svg aria-label="locked"><use href="#i-lock"/></svg>`:""}</button>`).join("");
 }
 function renderBoard(){
  const s=score(team);
@@ -1142,7 +1161,7 @@ function renderBoard(){
  $("board").innerHTML=order.map((i,pos)=>{const t=cfg.tiles[i];
   const done=has(team,i), ic=iconList(t.icons);
   const pt=cfg.teams.map((tm,k)=>marks.has(key(k,i))?tm:null).filter(Boolean);
-  const pips=pt.slice(0,4).map(tm=>`<i class="helm" style="--c:${color(tm.color)}" title="${esc(tm.name)}"></i>`).join("")+(pt.length>4?`<b>+${pt.length-4}</b>`:"");
+  const pips=pt.slice(0,4).map(tm=>`<i class="helm" style="--c:${color(tm.color)}${symV(tm)}"${symA(tm)} title="${esc(tm.name)}"></i>`).join("")+(pt.length>4?`<b>+${pt.length-4}</b>`:"");
   const body=`<span class="art${ic.length>1?" two":""}">${ic.map(n=>`<img src="icons/${n}.png" alt="">`).join("")}</span><span class="lbl">${esc(t.label)}</span>`;
   const cls=["tile",done?"done":"",s.inline.has(i)?"inline":"",lastStamp===i?"stamp":""].join(" ");
   let rh="";
@@ -1240,7 +1259,7 @@ function renderHome(){
  const rows=cfg.teams.map((t,i)=>({t,...score(i)})).sort((a,b)=>b.pts-a.pts||b.tiles-a.tiles);
  $("sTeams").textContent=cfg.teams.length;$("sTiles").textContent=(()=>{const L=new Set(layout());return[...marks].filter(k=>L.has(+k.split("-")[1])).length})();
  $("sDrops").textContent=[...info.entries()].filter(([k,v])=>v.drop&&marks.has(k)).length;
- $("top3").innerHTML=rows.slice(0,3).map((r,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${color(r.t.color)}"></i><span class="nm">${esc(r.t.name)}</span><span class="pt">${fmt(r.pts)}</span></li>`).join("");
+ $("top3").innerHTML=rows.slice(0,3).map((r,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${color(r.t.color)}${symV(r.t)}"${symA(r.t)}></i><span class="nm">${esc(r.t.name)}</span><span class="pt">${fmt(r.pts)}</span></li>`).join("");
 }
 const VIEWS={home:"Dragonkins OSRS",ranks:"Rank tracker · Dragonkins OSRS",race:"Tile Race · Events · Dragonkins OSRS",says:"Nella Says · Events · Dragonkins OSRS",support:"Support the clan · Dragonkins OSRS",about:"Who are we · Dragonkins OSRS",events:"Events · Dragonkins OSRS",bingo:"Bingo · Events · Dragonkins OSRS",leaderboards:"Clan hiscores · Dragonkins OSRS",discord:"Discord · Dragonkins OSRS"};
 const SKILLS=["Attack","Strength","Defence","Ranged","Prayer","Magic","Runecraft","Construction","Hitpoints","Agility","Herblore","Thieving","Crafting","Fletching","Slayer","Hunter","Mining","Smithing","Fishing","Cooking","Firemaking","Woodcutting","Farming","Sailing"];
@@ -1348,7 +1367,7 @@ const SAYS_TASKS=[
 ["Kill the Kalphite Queen",3],["Kill Duke Sucellus",3],["Kill Cerberus",3],["Gain 100,000 XP in any skill",3],["Kill a wilderness boss",3],
 ["Complete an elite clue scroll",3],["Kill any God Wars Dungeon boss",3],["Kill The Nightmare or Phosani's Nightmare",3],["Kill 5 Tormented Demons",3],["Kill Araxxor",3]];
 const SAYS_TRAP=.25;
-let says={live:true,players:[]},sp={},sMe=-1,sBusy=false;
+var says={live:true,players:[]},sp={},sMe=-1,sBusy=false;
 try{const v=localStorage.getItem("saysMe");if(v!==null)sMe=+v}catch(e){}
 const SAYS_DEF=()=>SAYS_TASKS.map(([t,p])=>({t,p}));
 const sPts=v=>Math.max(1,Math.min(3,Math.round(+v)||1));
@@ -1376,20 +1395,21 @@ function renderSays(){const on=says.live,P=says.players;if(sMe>=P.length)sMe=-1;
  $("sLiveBtn").textContent=on?"Stop event":"Start event";$("sLiveBtn2").textContent=on?"Stop event":"Start event";
  $("sLiveTxt").textContent=on?"Admin: Nella Says is live.":"Admin: Nella Says is stopped.";$("sLiveAdm").hidden=!isAdmin;$("sAdmin").hidden=!isAdmin;
  $("sStatus").textContent=!on?"This event has ended. Scores below are final.":!P.length?"No players yet. An admin can add up to 20 players.":sMe<0?"Pick your name below to get your task from Nella.":`Playing as ${P[sMe].name}.`;
- $("sPlayers").innerHTML=P.map((p,i)=>`<button class="chip" style="--c:${p.color}" data-sp="${i}" aria-pressed="${i===sMe}"><i class="helm"></i>${esc(p.name)}</button>`).join("");
+ $("symS").hidden=!(motifOK&&sMe>=0&&P[sMe]);if(sMe>=0&&P[sMe])$("symS").innerHTML=`<i class="helm" style="--c:${P[sMe].color}${symV(P[sMe])}"${symA(P[sMe])}></i>Change my icon`;
+ $("sPlayers").innerHTML=P.map((p,i)=>`<button class="chip" style="--c:${p.color}${symV(p)}" data-sp="${i}" aria-pressed="${i===sMe}"><i class="helm"${symA(p)}></i>${esc(p.name)}</button>`).join("");
  const card=$("sCard");
  if(!on||sMe<0||!sT(sMe).task){sShown="";sTypeTok++}
  if(!on)card.innerHTML=`<span class="ns">Nella has spoken.</span><q>This round of Nella Says is over. Thanks for playing!</q>`;
  else if(sMe<0)card.innerHTML=`<span class="ns">Nella says…</span><q>${P.length?"Pick your name above and I'll give you a task.":"Wait for an admin to add the players."}</q>`;
  else{const m=sT(sMe),me=P[sMe];
-  if(!m.task)card.innerHTML=`<div class="who"><i class="helm" style="--c:${me.color}"></i>${esc(me.name)}</div><q>Nella is thinking of a task for you…</q><div class="sbtns"><button class="btn gold" data-sdeal>Get my task</button></div><p id="sMsg"></p>`;
+  if(!m.task)card.innerHTML=`<div class="who"><i class="helm" style="--c:${me.color}${symV(me)}"${symA(me)}></i>${esc(me.name)}</div><q>Nella is thinking of a task for you…</q><div class="sbtns"><button class="btn gold" data-sdeal>Get my task</button></div><p id="sMsg"></p>`;
   else{const t=[m.task.replace(/[.!?]$/,""),m.tp],key=`${sMe}|${m.task}|${m.trap}`,fresh=key!==sShown;
    if(fresh||!sTyping){const ty=fresh&&!sReduce;sShown=key;
     const msg=$("sMsg")?.textContent||"";
-    card.innerHTML=`<div class="who"><i class="helm" style="--c:${me.color}"></i>${esc(me.name)}'s task</div>${m.trap?"":`<span class="ns"${ty?` data-ty="Nella says…"`:""}>${ty?"":"Nella says…"}</span>`}<q${ty?` data-ty="${esc(t[0])}."`:""}>${ty?"":esc(t[0])+"."}</q><div class="after${ty?" wait":""}"><span class="pts">Worth ${t[1]} point${t[1]>1?"s":""}</span><p class="proof">Post a screenshot in the Discord as proof.</p><div class="sbtns"><button class="btn gold" data-sa="do"${ty?" disabled":""}>Done it</button><button class="btn no" data-sa="no"${ty?" disabled":""}>Nella didn't say!</button></div></div><p id="sMsg">${fresh?"":esc(msg)}</p>`;
+    card.innerHTML=`<div class="who"><i class="helm" style="--c:${me.color}${symV(me)}"${symA(me)}></i>${esc(me.name)}'s task</div>${m.trap?"":`<span class="ns"${ty?` data-ty="Nella says…"`:""}>${ty?"":"Nella says…"}</span>`}<q${ty?` data-ty="${esc(t[0])}."`:""}>${ty?"":esc(t[0])+"."}</q><div class="after${ty?" wait":""}"><span class="pts">Worth ${t[1]} point${t[1]>1?"s":""}</span><p class="proof">Post a screenshot in the Discord as proof.</p><div class="sbtns"><button class="btn gold" data-sa="do"${ty?" disabled":""}>Done it</button><button class="btn no" data-sa="no"${ty?" disabled":""}>Nella didn't say!</button></div></div><p id="sMsg">${fresh?"":esc(msg)}</p>`;
     if(ty)sType(card)}}}
  const st=sStandings();
- $("sStand").innerHTML=st.length?st.map((r,k)=>`<li class="${k===0&&r.score>0?"win":""}"><span class="k">${k+1}</span><i class="helm" style="--c:${r.p.color}"></i><span class="nm">${esc(r.p.name)}<small>${r.log.filter(l=>l.act==="do"&&!l.trap).length} done · ${r.log.filter(l=>l.trap&&l.act==="no").length} tricks spotted</small></span><span class="ps">${r.score}</span>${isAdmin?`<span class="adm"><button class="btn" data-sx="undo" data-i="${r.i}"${r.log.length?"":" disabled"}>Undo</button><button class="btn" data-sx="new" data-i="${r.i}">New task</button></span>`:""}</li>`).join(""):`<li style="display:block;color:var(--mute)">No players yet.</li>`;
+ $("sStand").innerHTML=st.length?st.map((r,k)=>`<li class="${k===0&&r.score>0?"win":""}"><span class="k">${k+1}</span><i class="helm" style="--c:${r.p.color}${symV(r.p)}"${symA(r.p)}></i><span class="nm">${esc(r.p.name)}<small>${r.log.filter(l=>l.act==="do"&&!l.trap).length} done · ${r.log.filter(l=>l.trap&&l.act==="no").length} tricks spotted</small></span><span class="ps">${r.score}</span>${isAdmin?`<span class="adm"><button class="btn" data-sx="undo" data-i="${r.i}"${r.log.length?"":" disabled"}>Undo</button><button class="btn" data-sx="new" data-i="${r.i}">New task</button></span>`:""}</li>`).join(""):`<li style="display:block;color:var(--mute)">No players yet.</li>`;
  const all=P.flatMap((p,i)=>sT(i).log.map(l=>({...l,p}))).sort((a,b)=>b.at-a.at);
  $("sLog").innerHTML=all.length?all.slice(0,15).map(l=>`<li>${sLine(l,l.p.name,l.p.color)}</li>`).join(""):`<li>No calls yet. Nella is waiting.</li>`;
  // home card
@@ -1397,7 +1417,7 @@ function renderSays(){const on=says.live,P=says.players;if(sMe>=P.length)sMe=-1;
  if(on){$("hsPlayers").textContent=P.length;$("hsDone").textContent=all.filter(l=>!l.trap&&l.act==="do").length;
   $("hsSpot").textContent=all.filter(l=>l.trap&&l.act==="no").length;$("hsFool").textContent=all.filter(l=>l.trap&&l.act==="do").length;
   $("hsLast").hidden=!all.length;if(all.length)$("hsLast").innerHTML=sLine(all[0],all[0].p.name,all[0].p.color);
-  $("hsTop").innerHTML=st.slice(0,3).map((r,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${r.p.color}"></i><span class="nm">${esc(r.p.name)}</span><span class="pt">${r.score}</span></li>`).join("")||`<li style="display:block;color:var(--mute)">Players appear here once an admin adds them.</li>`}
+  $("hsTop").innerHTML=st.slice(0,3).map((r,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${r.p.color}${symV(r.p)}"${symA(r.p)}></i><span class="nm">${esc(r.p.name)}</span><span class="pt">${r.score}</span></li>`).join("")||`<li style="display:block;color:var(--mute)">Players appear here once an admin adds them.</li>`}
 }
 let sShown="",sTypeTok=0,sTyping=false,sHold=0,sFxT=0;
 function sFx(good,title,sub){const fx=$("sFx"),box=$("sBox");clearTimeout(sFxT);
@@ -1697,6 +1717,20 @@ $("rkFile").addEventListener("change",async()=>{const f=$("rkFile").files[0];$("
 function rkGuide(){const li=(k)=>`<li><b>${esc(RK[k].l)}</b>: ${RK[k].kind==="ladder"?(RK[k].req==null?"Guest":`${RK[k].req} event${RK[k].req===1?"":"s"}`):esc(RK[k].d)}</li>`;
  $("rkGuide").innerHTML=`<div><h4>Event ranks</h4><ul>${RK_LADDER.map(x=>li(x[0])).join("")}</ul></div><div><h4>Special ranks (Templar, verified by an admin)</h4><ul>${RK_SPECIAL.map(x=>li(x[0])).join("")}</ul></div><div><h4>Champion and staff</h4><ul>${li("smiter")}<li>Overrides any other rank until the next big event's winners.</li>${RK_STAFF.map(x=>li(x[0])).join("")}</ul></div>`}
 rkGuide();
+
+/* ---------- team / player icons (clan motif symbols) ---------- */
+var symKey="";
+function symOpen(kind){const idx=kind==="t"?team:sMe;if(idx<0)return;const o=kind==="t"?cfg.teams[idx]:says.players[idx];if(!o)return;
+ symKey=kind+idx;const cur=tsym[symKey]||"";$("symT").textContent=`Choose an icon for ${o.name}`;$("symErr").textContent="";
+ const c=kind==="t"?color(o.color):o.color;
+ $("symGrid").innerHTML=[["","Helm"],...MOTIFS.map(m=>[m,m])].map(([k,l])=>`<button type="button" data-sympick="${esc(k)}" aria-pressed="${k===cur}"><i class="helm" style="--c:${c}${k?`;--s:url('${motifUrl(k)}')`:""}"${k?" data-sym":""}></i>${esc(l)}</button>`).join("");
+ $("symDlg").showModal()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-symfor]");if(b)symOpen(b.dataset.symfor)});
+$("symGrid").addEventListener("click",async e=>{const b=e.target.closest("[data-sympick]");if(!b||!symKey)return;const v=b.dataset.sympick,k=symKey,prev=tsym[k];
+ tsym={...tsym,[k]:v};symAll();$("symGrid").querySelectorAll("[data-sympick]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(!db){$("symDlg").close();return}
+ try{await db.doc("teamicons/"+k).set({sym:v});$("symDlg").close()}catch(x){tsym={...tsym,[k]:prev};symAll();$("symErr").textContent="You can look but not change icons. Ask an admin for Contributor access."}});
+function symAll(){try{render()}catch(e){}try{renderRace()}catch(e){}try{renderSays()}catch(e){}try{renderLive()}catch(e){}}
 function route(){
  let v=location.hash.slice(1);if(!VIEWS[v])v="home";
  const tabOf=k=>k==="bingo"||k==="race"||k==="says"?"events":k;
@@ -1725,7 +1759,7 @@ function renderFeed(){
 }
 function renderBoardLb(){
  const rows=cfg.teams.map((t,i)=>({t,i,...score(i)})).sort((a,b)=>b.pts-a.pts||b.tiles-a.tiles);
- $("lb").classList.toggle("many",rows.length>8);$("lb").innerHTML=rows.map((r,k)=>`<li class="${k===0&&r.pts>1?"lead":""}"><span class="rk">${k+1}</span><span class="sw helm" style="--c:${color(r.t.color)}"></span>
+ $("lb").classList.toggle("many",rows.length>8);$("lb").innerHTML=rows.map((r,k)=>`<li class="${k===0&&r.pts>1?"lead":""}"><span class="rk">${k+1}</span><span class="sw helm" style="--c:${color(r.t.color)}${symV(r.t)}"${symA(r.t)}></span>
   <span class="nm">${esc(r.t.name)}<small>${r.tiles} tile${r.tiles===1?"":"s"} · ${r.bingos} bingo${r.bingos===1?"":"s"}</small></span><span class="pt">${fmt(r.pts)}</span></li>`).join("");
 }
 function render(){
@@ -1870,16 +1904,17 @@ function renderRace(){
   const last=all.filter(l=>!l.admin).sort((a,b)=>b.at-a.at)[0];
   $("hrLast").hidden=!last;
   if(last)$("hrLast").innerHTML=last.fin?`<b>${esc(last.tm.name)}</b> finished the race!`:`<b>${esc(last.tm.name)}</b>${last.drop?` got ${esc(last.drop)},`:""} rolled ${last.roll||1} and moved to tile ${last.to+1}${last.note?` (${esc(last.note)})`:""}.`;
-  $("hrTop").innerHTML=st.slice(0,3).map((r,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${color(r.tm.color)}"></i><span class="nm">${esc(r.tm.name)}</span><span class="pt">${r.finished?"🏁":`${r.pos+1}<small> / ${RN()}</small>`}</span><span class="bar"><span style="width:${r.finished?100:Math.round((r.pos+1)/RN()*100)}%"></span></span></li>`).join("")}
+  $("hrTop").innerHTML=st.slice(0,3).map((r,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${color(r.tm.color)}${symV(r.tm)}"${symA(r.tm)}></i><span class="nm">${esc(r.tm.name)}</span><span class="pt">${r.finished?"🏁":`${r.pos+1}<small> / ${RN()}</small>`}</span><span class="bar"><span style="width:${r.finished?100:Math.round((r.pos+1)/RN()*100)}%"></span></span></li>`).join("")}
  $("rStatus").textContent=!on?"This race has ended. The board shows the final positions.":team<0?"Pick your team, complete your tile, race to the finish.":`Racing as ${cfg.teams[team].name}.`;
- $("rTeams").innerHTML=cfg.teams.map((t,i)=>`<button class="chip" style="--c:${color(t.color)}" data-rt="${i}" aria-pressed="${i===team}"><i class="helm"></i>${esc(t.name)}${t.pw&&!unlocked(i)?`<svg aria-label="locked"><use href="#i-lock"/></svg>`:""}</button>`).join("");
+ $("symR").hidden=!(motifOK&&team>=0&&unlocked(team));if(team>=0)$("symR").innerHTML=`<i class="helm" style="--c:${color(cfg.teams[team]?.color)}${symV(cfg.teams[team])}"${symA(cfg.teams[team])}></i>Change team icon`;
+ $("rTeams").innerHTML=cfg.teams.map((t,i)=>`<button class="chip" style="--c:${color(t.color)}${symV(t)}" data-rt="${i}" aria-pressed="${i===team}"><i class="helm"${symA(t)}></i>${esc(t.name)}${t.pw&&!unlocked(i)?`<svg aria-label="locked"><use href="#i-lock"/></svg>`:""}</button>`).join("");
  const mine=team>=0?rT(team):null;
  $("rBoard").innerHTML=race.tiles.map((t,i)=>{const p=rPlace(i),here=cfg.teams.map((tm,k)=>rT(k).pos===i&&!rT(k).finished?{tm,k}:null).filter(Boolean);
   const dir=(i%8===7)?"↑":(Math.floor(i/8)%2?"←":"→");
   const tag=t.kind==="skip"?`+${t.n||2}`:t.kind==="back"?`-${t.n||2}`:t.jump?(t.jump-1>i?`▲${t.jump}`:`▼${t.jump}`):"";
   return `<div class="rt c-${t.color}${mine&&mine.pos===i&&!mine.finished?" mine":""}${mine&&(mine.finished||i<mine.pos)?" done":""}" style="grid-row:${p.row};grid-column:${p.col}" data-ri="${i}" title="${i+1}. ${esc(t.label)}">
    <span class="no${t.tier>=0?" d"+(t.tier>>1):""}">${i+1}</span>${tag?`<span class="tag${t.jump?(t.jump-1>i?" up":" dn"):""}">${tag}</span>`:""}<span class="lb">${esc(t.label)}</span><span class="ic">${rIcon(t)}</span>
-   <span class="pc">${here.slice(0,5).map(({tm,k})=>`<i class="helm${rAnim.has(k)?" rhid":""}" data-tk="${k}" style="--c:${color(tm.color)}" title="${esc(tm.name)}"></i>`).join("")}</span>${i<RL()?`<span class="dir">${dir}</span>`:""}</div>`}).join("");
+   <span class="pc">${here.slice(0,5).map(({tm,k})=>`<i class="helm${rAnim.has(k)?" rhid":""}" data-tk="${k}" style="--c:${color(tm.color)}${symV(tm)}"${symA(tm)} title="${esc(tm.name)}"></i>`).join("")}</span>${i<RL()?`<span class="dir">${dir}</span>`:""}</div>`}).join("");
  rMoves();
  // current panel
  if(team<0)$("rCur").innerHTML=`<h3>Your tile</h3><p style="margin:0;color:var(--mute)">Pick your team above to see your tile and mark it done.</p>`;
@@ -1889,7 +1924,7 @@ function renderRace(){
   :`<h3>Your tile</h3><div class="cur"><span class="big rt c-${t.color}" style="aspect-ratio:auto">${m.pos+1}</span><div><b>${esc(task)}</b><span>Tile ${m.pos+1} of ${RN()}${t.tier>=0?` · ${["Easy","Medium","Hard","Elite"][t.tier>>1]}`:""}${t.drops.length?` · ${t.drops.length} possible drops`:""}</span></div></div>${rLadder(m.pos)>=0?`<p class="rlad">🪜 Ladder! Complete this tile to climb to tile ${rLadder(m.pos)+1}.</p>`:""}
    <div class="rbtns"><button class="btn gold" id="rDone"${on?"":" disabled"}>Mark tile done</button>${m.log.length&&isAdmin?`<button class="btn" id="rUndo">Undo last move</button>`:""}</div><p id="rMsg" role="status"></p>`}
  // standings
- $("rStand").innerHTML=st.map((r,k)=>`<li class="${k===0&&(r.finished||r.pos>0)?"win":""}"><span class="k">${k+1}</span><i class="helm" style="--c:${color(r.tm.color)}"></i><span class="nm">${esc(r.tm.name)}<small>${r.finished?"Finished":`Tile ${r.pos+1}: ${esc(race.tiles[r.pos].label)}`}</small></span>${isAdmin?`<select data-rmove="${r.i}" aria-label="Move ${esc(r.tm.name)}">${race.tiles.map((t,j)=>`<option value="${j}"${!r.finished&&r.pos===j?" selected":""}>${j+1}</option>`).join("")}<option value="fin"${r.finished?" selected":""}>Done</option></select>`:`<span class="ps">${r.finished?"🏁":r.pos+1}</span>`}</li>`).join("");
+ $("rStand").innerHTML=st.map((r,k)=>`<li class="${k===0&&(r.finished||r.pos>0)?"win":""}"><span class="k">${k+1}</span><i class="helm" style="--c:${color(r.tm.color)}${symV(r.tm)}"${symA(r.tm)}></i><span class="nm">${esc(r.tm.name)}<small>${r.finished?"Finished":`Tile ${r.pos+1}: ${esc(race.tiles[r.pos].label)}`}</small></span>${isAdmin?`<select data-rmove="${r.i}" aria-label="Move ${esc(r.tm.name)}">${race.tiles.map((t,j)=>`<option value="${j}"${!r.finished&&r.pos===j?" selected":""}>${j+1}</option>`).join("")}<option value="fin"${r.finished?" selected":""}>Done</option></select>`:`<span class="ps">${r.finished?"🏁":r.pos+1}</span>`}</li>`).join("");
  // log
  const all=[];cfg.teams.forEach((tm,i)=>rT(i).log.forEach(l=>all.push({tm,l})));all.sort((a,b)=>b.l.at-a.l.at);
  $("rLog").innerHTML=all.length?all.slice(0,25).map(({tm,l})=>`<li><b style="--c:${color(tm.color)}">${esc(tm.name)}</b> ${l.admin?"moved by an admin to":l.fin?"finished the race!":`completed tile ${l.from+1}${l.drop?` with ${esc(l.drop)}`:""}${l.roll?`, rolled ${l.roll}`:""}, now on`} ${l.fin?"":`tile ${l.to+1}`}${l.note?`<br><span>${esc(l.note)}</span>`:""}</li>`).join(""):`<li><span>No moves yet.</span></li>`;
@@ -1941,7 +1976,7 @@ function rFly(k,from,to,roll,fin){const bd=$("rBoard"),box=bd.parentElement;cons
  const start=rSpot(bd,from);if(!start)return;const sp=[start,...pts.map(q=>{const s=rSpot(bd,q.i);return s?{...s,hop:q.hop}:null})].filter(Boolean);if(sp.length<2)return;
  rAnim.add(k);bd.querySelectorAll(`.helm[data-tk="${k}"]`).forEach(h=>h.classList.add("rhid"));
  const S=start.big,col=color(tm.color),f=document.createElement("div");f.className="rfly";f.style.cssText=`--c:${col};width:${S}px;height:${S}px;transform:${rTf(start.cx,start.by,start.small/S)}`;
- const hw=document.createElement("span");hw.className="rhw";const hm=document.createElement("i");hm.className="helm";hm.style.cssText=`--c:${col};display:block;width:100%;height:100%`;hw.append(hm);f.append(hw);
+ const hw=document.createElement("span");hw.className="rhw";const hm=document.createElement("i");hm.className="helm";hm.style.cssText=`--c:${col}${symV(tm)};display:block;width:100%;height:100%`;if(symOf(tm))hm.setAttribute("data-sym","");hw.append(hm);f.append(hw);
  const tag=document.createElement("span");tag.className="rflytag";tag.textContent=tm.name;f.append(tag);box.append(f);
  const legs=[];
  // rise from the corner slot to full size on the start tile
@@ -2034,6 +2069,7 @@ route();render();
  if(!db){clearTimeout(timer);$("status").innerHTML="<b>Practice mode</b> · stamps aren't shared here. Open the shared link to play with your clan.";return}
  db.doc("board/race").onSnapshot(s=>{race=cleanRace(s.exists?s.data():null);renderRace();renderLive()},()=>{});
  db.collection("race").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^t(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanRTeam(d.data())}rteams=n;renderRace()},()=>{});
+ db.collection("teamicons").onSnapshot(s=>{const n={};for(const d of s.docs)if(/^[tp]\d{1,2}$/.test(d.id)){const v=d.data()?.sym;if(MOTIFS.includes(v))n[d.id]=v}tsym=n;symAll()},()=>{});
  db.doc("board/ranks").onSnapshot(s=>{rkData=rkClean(s.exists?s.data():null);renderRanks()},()=>{});
  db.doc("board/says").onSnapshot(s=>{says=cleanSays(s.exists?s.data():null);renderSays();renderLive()},()=>{});
  db.collection("says").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^p(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanSP(d.data())}sp=n;renderSays()},()=>{});
