@@ -2232,7 +2232,7 @@ function render(){
  $("event").textContent=cfg.event||"";
  renderTeams();renderBoard();renderBoardLb();
  renderFeed();renderHome();renderDiscord();renderChat();renderWeeks();renderRace();renderSays();renderHiscores();renderStaff();renderEvents();renderLive();renderAbout();renderMems();
- $("hint").textContent=!isLive()&&!editing?"This event has ended. The board shows the final results.":editing?"Editing: click a tile to change its name, icon and drops.":(team<0?"Pick your team to start stamping. Locked teams ask for a password.":`Stamping as ${cfg.teams[team].name}. Click a tile to mark it done, click again to undo.`);
+ $("hint").textContent=!isLive()&&!editing?"This event has ended. The board shows the final results.":editing?"Editing: click a tile to change its name, icon and drops.":(team<0?"Pick your team to start stamping. Locked teams ask for a password.":`Stamping as ${cfg.teams[team].name}. Click a tile to mark it done.${isAdmin?" Click again to undo.":" Only admins can remove a stamp."}`);
 }
 
 let isAdmin=false;
@@ -2241,6 +2241,7 @@ let dropTile=-1;
 function toggle(i){
  if(!isLive()){say("This event has ended, so the board is locked.");return}
  if(team<0){say("Pick your team first.");$("teams").scrollIntoView({block:"center",behavior:"smooth"});return}
+ if(marks.has(key(team,i))&&!isAdmin){say("Only admins can remove a stamp. Ask an admin if you stamped this by mistake.");return}
  const drops=cfg.tiles[i].drops||[];
  if(!marks.has(key(team,i))&&drops.length){
   dropTile=i;$("dropTitle").textContent=cfg.tiles[i].label;$("dropErr").textContent="";
