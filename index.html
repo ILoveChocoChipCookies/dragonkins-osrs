@@ -690,6 +690,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .mt td{white-space:nowrap}.mt td.nm{min-width:170px}.mt .nm button{all:unset;cursor:pointer;font-weight:700;color:#fff3d6}.mt .nm button:hover{color:var(--gold2);text-decoration:underline}
 .mt .nm small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .acct{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:7px;vertical-align:0;border:1px solid #000}
+img.acct{width:auto;height:13px;border:0;border-radius:0;image-rendering:pixelated;vertical-align:-1px}
 .acct.ironman{background:#8d8f96}.acct.hardcore{background:#b02a20}.acct.ultimate{background:#e8e8e8}
 .mload{padding:30px;text-align:center;color:var(--mute)}
 #mDlg{width:min(640px,94vw)}
@@ -1867,6 +1868,8 @@ async function mLoad(force){const id=womId();if(!id)return;const key=id+"";if(!f
     lvl:+o.level>0?+o.level:0,xp:+(o.experience??p.exp)||0,ehp:+p.ehp||0,ehb:+p.ehb||0,clog:+c.score>0?+c.score:0,pts:pts.get(rkNorm(p.displayName))||0,updated:p.updatedAt||""}}).filter(r=>r.n);
   mState.ok=true}catch(e){mState.ok=false}
  renderMembers()}
+var ACCT={ironman:["Ironman","Ironman_chat_badge"],hardcore:["Hardcore ironman","Hardcore_ironman_chat_badge"],ultimate:["Ultimate ironman","Ultimate_ironman_chat_badge"]};
+function acctIcon(t){const a=ACCT[t];return a?`<img class="acct" src="https://oldschool.runescape.wiki/images/${a[1]}.png" alt="${a[0]}" title="${a[0]}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'acct ${t}',title:'${a[0]}'}))">`:""}
 function mFmt(n,d){return n?Number(n).toLocaleString(undefined,{maximumFractionDigits:d||0}):"–"}
 function mShort(n){return n>=1e9?(n/1e9).toFixed(2)+"B":n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(0)+"K":String(n)}
 function renderMembers(){if(!$("v-members"))return;const st=mState;
@@ -1881,7 +1884,7 @@ function renderMembers(){if(!$("v-members"))return;const st=mState;
  let list=R.filter(r=>q?rkNorm(r.n).includes(q):mFilt==="staff"?RK[r.role]?.kind==="staff":mFilt==="templar"?r.role==="templar"||RK[r.role]?.kind==="special"||r.role==="smiter":mFilt==="iron"?r.type!=="regular"&&r.type!=="unknown":mFilt==="new"?r.joined>=month:true);
  const k=mSort.k,d=mSort.d;list.sort((a,b)=>{let x=a[k],y=b[k];if(k==="role"){x=mRoleRank(a.role);y=mRoleRank(b.role)}if(typeof x==="string")return d*x.localeCompare(y);return d*(x-y)||a.n.localeCompare(b.n)});
  const lim=mAll||q?2000:50;$("mMore").hidden=list.length<=50||!!q;$("mMore").textContent=mAll?"Show fewer":`See more (${list.length-50} more)`;
- $("mBody").innerHTML=list.length?list.slice(0,lim).map(r=>`<tr><td class="nm"><button type="button" data-mp="${esc(r.n)}">${esc(r.n)}${["ironman","hardcore","ultimate"].includes(r.type)?`<span class="acct ${r.type}" title="${r.type==="ironman"?"Ironman":r.type==="hardcore"?"Hardcore ironman":"Ultimate ironman"}" aria-label="${r.type}"></span>`:""}</button></td><td>${RK[r.role]?rkBadge(r.role):esc(mRoleLabel(r.role))}</td><td>${r.joined?esc(rkDate(r.joined)):"–"}</td><td class="r">${mFmt(r.lvl)}</td><td class="r">${r.xp?mShort(r.xp):"–"}</td><td class="r">${mFmt(r.ehp)}</td><td class="r">${mFmt(r.ehb)}</td><td class="r">${mFmt(r.clog)}</td><td class="r"><b style="color:var(--gold2)">${r.pts||"–"}</b></td></tr>`).join(""):`<tr><td class="mload" colspan="9">No members match.</td></tr>`}
+ $("mBody").innerHTML=list.length?list.slice(0,lim).map(r=>`<tr><td class="nm"><button type="button" data-mp="${esc(r.n)}">${esc(r.n)}${acctIcon(r.type)}</button></td><td>${RK[r.role]?rkBadge(r.role):esc(mRoleLabel(r.role))}</td><td>${r.joined?esc(rkDate(r.joined)):"–"}</td><td class="r">${mFmt(r.lvl)}</td><td class="r">${r.xp?mShort(r.xp):"–"}</td><td class="r">${mFmt(r.ehp)}</td><td class="r">${mFmt(r.ehb)}</td><td class="r">${mFmt(r.clog)}</td><td class="r"><b style="color:var(--gold2)">${r.pts||"–"}</b></td></tr>`).join(""):`<tr><td class="mload" colspan="9">No members match.</td></tr>`}
 document.addEventListener("click",e=>{let b;
  if((b=e.target.closest("[data-ms]"))){const k=b.dataset.ms;mSort=mSort.k===k?{k,d:-mSort.d}:{k,d:["n","role","joined"].includes(k)?(k==="joined"?1:k==="role"?-1:1):-1};renderMembers();return}
  if((b=e.target.closest("[data-mf]"))){mFilt=b.dataset.mf;mAll=false;$("mFind").value="";renderMembers();return}
@@ -1891,7 +1894,7 @@ function mProfile(name){const r=mState.rows.find(x=>x.n===name);if(!r)return;con
  const wk2=hist.map(w=>{const s=[...w.entries].sort((a,b)=>b.score-a.score),i=s.findIndex(e=>rkNorm(e.name)===k);return i<0?null:{w,i,score:s[i].score}}).filter(Boolean).sort((a,b)=>(b.w.end||"").localeCompare(a.w.end||""));
  const place=i=>i===0?"🥇 1st":i===1?"🥈 2nd":i===2?"🥉 3rd":`${i+1}th`;
  $("mDT").textContent=r.n;
- $("mDB").innerHTML=`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${RK[r.role]?rkBadge(r.role):esc(mRoleLabel(r.role))}<span style="color:var(--mute);font-size:14px">${r.joined?`Joined ${esc(rkDate(r.joined))} (${rkSince(r.joined)})`:""}${r.type!=="regular"&&r.type!=="unknown"?` · ${esc(r.type)}`:""}</span></div>
+ $("mDB").innerHTML=`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${RK[r.role]?rkBadge(r.role):esc(mRoleLabel(r.role))}<span style="color:var(--mute);font-size:14px">${r.joined?`Joined ${esc(rkDate(r.joined))} (${rkSince(r.joined)})`:""}${ACCT[r.type]?` · ${acctIcon(r.type)} ${ACCT[r.type][0]}`:""}</span></div>
  <div class="mp"><div><b>${mFmt(r.lvl)}</b><span>total level</span></div><div><b>${r.xp?mShort(r.xp):"–"}</b><span>total XP</span></div><div><b>${mFmt(r.clog)}</b><span>collection log</span></div><div><b>${mFmt(r.ehp)}</b><span>EHP</span></div><div><b>${mFmt(r.ehb)}</b><span>EHB</span></div><div><b>${r.pts||0}</b><span>clan points</span></div></div>
  <h4 style="margin:10px 0 0;color:var(--gold2)">Boss and Skill of the week</h4>${wk2.length?`<ul class="mph">${wk2.slice(0,30).map(x=>`<li><span>${esc(x.w.title)} <small style="color:var(--mute)">${x.w.type==="botw"?"BOTW":"SOTW"}${x.w.end?" · "+esc(rkDate(x.w.end)):""}</small></span><span>${place(x.i)} · ${x.score.toLocaleString()} ${x.w.type==="botw"?"kc":"xp"}</span></li>`).join("")}</ul>`:`<p style="color:var(--mute);margin:6px 0 0">No finished weeks yet.</p>`}
  <div class="mlinks"><a class="btn" href="https://wiseoldman.net/players/${encodeURIComponent(r.user)}" target="_blank" rel="noopener">Wise Old Man profile</a><a class="btn" href="https://secure.runescape.com/m=hiscore_oldschool/hiscorepersonal?user1=${encodeURIComponent(r.n)}" target="_blank" rel="noopener">OSRS hiscores</a>${isAdmin?`<a class="btn" href="#ranks">Rank tracker</a>`:""}</div>`;
