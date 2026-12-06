@@ -676,10 +676,10 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .mw{max-width:1280px;margin:0 auto;padding:clamp(24px,3.5vw,48px) 16px 60px}
 .mw>h2{font:700 clamp(32px,4.4vw,48px)/1.1 'Pixelify Sans',monospace;color:var(--gold);margin:0;text-shadow:0 3px 0 #1d1206,0 0 16px rgba(0,0,0,.8)}
 .mw>.sub{color:#d9ccb1;margin:8px 0 18px}
-.mstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 16px}
-@media(max-width:760px){.mstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.mstats div{background:rgba(36,27,19,.92);border:2px solid #5b4632;border-radius:14px;padding:12px 14px}
-.mstats b{display:block;font:700 26px/1 'Chakra Petch',system-ui,sans-serif;color:var(--gold2)}.mstats span{font-size:14px;color:var(--mute)}
+.mstats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 16px}
+.mstats div{flex:1 1 140px;max-width:220px;background:rgba(30,23,16,.92);border:2px solid #5b4632;border-radius:16px;padding:16px 12px;text-align:center}
+.mstats b{display:block;font:700 28px/1 'Chakra Petch',system-ui,sans-serif;color:#fff3d6}
+.mstats span{display:block;margin-top:8px;font:700 12px/1.2 'Chakra Petch',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cbbd9f}
 .mact{background:rgba(30,23,16,.92);border:2px solid #5b4632;border-radius:16px;padding:16px 20px 12px;margin:0 0 16px}
 .mah{display:flex;align-items:center;gap:12px;font:700 14px/1 'Chakra Petch',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cbbd9f}.mah::after{content:"";flex:1;height:1px;background:#5b4632}
 .mrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px;margin:14px 0 10px}.mrow>b{color:#e7dcc6}
@@ -710,7 +710,7 @@ img.acct{width:auto;height:13px;border:0;border-radius:0;image-rendering:pixelat
 <div class="mw">
   <h2>Members</h2>
   <p class="sub" id="mSub">Every Dragonkins member, live from Wise Old Man.</p>
-  <div class="mstats"><div><b id="mSN">–</b><span>members</span></div><div><b id="mSL">–</b><span>average total level</span></div><div><b id="mSX">–</b><span>combined XP</span></div><div><b id="mSB">–</b><span>combined EHB</span></div><div><b id="mSC">–</b><span>collection log slots</span></div></div>
+  <div class="mstats"><div><b id="mSN">–</b><span>Members</span></div><div><b id="mSB">–</b><span>Clan EHB</span></div><div><b id="mSX">–</b><span>Clan XP</span></div><div><b id="mSR">–</b><span>Raid KC · 30 days</span></div><div><b id="mSG">–</b><span>XP · 30 days</span></div><div><b id="mSL">–</b><span>Avg total level</span></div><div><b id="mSC">–</b><span>Collection log</span></div></div>
   <section class="mact" id="mAct" hidden><div class="mah"><span>Activity</span></div>
     <div class="mrow"><b>Active members in the last 7 days</b><span><em id="mAP">0%</em> · <span id="mAN">0 of 0 members</span></span></div>
     <div class="mtrack" role="progressbar" aria-label="Active members in the last 7 days" aria-valuemin="0" aria-valuemax="100" id="mABar"><div class="mfill" id="mAF"></div></div>
@@ -1866,7 +1866,7 @@ $("chatAdmin").addEventListener("submit",e=>{e.preventDefault();if(!adminOnly())
  if(v&&!m){say("That isn't a Discord channel link. Right-click the channel in Discord and choose Copy Link.");return}
  const next=structuredClone(cfg);next.chat=m?`${m[1]}/${m[2]}`:"";saveCfg(next);chatShown=""});
 /* ---------- Members page (Wise Old Man) ---------- */
-var mState={ok:null,rows:[],key:""},mSort={k:"lvl",d:-1},mFilt="all",mAll=false;
+var mState={ok:null,rows:[],key:"",raid:null,gain:null},M_RAIDS=["chambers_of_xeric","chambers_of_xeric_challenge_mode","theatre_of_blood","theatre_of_blood_hard_mode","tombs_of_amascut","tombs_of_amascut_expert"],mSort={k:"lvl",d:-1},mFilt="all",mAll=false;
 var M_COLS=[["n","Name"],["role","Rank"],["joined","Joined"],["lvl","Total level"],["xp","XP"],["ehp","EHP"],["ehb","EHB"],["clog","Collection log"],["pts","Clan points"]];
 function mRoleLabel(r){return RK&&RK[r]?RK[r].l:r?r.replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase()):"Member"}
 function mRoleRank(r){const k=RK&&RK[r];if(!k)return 0;return k.kind==="staff"?100+(4-RK_STAFF.findIndex(x=>x[0]===r)):k.kind==="champ"?60:k.kind==="special"?50:k.i||0}
@@ -1878,18 +1878,24 @@ async function mLoad(force){const id=womId();if(!id)return;const key=id+"";if(!f
    return{n:String(p.displayName||""),user:String(p.username||p.displayName||""),type:String(p.type||"regular"),role:String(m.role||""),joined:String(m.createdAt||"").slice(0,10),
     lvl:+o.level>0?+o.level:0,xp:+(o.experience??p.exp)||0,ehp:+p.ehp||0,ehb:+p.ehb||0,clog:+c.score>0?+c.score:0,pts:pts.get(rkNorm(p.displayName))||0,updated:p.updatedAt||"",changed:p.lastChangedAt||""}}).filter(r=>r.n);
   mState.ok=true}catch(e){mState.ok=false}
- renderMembers()}
+ renderMembers();
+ if(mState.ok){// 30-day totals: one call per raid plus overall XP (cached for 10 minutes)
+  const sum=L=>(Array.isArray(L)?L:[]).reduce((a,x)=>a+Math.max(0,+x?.data?.gained||0),0);
+  try{const raids=await Promise.all(M_RAIDS.map(m=>womGet(`/groups/${id}/gained?metric=${m}&period=month`,force).catch(()=>null)));mState.raid=raids.some(Boolean)?raids.reduce((a,L)=>a+sum(L),0):null}catch(e){}
+  try{mState.gain=sum(await womGet(`/groups/${id}/gained?metric=overall&period=month`,force))}catch(e){}
+  renderMembers()}}
 var ACCT={ironman:["Ironman","Ironman_chat_badge"],hardcore:["Hardcore ironman","Hardcore_ironman_chat_badge"],ultimate:["Ultimate ironman","Ultimate_ironman_chat_badge"]};
 function acctIcon(t){const a=ACCT[t];return a?`<img class="acct" src="https://oldschool.runescape.wiki/images/${a[1]}.png" alt="${a[0]}" title="${a[0]}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'acct ${t}',title:'${a[0]}'}))">`:""}
 function mFmt(n,d){return n?Number(n).toLocaleString(undefined,{maximumFractionDigits:d||0}):"–"}
-function mShort(n){return n>=1e9?(n/1e9).toFixed(2)+"B":n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(0)+"K":String(n)}
+function mShort(n){return n>=1e9?(n/1e9).toFixed(n>=1e11?1:2)+"B":n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(n<1e5?2:0)+"K":Math.round(n).toLocaleString()}
 function renderMembers(){if(!$("v-members"))return;const st=mState;
  $("mHead").innerHTML=M_COLS.map(([k,l])=>`<th class="${["lvl","xp","ehp","ehb","clog","pts"].includes(k)?"r":""}"${mSort.k===k?` aria-sort="${mSort.d>0?"ascending":"descending"}"`:""}><button type="button" data-ms="${k}">${l}${mSort.k===k?`<span class="ar">${mSort.d>0?"▲":"▼"}</span>`:""}</button></th>`).join("");
  document.querySelectorAll("[data-mf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mf===mFilt));
  if(st.ok!==true){$("mBody").innerHTML=`<tr><td class="mload" colspan="9">${st.ok===false||!womId()?"Wise Old Man can't be reached from this copy of the site. The members list shows on the GitHub site.":"Loading members…"}</td></tr>`;$("mMore").hidden=true;return}
  const R=st.rows,n=R.length,lv=R.filter(r=>r.lvl);
  $("mSN").textContent=n.toLocaleString();$("mSL").textContent=lv.length?Math.round(lv.reduce((a,r)=>a+r.lvl,0)/lv.length).toLocaleString():"–";
- $("mSX").textContent=mShort(R.reduce((a,r)=>a+r.xp,0));$("mSB").textContent=Math.round(R.reduce((a,r)=>a+r.ehb,0)).toLocaleString();$("mSC").textContent=R.reduce((a,r)=>a+r.clog,0).toLocaleString();
+ $("mSX").textContent=mShort(R.reduce((a,r)=>a+r.xp,0));$("mSB").textContent=Math.round(R.reduce((a,r)=>a+r.ehb,0)).toLocaleString();
+ $("mSR").textContent=st.raid==null?"…":st.raid>=1e4?mShort(st.raid):st.raid.toLocaleString();$("mSG").textContent=st.gain==null?"…":mShort(st.gain);$("mSC").textContent=R.reduce((a,r)=>a+r.clog,0).toLocaleString();
  $("mSub").textContent=`Every Dragonkins member, live from Wise Old Man. Click a name for their profile.`;
  {const now=Date.now(),wk=R.filter(r=>r.changed&&now-new Date(r.changed)<7*864e5).length,old=R.filter(r=>!r.changed||now-new Date(r.changed)>30*864e5).length,pc=n?Math.round(wk/n*100):0;
   $("mAct").hidden=!n;$("mAP").textContent=pc+"%";$("mAN").textContent=`${wk.toLocaleString()} of ${n.toLocaleString()} members`;$("mAI").textContent=old.toLocaleString();
