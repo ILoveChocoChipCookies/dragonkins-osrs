@@ -54,8 +54,8 @@ dragonkins-osrs/
     config.js             WOM group, admin email domain, clan birthday
     data/
       store.js            the shared document cache both data sources build on
-      supabaseStore.js    live data from Supabase, with realtime updates (from supabase-db.js)
-      localStore.js       offline/test data in localStorage (from local-db.js)
+      supabaseStore.js    live data from Supabase, with realtime updates
+      localStore.js       offline/test data in localStorage (snapshot in localSeed.json)
       hooks.js            useDoc("board/config"), useCollection("marks")
       schema.js           every cleanX() function: the data model in code
     game/                 rules and fixed lists: bingo, race, says, billionaire, ranks,
@@ -79,7 +79,7 @@ Until switch-over (step 5), the React app lives in `app/` next to the current si
 ### Step 0: Safety net (no Node needed): partly done
 
 1. ☐ Back up the `docs` and `admins` tables. Needs access to the Supabase dashboard.
-2. ☑ Offline switch: on `localhost`, or with `?db=local`, the site loads `js/local-db.js` instead of Supabase. `?db=live` forces live data. ☐ Refresh its data snapshot (still 5 December 2026).
+2. ☑ Offline switch: on `localhost`, or with `?db=local`, the site uses a local test copy of the data instead of Supabase (now `src/data/localSeed.json`, read by `src/data/localStore.js`). `?db=live` forces live data. ☐ Refresh its data snapshot (still 5 December 2026).
 3. ☑ `@supabase/supabase-js` pinned to 2.120.0.
 
 ### Step 1: Organise the files (no Node needed): done
@@ -90,7 +90,7 @@ Until switch-over (step 5), the React app lives in `app/` next to the current si
 4. ☑ Moved `supabase-db.js` and `local-db.js` into `js/`.
 5. ☑ Added the Step 1 section to [UPGRADING.md](UPGRADING.md).
 
-The repository root is tidy, and the CSS is already in the files the React pages will import. All CSS is still global, so the React port should scope it page by page (for example with CSS Modules), starting with the site-wide rules in `bingo.css` (`.helm`, `header`, `main`, `aside`).
+The repository root is tidy, and the CSS is already in the files the React pages will import. All CSS is still global. The React port kept it that way on purpose, so the pages use the same ids and classes and look exactly the same; the site-wide rules in `bingo.css` (`.helm`, `header`, `main`, `aside`) still apply everywhere.
 
 ### Step 2: Set up React + Vite next to the live site: done
 
@@ -151,13 +151,13 @@ Nothing in the app uses these modules yet, so the build is unchanged. `index.htm
 | 9 ☑ | Bingo | largest | Board, editors, drop dialog, celebrations |
 | 10 ☑ | Who Wants to Be a Billionaire | large | Stage and host animation, question timer, money ladder, the question bank in `data/` |
 
-Done so far (rows marked ☑):
+What was done (every row is ☑):
 
 - **Data source** (`src/data/source.js`): chosen like the current site, so the local copy on localhost and live data elsewhere. The Supabase library is loaded only for live data.
 - **Site styles:** the app loads the 15 stylesheets in `css/` at start-up, in the same order as `index.html`, so ported pages use the same class names and look the same. Page-specific CSS stays in `css/` until switch-over.
 - **App shell:** the nav (same markup, ids and classes as the current site), page titles, scroll to top on page change, and admin sign-in (`src/auth/`: `AdminProvider`, `useAdmin()`, the sign-in and set-password dialog).
 - **Discord and Support pages**, including the admin forms for the invite link and the chat channel.
-- **Home page:** hero with the Wise Old Man member count, live event cards (bingo, Tile Race, Nella Says, Billionaire, other live events), Discord chat, staff team with its editor, and the clan memories slideshow with its photo manager. Shared pieces made for it: `components/EventCard.jsx` (the Events page will use it too), `TeamHelm.jsx` (team icons), `Modal.jsx` (dialogs), `lib/pictures.js` (shrinking photos) and `lib/useWomGroup.js` (since replaced by `src/wom/`).
+- **Home page:** hero with the Wise Old Man member count, live event cards (bingo, Tile Race, Nella Says, Billionaire, other live events), Discord chat, staff team with its editor, and the clan memories slideshow with its photo manager. Shared pieces made for it: `components/EventCard.jsx` (also used by the Events page), `TeamHelm.jsx` (team icons), `Modal.jsx` (dialogs), `lib/pictures.js` (shrinking photos) and `lib/useWomGroup.js` (since replaced by `src/wom/`).
 - **Events and Calendar pages:** the feature cards with their Start/Stop buttons, Boss and Skill of the Week cards (Wise Old Man competitions and live gains, the week editor and "Finish week"), the event lists with their admin buttons, the event editor (shared by both pages, `components/EventEditor.jsx`), and the year calendar with its day panel. Wise Old Man data for both pages comes from `useWom()` (see below).
 - **Members and Leaderboards pages:** the member table with stats, activity bar, filters, sorting, search and profiles; the clan hiscores, finished-weeks archive and "Live from Wise Old Man" section with its admin settings. All Wise Old Man data now comes from one place, `src/wom/` (`useWom()`), which also imports finished competitions into the hiscores. It replaces `lib/useWomGroup.js` and `lib/useClanWom.js`.
 - **Rank tracker:** the member table and its actions, the add/edit and "Log an event" dialogs, the rank guide, Sync from Wise Old Man, and Excel/CSV export and import. The rules without a screen are in `src/game/rankTracker.js`; the Excel library is still loaded from the same address only when needed (`src/lib/spreadsheet.js`).
@@ -167,18 +167,18 @@ Done so far (rows marked ☑):
 - **Who Wants to Be a Billionaire:** the stage drawing with the Wise Old Man, the curtains, the question timer, 50:50 and +5 seconds, the free life, the money ladder, players and passwords, the leaderboard with Reset, and the admin tools (go live, players, seconds per question).
 - Checked in the browser against the current site at 1280 px and 375 px wide: no differences in position, size, colour or font for any element of the nav or the ported pages, or of their dialogs. The Home page was also checked with every live card, a live event, a chat channel and uploaded photos added to the local copy.
 
-For each page, compare it with the live version: same look, same behaviour, same stored data. When a page is ported, add it to the list of ported pages in [UPGRADING.md](UPGRADING.md), because fixes to it must then be made in both versions. If the React page behaves differently on purpose, add a row to [Changes in behaviour](UPGRADING.md#changes-in-behaviour).
+Each page was compared with the live version: same look, same behaviour, same stored data. Every deliberate difference is a row in [Changes in behaviour](UPGRADING.md#changes-in-behaviour).
 
 ### Step 5: Switch over: done (not yet deployed)
 
 The switch-over happened all at once: no page went live in React on its own. What changed and where everything lives now is in [UPGRADING.md](UPGRADING.md#step-5-switch-over-december-2026). It goes live with the next push to `main`.
 
-1. Once every page is ported and checked, run `npm run test:parity` and compare every page with the live site, to pick up changes made to `index.html` during the port. Then build the React app to the site root instead of `/next/`.
-2. Move the old `index.html` and `supabase-db.js` into git history (delete them).
-3. Move the local data snapshot (`SEED` in `local-db.js`) to where `localStore.js` reads it, then delete `local-db.js`.
-4. Delete the parity tests and `src/testing/legacySite.js`, which need the old `index.html`.
-5. Update the docs: ARCHITECTURE, OPERATIONS and README describe the React app.
-6. Add a Step 5 section to [UPGRADING.md](UPGRADING.md): what was removed and where everything lives now.
+1. ☑ Ran the parity tests and compared every page with the live site, to pick up changes made to `index.html` during the port. Then built the React app to the site root instead of `/next/`.
+2. ☑ Deleted the old `index.html` and `supabase-db.js` (they stay in git history).
+3. ☑ Moved the local data snapshot (`SEED` in `local-db.js`) to `src/data/localSeed.json`, then deleted `local-db.js`.
+4. ☑ Deleted the parity tests and `src/testing/legacySite.js`, which needed the old `index.html`.
+5. ☑ Updated the docs: ARCHITECTURE, OPERATIONS and README describe the React app.
+6. ☑ Added a Step 5 section to [UPGRADING.md](UPGRADING.md): what was removed and where everything lives now.
 
 ### Step 6: Optional improvements
 
@@ -213,6 +213,8 @@ The switch-over happened all at once: no page went live in React on its own. Wha
 | 14 | On the live site, when an admin opens the site, `womLoad()` can import finished competitions before the `docs` table has loaded. It then saves `board/history` with only the new weeks, and the older saved weeks are lost. Seen on the local copy (16 weeks became 8); on live it happens when the admin check finishes before the data loads | Fixed in the React app (`wom/hiscores.js` waits for the data). Gone with the old site in Step 5 |
 | 15 | On the live site, when an admin opens the Rank tracker, `rkSync()` can run once Wise Old Man has loaded but before `board/ranks` has. It then saves the whole Wise Old Man group as a new tracker, and saved events, ranks, tags and notes are lost | Fixed in the React app (it waits for the data). Gone with the old site in Step 5 |
 | 16 | On the live site, the Billionaire page forgets which player was picked when the page is reloaded (`renderBil()` runs before the players have loaded and resets `bilMe`). So the check that ends a run left "playing" by a closed page never runs after a reload | Fixed in the React app (it remembers the player, as `bilMe` in `localStorage` intended). Gone with the old site in Step 5 |
+| 17 | When the access rules block a delete, Supabase returns no error and deletes nothing, so the old site showed the item as deleted until the next reload | Fixed after the switch-over: `remove()` in `src/data/supabaseStore.js` checks whether the row is still there, puts it back and reports the refusal |
+| 18 | The Rank tracker loads SheetJS 0.18.5 from cdnjs without an integrity check, and that version has known security issues when reading crafted files (CVE-2023-30533, CVE-2024-22363). Only admins import spreadsheets, so the risk is low | Not fixed yet. Add an `integrity` hash, or move to a current SheetJS release (`src/lib/spreadsheet.js`) |
 
 ## Ground rules
 

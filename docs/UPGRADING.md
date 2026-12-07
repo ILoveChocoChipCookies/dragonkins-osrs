@@ -148,7 +148,7 @@ For agents: a name from the old `index.html` is usually easy to find by searchin
 - **`git pull` says your local changes "would be overwritten":** nothing is lost; see [Bringing over your own changes](#bringing-over-your-own-changes).
 - **The page is blank or says it can't find a module after a pull:** run `npm ci` again, then restart `npm run dev`.
 - **`npm run check` fails on formatting:** run `npm run format`, then check again.
-- **`npm run check` says a browser is missing:** see step 5 of [One-time setup](#one-time-setup).
+- **`npm run check` says a browser is missing:** see step 3 of [One-time setup](#one-time-setup).
 - **The live site didn't change after a push:** look at the **Actions** tab on GitHub. If the run failed, open it to see which check failed; the old version stays live until a run succeeds.
 - **The test data looks odd after experimenting:** reset the local copy ([OPERATIONS.md](OPERATIONS.md#local-data-by-default)).
 
@@ -190,6 +190,8 @@ Everything the React site does differently from the old hand-written site on `ma
 | Billionaire, chosen player | Forgotten when the page is reloaded (known issue 16 in [REFACTOR-PLAN.md](REFACTOR-PLAN.md)) | Remembered, so a run left "playing" by a closed page is ended with the safe winnings when the player comes back | The old behaviour is a bug; `bilMe` was meant to be remembered | 4 |
 | Billionaire, going to another page of the site mid-run | The run carries on out of sight, and usually ends when the timer runs out | The run ends at once as "Left mid-question" with the safe winnings, as when the browser tab is hidden or closed | The page is removed when you leave it | 4 |
 | Billionaire, admin actions | "That change didn't save." and "That reset didn't save." are written to the bingo page's message line | Not shown. A refused save is still undone on screen | Same as the Events page | 4 |
+| Deleting a document (bingo stamp, Billionaire run reset…) when the database's access rules refuse it | Looks deleted until the next reload, because Supabase reports no error (known issue 17 in [REFACTOR-PLAN.md](REFACTOR-PLAN.md)) | The document comes back and the page reports the refusal, as it already did for refused saves | Don't show a change that didn't happen | 5 |
+| The site can't start (for example, the Supabase library fails to download) | Blank page | A short message asks the visitor to check their connection and reload | A blank page gives no clue | 5 |
 | Loading | The Supabase library is always downloaded | Only downloaded for live data, not on the local copy | Smaller download for local testing; nothing visible changes | 4 |
 
 Kept the same on purpose, although they look like bugs: the live site never shows the Home page Discord chat (known issue 13 in [REFACTOR-PLAN.md](REFACTOR-PLAN.md)), and lookups that accept stored values like `"constructor"` (known issue 12).

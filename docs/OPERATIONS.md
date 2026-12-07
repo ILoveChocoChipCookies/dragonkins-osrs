@@ -42,7 +42,7 @@ Everything in `public/` and the built app (including `src/data/localSeed.json`) 
 
 ## Admins
 
-- Staff sign in with the **lock button** in the top nav. They can type a plain username: `authEmailOf()` turns `Name` into `name@admins.dragonkinsosrs.com`. A real email address also works.
+- Staff sign in with the **lock button** in the top nav. They can type a plain username: `adminEmailFor()` in `src/auth/adminNames.js` turns `Name` into `name@admins.dragonkinsosrs.com`. A real email address also works.
 - To add an admin: create or invite the user in **Supabase → Authentication**, then add a row to the `admins` table with the same email, plus `name` and `role`.
 - Invite and password-reset emails bring the user back to the site, which opens the "Choose your password" dialog (`auth/AdminProvider.jsx` and `auth/SignInDialog.jsx`).
 - Being signed in is not enough. The user must also be in `admins` (checked by the `is_admin()` function).

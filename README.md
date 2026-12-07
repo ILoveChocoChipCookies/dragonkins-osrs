@@ -6,20 +6,20 @@ Board designed and created by Nella Love.
 
 ## What's on the site
 
-| Page (URL hash) | What it does |
+| Page (address) | What it does |
 |---|---|
-| Home (`#home`) | Hero artwork, clan intro, staff team, clan memories slideshow, live event summary, optional Discord chat |
-| Events (`#events`) | List of clan events, with links to the four games below |
-| Bingo (`#bingo`) | 5×5 team bingo board drawn from a 64-tile pool. Teams stamp tiles and pick the drop they got |
-| Tile Race (`#race`) | Snakes-and-ladders style race on a 16–64 tile board, rolled with a d4 |
-| Nella Says (`#says`) | "Simon says" game: players are dealt OSRS tasks, some of them traps |
-| Who Wants to Be a Billionaire (`#bil`) | Quiz show hosted by the Wise Old Man: 50 OSRS Wiki questions up a money ladder to 1B gp, with one free life |
-| Calendar (`#calendar`) | Year calendar of events, Boss/Skill of the Week and the clan birthday |
-| Leaderboards (`#leaderboards`) | Boss of the Week, Skill of the Week and all-time clan hiscores, fed by Wise Old Man |
-| Members (`#members`) | Clan roster from Wise Old Man: levels, EHP/EHB, collection log, clan points |
-| Rank tracker (`#ranks`) | Clan rank ladder, special ranks and who is due a promotion |
-| Discord (`#discord`) | Discord invite |
-| Support (`#support`) | Ways to support the clan |
+| Home (`#/`) | Hero artwork, clan intro, staff team, clan memories slideshow, live event summary, optional Discord chat |
+| Events (`#/events`) | List of clan events, with links to the four games below |
+| Bingo (`#/bingo`) | 5×5 team bingo board drawn from a 64-tile pool. Teams stamp tiles and pick the drop they got |
+| Tile Race (`#/race`) | Snakes-and-ladders style race on a 16–64 tile board, rolled with a d4 |
+| Nella Says (`#/says`) | "Simon says" game: players are dealt OSRS tasks, some of them traps |
+| Who Wants to Be a Billionaire (`#/bil`) | Quiz show hosted by the Wise Old Man: 50 OSRS Wiki questions up a money ladder to 1B gp, with one free life |
+| Calendar (`#/calendar`) | Year calendar of events, Boss/Skill of the Week and the clan birthday |
+| Leaderboards (`#/leaderboards`) | Boss of the Week, Skill of the Week and all-time clan hiscores, fed by Wise Old Man |
+| Members (`#/members`) | Clan roster from Wise Old Man: levels, EHP/EHB, collection log, clan points |
+| Rank tracker (`#/ranks`) | Clan rank ladder, special ranks and who is due a promotion |
+| Discord (`#/discord`) | Discord invite |
+| Support (`#/support`) | Ways to support the clan |
 
 ## How it's built
 

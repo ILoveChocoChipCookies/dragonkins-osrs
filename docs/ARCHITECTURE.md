@@ -61,6 +61,8 @@ src/
     localStore.js       local test data in localStorage
     localSeed.json      the snapshot the local copy starts from (5 December 2026)
     hooks.js            useDoc(path, clean), useCollection(name, clean), useStore(), useStoreStatus()
+                        and useDataSource() (SourceContext: { kind, client }, for picture uploads
+                        and the local-or-live checks)
     save.js             saveDoc(store, path, data): false instead of an error when a save is refused
   game/                 rules and fixed lists, no React: bingo, race, says, billionaire, ranks,
                         rankTracker, hiscores, calendar, bosses, clan
@@ -96,6 +98,10 @@ A store has `get(path)`, `list(collection)`, `subscribe()`, `status` (`loading`,
 | Uploads | Pictures go to the public storage bucket `uploads` (`uploadPicture`, `uploadUrl`) |
 
 `localStore.js` offers the same interface, backed by `localStorage` (key `dragonkins-local-db-v2`) and starting from `localSeed.json`. Every visitor counts as an admin there. The snapshot is loaded only for the local copy, and the Supabase library only for live data.
+
+## Build output
+
+`npm run build` writes three scripts to `dist/assets/`: the main bundle (React, React Router and every page, about 520 kB, 165 kB gzipped), the Supabase library (about 220 kB, loaded only for live data) and the local test data (loaded only on the local copy). Vite warns that the main bundle is over 500 kB. That is expected and harmless at this size; splitting pages into separate files would be an optional improvement, not a fix.
 
 ## Patterns you'll see everywhere
 

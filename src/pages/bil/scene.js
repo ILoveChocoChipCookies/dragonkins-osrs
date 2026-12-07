@@ -1,6 +1,6 @@
 // The Billionaire stage drawing (the studio, the Wise Old Man and the podium), as markup. It never
-// changes, so the page puts it in place as HTML; the curtain inside it is
-// opened and closed by the game without React.
+// changes, so the page puts it in place as HTML; the curtain inside it is opened and closed by the
+// game without React. Its two image paths go through siteAsset() below.
 import { siteAsset } from '../../lib/siteAssets.js'
 
 const MARKUP =
