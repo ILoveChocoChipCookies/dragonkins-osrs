@@ -350,11 +350,11 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 @keyframes bhlook{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg)}45%{transform:rotate(2deg) translateY(2px)}70%{transform:rotate(4deg)}85%{transform:rotate(0) translateY(-2px)}}
 .bstage .hl{transform-origin:70% 10%;animation:bhtap 3.4s ease-in-out infinite}
 .bstage .hr{transform-origin:70% 10%;animation:bhtap 4.1s ease-in-out -1.3s infinite}
-@keyframes bhtap{0%,70%,100%{transform:translateY(0) rotate(0)}76%{transform:translateY(-10px) rotate(-6deg)}82%{transform:translateY(0)}88%{transform:translateY(-7px) rotate(-4deg)}94%{transform:translateY(0)}}
+@keyframes bhtap{0%,70%,100%{transform:translateY(0)}76%{transform:translateY(-6px)}82%{transform:translateY(0)}88%{transform:translateY(-4px)}94%{transform:translateY(0)}}
 .bscene.talk .hhead{animation:bhtalk .32s ease-in-out infinite alternate}
 @keyframes bhtalk{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg) translateY(3px)}}
 .bscene.talk .hl{animation:bhgest .9s ease-in-out infinite alternate}.bscene.talk .hr{animation:bhgest 1.1s ease-in-out -.4s infinite alternate}
-@keyframes bhgest{from{transform:translateY(0) rotate(0)}to{transform:translateY(-14px) rotate(-8deg)}}
+@keyframes bhgest{from{transform:translateY(0)}to{transform:translateY(-8px)}}
 .bstage .podled rect{fill:#7cb4ff;opacity:.3;animation:bled 1.6s linear calc(var(--i)*-.07s) infinite}
 @keyframes bled{0%,15%{opacity:1;fill:#fff3c4}35%,100%{opacity:.3;fill:#7cb4ff}}
 .bstage .ds{fill:#fff6cf;opacity:0;animation:bds var(--t) ease-in-out var(--d) infinite}
@@ -445,26 +445,26 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 <circle cx="800" cy="400" r="306" class="ring2" />
 <g class="bulbs"><circle cx="1130.0" cy="400.0" r="9" class="bb" style="--i:0"/><circle cx="1125.9" cy="451.6" r="9" class="bb" style="--i:1"/><circle cx="1113.8" cy="502.0" r="9" class="bb" style="--i:2"/><circle cx="1094.0" cy="549.8" r="9" class="bb" style="--i:3"/><circle cx="1067.0" cy="594.0" r="9" class="bb" style="--i:4"/><circle cx="1033.3" cy="633.3" r="9" class="bb" style="--i:5"/><circle cx="994.0" cy="667.0" r="9" class="bb" style="--i:6"/><circle cx="949.8" cy="694.0" r="9" class="bb" style="--i:7"/><circle cx="902.0" cy="713.8" r="9" class="bb" style="--i:8"/><circle cx="851.6" cy="725.9" r="9" class="bb" style="--i:9"/><circle cx="800.0" cy="730.0" r="9" class="bb" style="--i:10"/><circle cx="748.4" cy="725.9" r="9" class="bb" style="--i:11"/><circle cx="698.0" cy="713.8" r="9" class="bb" style="--i:12"/><circle cx="650.2" cy="694.0" r="9" class="bb" style="--i:13"/><circle cx="606.0" cy="667.0" r="9" class="bb" style="--i:14"/><circle cx="566.7" cy="633.3" r="9" class="bb" style="--i:15"/><circle cx="533.0" cy="594.0" r="9" class="bb" style="--i:16"/><circle cx="506.0" cy="549.8" r="9" class="bb" style="--i:17"/><circle cx="486.2" cy="502.0" r="9" class="bb" style="--i:18"/><circle cx="474.1" cy="451.6" r="9" class="bb" style="--i:19"/><circle cx="470.0" cy="400.0" r="9" class="bb" style="--i:20"/><circle cx="474.1" cy="348.4" r="9" class="bb" style="--i:21"/><circle cx="486.2" cy="298.0" r="9" class="bb" style="--i:22"/><circle cx="506.0" cy="250.2" r="9" class="bb" style="--i:23"/><circle cx="533.0" cy="206.0" r="9" class="bb" style="--i:24"/><circle cx="566.7" cy="166.7" r="9" class="bb" style="--i:25"/><circle cx="606.0" cy="133.0" r="9" class="bb" style="--i:26"/><circle cx="650.2" cy="106.0" r="9" class="bb" style="--i:27"/><circle cx="698.0" cy="86.2" r="9" class="bb" style="--i:28"/><circle cx="748.4" cy="74.1" r="9" class="bb" style="--i:29"/><circle cx="800.0" cy="70.0" r="9" class="bb" style="--i:30"/><circle cx="851.6" cy="74.1" r="9" class="bb" style="--i:31"/><circle cx="902.0" cy="86.2" r="9" class="bb" style="--i:32"/><circle cx="949.8" cy="106.0" r="9" class="bb" style="--i:33"/><circle cx="994.0" cy="133.0" r="9" class="bb" style="--i:34"/><circle cx="1033.3" cy="166.7" r="9" class="bb" style="--i:35"/><circle cx="1067.0" cy="206.0" r="9" class="bb" style="--i:36"/><circle cx="1094.0" cy="250.2" r="9" class="bb" style="--i:37"/><circle cx="1113.8" cy="298.0" r="9" class="bb" style="--i:38"/><circle cx="1125.9" cy="348.4" r="9" class="bb" style="--i:39"/></g>
 <g class="beams" filter="url(#soft)"><polygon class="beam l" points="150,-40 250,-40 900,900 560,900"/><polygon class="beam r" points="1350,-40 1450,-40 1040,900 700,900"/><polygon class="beam c" points="760,-40 840,-40 1010,760 590,760"/></g>
-<g class="host">
+<g class="host"><g class="hands">
+<image class="hl" href="bil-h-handL.png" x="521.7" y="697.4" width="105.8" height="117.3"/>
+<image class="hr" href="bil-h-handR.png" x="903.5" y="722.7" width="89.7" height="121.9"/>
+</g>
 <g class="hup">
 <image href="bil-h-torso.png" x="521.7" y="352.4" width="549.7" height="409.4"/>
 <image class="hhead" image-rendering="optimizeQuality" href="bil-h-head.png" x="668.9" y="150.0" width="273.7" height="278.3"/>
 </g></g>
 <g class="pod">
-<polygon points="360,686 1240,686 1280,742 320,742" fill="url(#podTop)"/>
-<polygon points="320,742 1280,742 1280,750 320,750" fill="url(#gold)"/>
-<polygon points="320,750 560,750 600,900 370,900" fill="url(#podF1)"/>
-<polygon points="560,750 1040,750 1000,900 600,900" fill="url(#podF2)"/>
-<polygon points="1040,750 1280,750 1230,900 1000,900" fill="url(#podF1)"/>
-<g class="podled"><rect x="340" y="764" width="22" height="6" rx="3" style="--i:0"/><rect x="380" y="764" width="22" height="6" rx="3" style="--i:1"/><rect x="420" y="764" width="22" height="6" rx="3" style="--i:2"/><rect x="460" y="764" width="22" height="6" rx="3" style="--i:3"/><rect x="500" y="764" width="22" height="6" rx="3" style="--i:4"/><rect x="540" y="764" width="22" height="6" rx="3" style="--i:5"/><rect x="580" y="764" width="22" height="6" rx="3" style="--i:6"/><rect x="620" y="764" width="22" height="6" rx="3" style="--i:7"/><rect x="660" y="764" width="22" height="6" rx="3" style="--i:8"/><rect x="700" y="764" width="22" height="6" rx="3" style="--i:9"/><rect x="740" y="764" width="22" height="6" rx="3" style="--i:10"/><rect x="780" y="764" width="22" height="6" rx="3" style="--i:11"/><rect x="820" y="764" width="22" height="6" rx="3" style="--i:12"/><rect x="860" y="764" width="22" height="6" rx="3" style="--i:13"/><rect x="900" y="764" width="22" height="6" rx="3" style="--i:14"/><rect x="940" y="764" width="22" height="6" rx="3" style="--i:15"/><rect x="980" y="764" width="22" height="6" rx="3" style="--i:16"/><rect x="1020" y="764" width="22" height="6" rx="3" style="--i:17"/><rect x="1060" y="764" width="22" height="6" rx="3" style="--i:18"/><rect x="1100" y="764" width="22" height="6" rx="3" style="--i:19"/><rect x="1140" y="764" width="22" height="6" rx="3" style="--i:20"/><rect x="1180" y="764" width="22" height="6" rx="3" style="--i:21"/><rect x="1220" y="764" width="22" height="6" rx="3" style="--i:22"/><rect x="1260" y="764" width="22" height="6" rx="3" style="--i:23"/></g>
-<circle cx="800" cy="834" r="62" fill="#130b30" stroke="url(#gold)" stroke-width="8"/>
-<circle cx="800" cy="834" r="50" fill="none" stroke="#f4c542" stroke-opacity=".4" stroke-width="2"/>
-<text x="800" y="852" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="52" fill="url(#gold)">1B</text>
+<polygon points="360,674 1240,674 1280,730 320,730" fill="url(#podTop)"/>
+<polygon points="320,730 1280,730 1280,738 320,738" fill="url(#gold)"/>
+<polygon points="320,738 560,738 600,900 370,900" fill="url(#podF1)"/>
+<polygon points="560,738 1040,738 1000,900 600,900" fill="url(#podF2)"/>
+<polygon points="1040,738 1280,738 1230,900 1000,900" fill="url(#podF1)"/>
+<g class="podled"><rect x="340" y="752" width="22" height="6" rx="3" style="--i:0"/><rect x="380" y="752" width="22" height="6" rx="3" style="--i:1"/><rect x="420" y="752" width="22" height="6" rx="3" style="--i:2"/><rect x="460" y="752" width="22" height="6" rx="3" style="--i:3"/><rect x="500" y="752" width="22" height="6" rx="3" style="--i:4"/><rect x="540" y="752" width="22" height="6" rx="3" style="--i:5"/><rect x="580" y="752" width="22" height="6" rx="3" style="--i:6"/><rect x="620" y="752" width="22" height="6" rx="3" style="--i:7"/><rect x="660" y="752" width="22" height="6" rx="3" style="--i:8"/><rect x="700" y="752" width="22" height="6" rx="3" style="--i:9"/><rect x="740" y="752" width="22" height="6" rx="3" style="--i:10"/><rect x="780" y="752" width="22" height="6" rx="3" style="--i:11"/><rect x="820" y="752" width="22" height="6" rx="3" style="--i:12"/><rect x="860" y="752" width="22" height="6" rx="3" style="--i:13"/><rect x="900" y="752" width="22" height="6" rx="3" style="--i:14"/><rect x="940" y="752" width="22" height="6" rx="3" style="--i:15"/><rect x="980" y="752" width="22" height="6" rx="3" style="--i:16"/><rect x="1020" y="752" width="22" height="6" rx="3" style="--i:17"/><rect x="1060" y="752" width="22" height="6" rx="3" style="--i:18"/><rect x="1100" y="752" width="22" height="6" rx="3" style="--i:19"/><rect x="1140" y="752" width="22" height="6" rx="3" style="--i:20"/><rect x="1180" y="752" width="22" height="6" rx="3" style="--i:21"/><rect x="1220" y="752" width="22" height="6" rx="3" style="--i:22"/><rect x="1260" y="752" width="22" height="6" rx="3" style="--i:23"/></g>
+<circle cx="800" cy="792" r="46" fill="#130b30" stroke="url(#gold)" stroke-width="8"/>
+<circle cx="800" cy="792" r="37" fill="none" stroke="#f4c542" stroke-opacity=".4" stroke-width="2"/>
+<text x="800" y="803" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="38" fill="url(#gold)">1B</text>
 </g>
-<clipPath id="handClip"><rect x="0" y="0" width="1600" height="748"/></clipPath><g class="hands" clip-path="url(#handClip)">
-<image class="hl" href="bil-h-handL.png" x="521.7" y="645.4" width="105.8" height="117.3"/>
-<image class="hr" href="bil-h-handR.png" x="903.5" y="670.7" width="89.7" height="121.9"/>
-</g>
+
 <g class="dust"><circle cx="420" cy="520" r="3" class="ds" style="--d:0s;--t:7s"/><circle cx="560" cy="300" r="2.5" class="ds" style="--d:1.5s;--t:8s"/><circle cx="1100" cy="420" r="3" class="ds" style="--d:0.8s;--t:6.5s"/><circle cx="1230" cy="620" r="2.5" class="ds" style="--d:2.6s;--t:7.5s"/><circle cx="700" cy="620" r="2" class="ds" style="--d:3.4s;--t:6s"/><circle cx="980" cy="240" r="2.5" class="ds" style="--d:4.1s;--t:8s"/><circle cx="330" cy="380" r="2" class="ds" style="--d:2s;--t:7s"/><circle cx="1340" cy="300" r="3" class="ds" style="--d:5s;--t:7.2s"/><circle cx="860" cy="560" r="2" class="ds" style="--d:1.1s;--t:6.8s"/><circle cx="1480" cy="520" r="2.5" class="ds" style="--d:3.8s;--t:7s"/></g>
 </svg></div>
   <div class="bhead"><div class="blogo"><small>Who wants to be a</small><h2>BILLIONAIRE</h2></div>
