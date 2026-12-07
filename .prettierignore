@@ -1,0 +1,10 @@
+dist
+playwright-report
+test-results
+package-lock.json
+# Not formatted by Prettier: the site's static files, the docs and the workflow.
+public
+docs
+*.md
+.github
+.claude
