@@ -316,7 +316,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 <div id="v-bil" hidden>
 <nav class="crumb" aria-label="Breadcrumb"><a href="#events">Events</a> › Who Wants to Be a Billionaire</nav>
 <style>
-#v-bil{min-height:calc(100vh - 66px);background:radial-gradient(ellipse 60% 45% at 50% 0%,rgba(120,80,255,.35),transparent 70%),radial-gradient(ellipse 40% 60% at 15% 100%,rgba(40,120,255,.25),transparent 70%),radial-gradient(ellipse 40% 60% at 85% 100%,rgba(160,60,255,.22),transparent 70%),linear-gradient(180deg,#0a0520,#05030f);position:relative;overflow:hidden}
+#v-bil{min-height:calc(100vh - 66px);background:radial-gradient(ellipse 60% 45% at 50% 0%,rgba(120,80,255,.35),transparent 70%),radial-gradient(ellipse 40% 60% at 15% 100%,rgba(40,120,255,.25),transparent 70%),radial-gradient(ellipse 40% 60% at 85% 100%,rgba(160,60,255,.22),transparent 70%),linear-gradient(180deg,rgba(14,8,40,.5) 0,rgba(12,7,34,.6) 700px,rgba(6,4,18,.85) 1300px,#05030f 1700px),url(bil-bg.jpg) center 56px/max(100%,1100px) auto no-repeat,#05030f;position:relative;overflow:hidden}
 #v-bil::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;pointer-events:none;background:conic-gradient(from 200deg at 50% -10%,transparent 0 8deg,rgba(150,120,255,.10) 10deg 14deg,transparent 16deg 30deg,rgba(90,156,232,.10) 32deg 36deg,transparent 38deg 52deg,rgba(150,120,255,.08) 54deg 58deg,transparent 60deg);animation:bspot 14s ease-in-out infinite alternate}
 @keyframes bspot{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 .bwrap{position:relative;max-width:1280px;margin:0 auto;padding:14px 16px 60px}
@@ -365,6 +365,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 @keyframes bspill{0%,100%{opacity:.5}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.bsvg *{animation:none!important}}
 .bstwrap{position:relative}
+.bscene .bcurt{border-radius:18px;order:2}.bscene>.bcurt{z-index:6}.bscene .bgo b{font-size:clamp(34px,5.5vw,64px)}
 .bcurt{position:absolute;inset:0;pointer-events:none;border-radius:22px;overflow:hidden;z-index:6;visibility:hidden}
 .bcurt.on{visibility:visible;pointer-events:auto}
 .bcurt i{position:absolute;top:0;bottom:0;width:50.5%;z-index:1;transition:transform 1.1s cubic-bezier(.7,0,.25,1);
@@ -390,6 +391,8 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 @keyframes bgoldflash{from{opacity:1}to{opacity:0}}
 @media(prefers-reduced-motion:reduce){.bcurt i,.bgo{transition:none!important}#bStage.bglow-red,#bStage.bglow-gold,.bgo b{animation:none!important}}
 .bhead{text-align:center;margin:6px 0 16px}
+.bhead p{text-shadow:0 1px 3px #000,0 0 12px rgba(0,0,0,.85)}
+.bwcredit{text-align:center;font-size:12px;color:#a9a0d0;margin:10px 0 0}.bwcredit a{color:#c9b8ff}
 .blogo{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
 .blogo small{font:600 clamp(13px,1.6vw,18px)/1 'Chakra Petch',system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#c9b8ff}
 .blogo h2{margin:0;font:700 clamp(36px,6vw,72px)/1 'Pixelify Sans',monospace;background:linear-gradient(#fff6cf,#ffcf5a 45%,#c7841c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #2a1600) drop-shadow(0 0 22px rgba(255,200,80,.45))}
@@ -454,7 +457,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 @media(prefers-reduced-motion:reduce){#v-bil::before,.btimer.low b,.bans button.right{animation:none}}
 </style>
 <div class="bwrap">
-  <div class="bhero"><div class="bscene"><svg class="bsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <div class="bhero"><div class="bscene"><div class="bcurt" aria-hidden="true"><i class="cl"></i><i class="cr"></i><div class="bgo"></div></div><svg class="bsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
 <radialGradient id="bgG" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#3a1f86"/><stop offset=".45" stop-color="#1c0f4a"/><stop offset="1" stop-color="#07061a"/></radialGradient>
 <linearGradient id="pnlG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a9ce8" stop-opacity="0"/><stop offset=".5" stop-color="#7cb4ff" stop-opacity=".9"/><stop offset="1" stop-color="#5a9ce8" stop-opacity="0"/></linearGradient>
@@ -519,7 +522,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
     </div>
     <ol class="bladder" id="bLadder" aria-label="Money ladder"></ol>
   </div>
-  <p class="bsrc">Questions are built from facts on the <a href="https://oldschool.runescape.wiki" target="_blank" rel="noopener" style="color:#c9b8ff">Old School RuneScape Wiki</a>.</p>
+  <p class="bsrc">Questions are built from facts on the <a href="https://oldschool.runescape.wiki" target="_blank" rel="noopener" style="color:#c9b8ff">Old School RuneScape Wiki</a>. Background map art by <a href="https://www.instagram.com/jesse_martin_/" target="_blank" rel="noopener">@jesse_martin_</a>.</p>
 </div>
 </div>
 
@@ -1861,7 +1864,11 @@ function bilStart(){if(!bil.live||bilMe<0||!bUnlocked(bilMe))return;if(!BIL_BANK
  bilSave("playing");bilOpenCurtains()}
 const bilRM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 function bilSceneFx(cls){const e=document.querySelector(".bscene");if(!e)return;e.classList.remove("red","gold");if(cls){void e.offsetWidth;e.classList.add(cls)}}
-function bilOpenCurtains(){const c=$("bCurt"),st=$("bStage");st.classList.remove("bglow-red","bglow-gold");void st.offsetWidth;st.classList.add("bglow-gold");bilSceneFx("gold");
+function bilCurts(){const L=[...document.querySelectorAll(".bcurt")];if(!L.length)return null;
+ return{set className(v){L.forEach(e=>e.className=v)},get offsetWidth(){return L.reduce((x,e)=>x+e.offsetWidth,0)},
+  classList:{add:(...k)=>L.forEach(e=>e.classList.add(...k)),remove:(...k)=>L.forEach(e=>e.classList.remove(...k)),contains:k=>L[0].classList.contains(k)}}}
+function bilGoHtml(h){document.querySelectorAll(".bgo").forEach(e=>e.innerHTML=h)}
+function bilOpenCurtains(){const c=bilCurts(),st=$("bStage");st.classList.remove("bglow-red","bglow-gold");void st.offsetWidth;st.classList.add("bglow-gold");bilSceneFx("gold");
  setTimeout(()=>st.classList.remove("bglow-gold"),1700);
  if(!c||bilRM()){bilNext();return}
  c.className="bcurt on shut notr";void c.offsetWidth;c.classList.remove("notr");
@@ -1869,12 +1876,12 @@ function bilOpenCurtains(){const c=$("bCurt"),st=$("bStage");st.classList.remove
  st.scrollIntoView({block:"nearest",behavior:"smooth"});
  setTimeout(()=>c.classList.remove("shut"),450);
  setTimeout(()=>{c.className="bcurt";if(bilG===g&&!g.over){g.busy=false;g.t0=performance.now();g.raf=requestAnimationFrame(bilTick)}},450+1150)}
-function bilGameOver(g,status){const c=$("bCurt"),st=$("bStage");st.classList.add("bglow-red");bilSceneFx("red");bilTalk(0);
+function bilGameOver(g,status){const c=bilCurts(),st=$("bStage");st.classList.add("bglow-red");bilSceneFx("red");bilTalk(0);
  const done=()=>{st.classList.remove("bglow-red");bilSceneFx(null)};
  if(!c||bilRM()){setTimeout(()=>{done();bilEnd(status)},1600);return}
  const T=1400;
  setTimeout(()=>{st.style.minHeight=Math.max(st.offsetHeight,300)+"px";c.className="bcurt on notr";void c.offsetWidth;c.classList.remove("notr");c.classList.add("shut")},T);
- setTimeout(()=>{$("bGo").innerHTML=`<b>GAME OVER</b><span>${status==="timeout"?"Time ran out":"Wrong answer"}. You leave with <em>${bilGp(g.gp)} gp</em></span>`;c.classList.add("over");bilEnd(status);done()},T+1150);
+ setTimeout(()=>{bilGoHtml(`<b>GAME OVER</b><span>${status==="timeout"?"Time ran out":"Wrong answer"}. You leave with <em>${bilGp(g.gp)} gp</em></span>`);c.classList.add("over");bilEnd(status);done()},T+1150);
  setTimeout(()=>c.classList.remove("over"),T+1150+3000);
  setTimeout(()=>c.classList.remove("shut"),T+1150+3300);
  setTimeout(()=>{if(!c.classList.contains("shut"))c.className="bcurt";st.style.minHeight=""},T+1150+3300+1200)}
