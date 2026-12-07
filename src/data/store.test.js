@@ -88,8 +88,11 @@ describe('local store', () => {
   })
 })
 
-/** A stand-in for the parts of the Supabase client the store uses. */
-function fakeSupabase(rows, { failWrites = false } = {}) {
+/**
+ * A stand-in for the parts of the Supabase client the store uses. `failWrites` makes writes fail
+ * with an error; `blockDeletes` makes deletes do nothing without an error, as access rules do.
+ */
+function fakeSupabase(rows, { failWrites = false, blockDeletes = false } = {}) {
   const table = new Map(rows.map((r) => [r.path, r.data]))
   let onChange = null
   const reply = (data, error = null) => Promise.resolve({ data, error })
@@ -104,14 +107,23 @@ function fakeSupabase(rows, { failWrites = false } = {}) {
             return reply(all.slice(from, to + 1))
           },
         }),
+        eq: (_, path) => ({
+          maybeSingle: () => reply(table.has(path) ? { data: table.get(path) } : null),
+        }),
       }),
       upsert: (row) =>
         failWrites
           ? reply(null, { message: 'denied' })
           : (table.set(row.path, row.data), reply(null)),
       delete: () => ({
-        eq: (_, path) =>
-          failWrites ? reply(null, { message: 'denied' }) : (table.delete(path), reply(null)),
+        eq: (_, path) => ({
+          select() {
+            if (failWrites) return reply(null, { message: 'denied' })
+            if (blockDeletes || !table.has(path)) return reply([])
+            table.delete(path)
+            return reply([{ path }])
+          },
+        }),
       }),
     }),
     channel: () => ({
@@ -173,6 +185,23 @@ describe('Supabase store', () => {
     expect(store.get('board/a')).toEqual({ n: 1 })
     await expect(store.remove('board/a')).rejects.toMatchObject({ code: 'permission_denied' })
     expect(store.get('board/a')).toEqual({ n: 1 })
+  })
+
+  it('deletes a document', async () => {
+    const client = fakeSupabase([{ path: 'marks/0-1', data: { at: 5 } }])
+    const store = createSupabaseStore(client, { document: null })
+    await store.loaded
+    await store.remove('marks/0-1')
+    expect(store.get('marks/0-1')).toBeUndefined()
+    await store.remove('marks/0-1')
+  })
+
+  it('puts back a delete the access rules refuse without an error', async () => {
+    const client = fakeSupabase([{ path: 'marks/0-1', data: { at: 5 } }], { blockDeletes: true })
+    const store = createSupabaseStore(client, { document: null })
+    await store.loaded
+    await expect(store.remove('marks/0-1')).rejects.toMatchObject({ code: 'permission_denied' })
+    expect(store.get('marks/0-1')).toEqual({ at: 5 })
   })
 
   it('asks the database whether the visitor is an admin', async () => {

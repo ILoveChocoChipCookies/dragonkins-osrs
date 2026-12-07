@@ -93,10 +93,19 @@ export function createSupabaseStore(client, { document = globalThis.document } =
     async remove(path) {
       const before = cache.get(path)
       cache.put(path, undefined)
-      const reply = await client.from('docs').delete().eq('path', path)
+      const reply = await client.from('docs').delete().eq('path', path).select('path')
       if (reply.error) {
         cache.put(path, before)
         throw { code: 'permission_denied', message: reply.error.message }
+      }
+      // Access rules that block a delete give no error: nothing is deleted. If the document is
+      // still there, put it back on screen and report the refusal.
+      if (before !== undefined && !reply.data?.length) {
+        const still = await client.from('docs').select('data').eq('path', path).maybeSingle()
+        if (still.data) {
+          cache.put(path, still.data.data)
+          throw { code: 'permission_denied', message: 'The delete was refused.' }
+        }
       }
     },
     /** Signed in, and listed in the admins table (the is_admin() database function). */
