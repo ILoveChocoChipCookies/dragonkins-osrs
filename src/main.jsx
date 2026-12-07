@@ -34,4 +34,18 @@ async function start() {
   )
 }
 
-start()
+/** Shown instead of the site if it can't start (for example, the data library didn't download). */
+function showStartError(error) {
+  console.error("Dragonkins couldn't start", error)
+  const root = document.getElementById('root')
+  if (!root || root.childElementCount) return
+  const box = document.createElement('p')
+  box.setAttribute('role', 'alert')
+  box.style.cssText =
+    'max-width:32em;margin:15vh auto;padding:20px;border-radius:12px;background:#0b141f;color:#d7dfe9;font:16px/1.5 Rubik,system-ui,sans-serif;text-align:center'
+  box.textContent =
+    "The Dragonkins site couldn't load. Check your connection, then reload the page."
+  root.appendChild(box)
+}
+
+start().catch(showStartError)
