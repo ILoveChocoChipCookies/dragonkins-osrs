@@ -313,6 +313,93 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 <footer>Site designed and created by Nella Love</footer>
 </div>
 
+<div id="v-bil" hidden>
+<nav class="crumb" aria-label="Breadcrumb"><a href="#events">Events</a> › Who Wants to Be a Billionaire</nav>
+<style>
+#v-bil{min-height:calc(100vh - 66px);background:radial-gradient(ellipse 60% 45% at 50% 0%,rgba(120,80,255,.35),transparent 70%),radial-gradient(ellipse 40% 60% at 15% 100%,rgba(40,120,255,.25),transparent 70%),radial-gradient(ellipse 40% 60% at 85% 100%,rgba(160,60,255,.22),transparent 70%),linear-gradient(180deg,#0a0520,#05030f);position:relative;overflow:hidden}
+#v-bil::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;pointer-events:none;background:conic-gradient(from 200deg at 50% -10%,transparent 0 8deg,rgba(150,120,255,.10) 10deg 14deg,transparent 16deg 30deg,rgba(90,156,232,.10) 32deg 36deg,transparent 38deg 52deg,rgba(150,120,255,.08) 54deg 58deg,transparent 60deg);animation:bspot 14s ease-in-out infinite alternate}
+@keyframes bspot{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.bwrap{position:relative;max-width:1280px;margin:0 auto;padding:14px 16px 60px}
+.bhead{text-align:center;margin:6px 0 16px}
+.blogo{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+.blogo small{font:600 clamp(13px,1.6vw,18px)/1 'Chakra Petch',system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#c9b8ff}
+.blogo h2{margin:0;font:700 clamp(36px,6vw,72px)/1 'Pixelify Sans',monospace;background:linear-gradient(#fff6cf,#ffcf5a 45%,#c7841c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #2a1600) drop-shadow(0 0 22px rgba(255,200,80,.45))}
+.bhead p{margin:10px auto 0;max-width:720px;color:#d6d0ee}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}
+@media(max-width:900px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.bstage{background:linear-gradient(180deg,rgba(22,14,60,.88),rgba(10,6,30,.92));border:2px solid #4a3a9a;border-radius:22px;padding:clamp(14px,2.4vw,26px);box-shadow:0 0 0 1px rgba(160,140,255,.15),0 24px 60px rgba(0,0,0,.55)}
+.bstat{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.bstat .who{font:700 18px 'Chakra Petch',system-ui,sans-serif;color:#e6e0ff;display:flex;align-items:center;gap:8px}
+.bstat .bank{font:700 18px 'Chakra Petch',system-ui,sans-serif;color:#ffcf5a}
+.btimer{position:relative;width:86px;height:86px;margin:0 auto 12px}
+.btimer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.btimer circle{fill:none;stroke-width:8}.btimer .bg{stroke:#2a2160}.btimer .fg{stroke:#7be08f;stroke-linecap:round;transition:stroke .2s}
+.btimer.low .fg{stroke:#ff5a4e}.btimer.mid .fg{stroke:#ffcf5a}
+.btimer b{position:absolute;inset:0;display:grid;place-items:center;font:700 30px/1 'Chakra Petch',system-ui,sans-serif;color:#fff}
+.btimer.low b{color:#ff8a80;animation:tpulse .5s ease-in-out infinite alternate}
+@keyframes tpulse{to{transform:scale(1.15)}}
+.bq{position:relative;margin:0 auto 16px;padding:18px clamp(18px,4vw,44px);text-align:center;font:600 clamp(17px,2.2vw,24px)/1.35 'Rubik',system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#1d1a5a,#0f0c38);border:2px solid #8a7bff;clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%);min-height:96px;display:grid;place-items:center}
+.bq small{display:block;font:600 13px 'Chakra Petch',system-ui,sans-serif;letter-spacing:.12em;color:#ffcf5a;text-transform:uppercase;margin-bottom:6px}
+.bans{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+@media(max-width:600px){.bans{grid-template-columns:1fr}}
+.bans button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 26px;font:600 clamp(15px,1.7vw,18px)/1.25 'Rubik',system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#1d1a5a,#0f0c38);border:2px solid #6a5ce0;clip-path:polygon(6% 0,94% 0,100% 50%,94% 100%,6% 100%,0 50%);transition:background .15s,transform .15s}
+.bans button b{color:#ffcf5a;font-family:'Chakra Petch',system-ui,sans-serif}
+.bans button:hover:not([disabled]),.bans button:focus-visible{background:linear-gradient(180deg,#3a2fa8,#1d1670);transform:translateY(-1px)}
+.bans button[disabled]{cursor:default}
+.bans button.gone{visibility:hidden}
+.bans button.pick{background:linear-gradient(180deg,#ffb347,#d8791c);color:#1a0d00;border-color:#ffe0a8}.bans button.pick b{color:#1a0d00}
+.bans button.right{background:linear-gradient(180deg,#5be07a,#1f9c45);color:#032010;border-color:#c8ffd6;animation:rflash .25s ease-in-out 3 alternate}.bans button.right b{color:#032010}
+.bans button.wrong{background:linear-gradient(180deg,#ff6b5e,#b3261e);border-color:#ffc4bd}
+@keyframes rflash{to{filter:brightness(1.35)}}
+.blife{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.blife button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:2px solid #8a7bff;background:#1a1450;color:#e6e0ff;font:700 14px 'Chakra Petch',system-ui,sans-serif;transition:transform .15s,background .15s}
+.blife button:hover:not([disabled]),.blife button:focus-visible{background:#2d2390;transform:translateY(-1px)}
+.blife button[disabled]{opacity:.35;cursor:default;text-decoration:line-through}
+.bctl{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bmsg{text-align:center;min-height:1.4em;margin:10px 0 0;color:#e6e0ff;font-weight:600}
+.bintro{text-align:center;color:#d6d0ee}
+.bintro ul{text-align:left;display:inline-block;margin:8px 0 14px;padding-left:20px;line-height:1.6}
+.bres{text-align:center;padding:10px}
+.bres .big{font:700 clamp(40px,7vw,80px)/1 'Pixelify Sans',monospace;color:#ffcf5a;text-shadow:0 4px 0 #2a1600,0 0 24px rgba(255,200,80,.5);margin:6px 0}
+.bladder{list-style:none;margin:0;padding:12px;display:flex;flex-direction:column-reverse;gap:3px;background:linear-gradient(180deg,rgba(22,14,60,.88),rgba(10,6,30,.92));border:2px solid #4a3a9a;border-radius:18px}
+.bladder li{display:flex;justify-content:space-between;padding:5px 12px;border-radius:8px;font:700 15px 'Chakra Petch',system-ui,sans-serif;color:#b9b0e0}
+.bladder li span:first-child{color:#7f76b0;width:2.2em}
+.bladder li.safe{color:#fff}
+.bladder li.safe span:last-child{color:#ffcf5a}
+.bladder li.done{color:#7be08f}
+.bladder li.now{background:linear-gradient(90deg,#ffb347,#d8791c);color:#1a0d00;box-shadow:0 0 16px rgba(255,180,70,.6)}
+.bladder li.now span{color:#1a0d00!important}
+@media(max-width:900px){.bladder{flex-direction:column-reverse;max-height:none}.bladder li:not(.now):not(.safe){display:none}}
+.bpanel{margin-top:20px;background:rgba(12,8,36,.85);border:2px solid #3a2f80;border-radius:18px;padding:16px}
+.bpanel h3{margin:0 0 10px;font:700 20px 'Chakra Petch',system-ui,sans-serif;color:#e6e0ff}
+.bplayers{display:flex;flex-wrap:wrap;gap:8px}
+.blb{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.blb li{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04)}
+.blb li .k{font:700 16px 'Chakra Petch',system-ui,sans-serif;color:#b9b0e0;text-align:center}
+.blb li:nth-child(1) .k{color:#ffcf5a}.blb li:nth-child(2) .k{color:#dfe3ea}.blb li:nth-child(3) .k{color:#e0a36a}
+.blb .nm{font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blb .nm small{display:block;font-weight:400;font-size:12px;color:#a9a0d0}
+.blb .gp{font:700 17px 'Chakra Petch',system-ui,sans-serif;color:#ffcf5a}
+.blb .btn{min-height:32px;padding:2px 10px;font-size:13px}
+.bsrc{font-size:12px;color:#8f86c0;text-align:center;margin-top:10px}
+@media(prefers-reduced-motion:reduce){#v-bil::before,.btimer.low b,.bans button.right{animation:none}}
+</style>
+<div class="bwrap">
+  <div class="bhead"><div class="blogo"><small>Who wants to be a</small><h2>BILLIONAIRE</h2></div>
+    <p>15 OSRS Wiki questions between you and <b style="color:#ffcf5a">1,000,000,000 gp</b>. You get <b id="bTimeTxt">5</b> seconds per question. A wrong answer or running out of time sends you home with your last safe amount.</p></div>
+  <div class="bgrid">
+    <div>
+      <section class="bstage" id="bStage" aria-live="polite"></section>
+      <section class="bpanel"><h3>Players</h3><div class="bplayers" id="bPlayers"></div><p class="bmsg" id="bPick" style="text-align:left;font-weight:400;color:#a9a0d0"></p></section>
+      <section class="bpanel"><h3>Leaderboard</h3><ol class="blb" id="bLb"></ol></section>
+      <section class="bpanel" id="bAdmin" hidden><h3>Admin</h3><div class="rbtns"><button class="btn" id="bLiveBtn"></button><button class="btn" id="bEditBtn">Edit players</button><label style="display:inline-flex;align-items:center;gap:8px;color:#e6e0ff">Seconds per question <select id="bTimeSel" style="min-height:40px;border-radius:10px;border:2px solid #4a3a9a;background:#0f0c38;color:#fff;padding:4px 8px"><option>5</option><option>8</option><option>10</option><option>15</option></select></label></div><p style="color:#a9a0d0;font-size:14px;margin:10px 0 0">Each player gets one run. Use Reset on the leaderboard to let a player try again.</p></section>
+    </div>
+    <ol class="bladder" id="bLadder" aria-label="Money ladder"></ol>
+  </div>
+  <p class="bsrc">Questions are built from facts on the <a href="https://oldschool.runescape.wiki" target="_blank" rel="noopener" style="color:#c9b8ff">Old School RuneScape Wiki</a>.</p>
+</div>
+</div>
+
 <div id="v-calendar" hidden>
 <style>
 #v-calendar{min-height:calc(100vh - 66px);background:linear-gradient(180deg,rgba(4,12,24,.35) 0%,rgba(4,12,24,.55) 45%,rgba(3,9,18,.8) 100%),url(calendar-bg3.jpg) center top/cover fixed no-repeat,#06101c}
@@ -686,6 +773,11 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .feat.race .art{background:linear-gradient(90deg,rgba(0,0,0,0) 60%,#0c1826),url(race-thumb.jpg) center/cover no-repeat}
 @media(max-width:760px){.feat.race .art{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,#0c1826),url(race-thumb.jpg) center/cover no-repeat}}
 .feat.says{border-color:#a8322a}
+.feat.bilf{border-color:#6a5ce0}.feat.bilf:hover{border-color:#a99cff}
+.feat.bilf .art{display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#3a2a9a,#120b40 65%,#0c1826)}
+.feat.bilf .art span{font:700 clamp(54px,9vw,110px)/1 'Pixelify Sans',monospace;background:linear-gradient(#fff6cf,#ffcf5a 45%,#c7841c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #2a1600) drop-shadow(0 0 26px rgba(255,200,80,.5));animation:bcoin 3.2s ease-in-out infinite}
+@keyframes bcoin{50%{transform:translateY(-6px) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.feat.bilf .art span{animation:none}}
 .feat.says .art{background:url(nella-says.png) center 30%/auto 118% no-repeat,radial-gradient(circle at 50% 45%,#7a1d14,#2a0d08 70%,#0c1826)}
 @media(max-width:760px){.feat.says .art{min-height:220px;background:url(nella-says.png) center 30%/auto 115% no-repeat,radial-gradient(circle at 50% 45%,#7a1d14,#2a0d08 75%)}}
 .hsays{margin-top:16px;border-color:#8a2a22;background:rgba(38,14,11,.92)}
@@ -718,6 +810,12 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
       <span class="go" id="sfGo">Get your task</span></div>
   </a>
   <div class="liveadm" id="sLiveAdm" hidden><span id="sLiveTxt"></span><button class="btn" type="button" id="sLiveBtn2"></button></div>
+  <a class="feat bilf" href="#bil">
+    <div class="art" aria-hidden="true"><span>1B</span></div>
+    <div class="tx"><span class="badge" id="bfBadge">Live now</span><h3>Who Wants to Be a Billionaire</h3>
+      <p>Up to 50 players take the hot seat: 15 OSRS Wiki questions, 5 seconds each, and 1,000,000,000 gp at the top of the ladder.</p>
+      <span class="go">Take the hot seat</span></div>
+  </a>
   <div class="evhead"><h3>Weekly competitions</h3><a class="btn" href="#leaderboards" style="text-decoration:none;display:inline-flex;align-items:center;color:var(--ink)">See clan hiscores</a></div>
   <div class="wk">
     <article class="wkc" id="botw"></article>
@@ -1365,6 +1463,8 @@ input[type=password]{width:100%;min-height:44px;padding:8px 12px;font-size:16px;
   <p id="pwErr" role="alert"></p>
   <div class="row"><button class="btn" type="button" id="pwCancel">Cancel</button><button class="btn gold">Unlock team</button></div>
 </form></dialog>
+<dialog id="bpDlg"><form id="bpForm"><h3>Who Wants to Be a Billionaire: players</h3><p style="margin:0 0 8px;color:var(--mute);font-size:14px">Up to 50 players. Each player needs a password to take the hot seat. Leave a name blank to remove that player. Leave a password blank to keep the current one.</p><div id="bpList" style="max-height:55vh;overflow:auto;padding-right:4px"></div><p id="bpErr" style="color:#ff8a7a;font-size:14px;min-height:1.2em;margin:8px 0 0"></p><div class="rbtns" style="justify-content:space-between"><button class="btn" type="button" id="bpMore">Add 5 more</button><span style="display:flex;gap:8px"><button class="btn" type="button" id="bpCancel">Cancel</button><button class="btn gold" type="submit">Save players</button></span></div></form></dialog>
+<dialog id="bpwDlg"><form id="bpwForm"><h3 id="bpwT">Player</h3><label for="bpwIn">Enter your password to take the hot seat.</label><input type="password" id="bpwIn" autocomplete="current-password"><p id="bpwErr" role="alert" style="color:#ff8a7a;min-height:1.2em"></p><div class="row"><button class="btn" type="button" id="bpwCancel">Cancel</button><button class="btn gold">Continue</button></div></form></dialog>
 <dialog id="spDlg"><form id="spForm"><h3>Edit players</h3><p style="margin:0 0 8px;color:var(--mute);font-size:14px">Up to 20 players. Each player needs a password to pick their name. Leave a name blank to remove that player. Leave a password blank to keep the current one.</p><div id="spList"></div><p id="spErr" style="color:#ff8a7a;font-size:14px;min-height:1.2em;margin:8px 0 0"></p><div class="rbtns" style="justify-content:flex-end"><button class="btn" type="button" id="spCancel">Cancel</button><button class="btn gold" type="submit">Save players</button></div></form></dialog>
 <dialog id="stDlg" class="wide"><form id="stForm"><h3>Edit tasks</h3><p style="margin:0 0 8px;color:var(--mute);font-size:14px" id="stCount"></p>
 <div class="rbtns" style="margin:0 0 10px"><button class="btn gold" type="button" id="stAdd">Add task</button><button class="btn" type="button" id="stDefault">Restore default tasks</button></div>
@@ -1500,7 +1600,8 @@ function cleanEvents(d){return Array.isArray(d?.list)?d.list.slice(0,400).map(e=
 const isLive=()=>cfg.live!==false;
 function renderAbout(){}
 function renderLive(){
- const on=isLive(), others=events.filter(e=>e.status==="live").length+(race.live?1:0)+(says.live?1:0);
+ const on=isLive(), others=events.filter(e=>e.status==="live").length+(race.live?1:0)+(says.live?1:0)+(typeof bil!=="undefined"&&bil.live?1:0);
+ if($("bfBadge")){$("bfBadge").textContent=bil.live?"Live now":"Not running";$("bfBadge").classList.toggle("off",!bil.live)}
  $("homeLive").hidden=!on&&!others;$("homeBingo").hidden=!on;$("ledeLive").hidden=!on;$("ledeOff").hidden=on;
  $("homeLiveH").textContent=(on?1:0)+others>1?"Live events":"Live event";$("homeLiveSub").textContent=on?"Standings update as teams stamp tiles.":"Happening now in Dragonkins.";
  $("fBadge").textContent=on?"Live now":"Ended";$("fBadge").classList.toggle("off",!on);
@@ -1580,6 +1681,142 @@ $("authForm").addEventListener("submit",async e=>{e.preventDefault();const sb=wi
  finally{$("authGo").disabled=false}});
 addEventListener("dk-auth",renderAuth);
 addEventListener("dk-setpw",()=>authOpen("set"));
+
+/* ---------- Who Wants to Be a Billionaire ---------- */
+const BIL_LADDER=[100e3,200e3,300e3,500e3,1e6,2e6,4e6,8e6,16e6,32e6,64e6,125e6,250e6,500e6,1e9],BIL_SAFE=[4,9];
+const BIL_COLORS=["#e0565b","#5a9ce8","#4fbf6a","#f0c23c","#c77dff","#ff8a3d","#2fc7b0","#ff7ab8","#8aa0b8","#a3e635"];
+const bilGp=n=>n>=1e9?(n/1e9)+"B":n>=1e6?(n/1e6)+"M":n>=1e3?(n/1e3)+"K":String(n);
+const bilGpLong=n=>Math.round(n).toLocaleString("en-US")+" gp";
+var bil={live:false,time:5,players:[]},bilRuns={},bilMe=-1,bilLoaded=!window.claude;
+var bilG=null; // the game in progress on this device
+try{bilMe=+(localStorage.getItem("bilMe")??-1)}catch(e){}
+function cleanBil(d){d=d&&typeof d==="object"?d:{};const P=Array.isArray(d.players)?d.players.slice(0,50).map(p=>({name:String(p?.name||"").trim().slice(0,24),pw:/^[0-9a-f]{64}$/.test(p?.pw||"")?p.pw:""})).filter(p=>p.name):[];
+ return{live:d.live===true,time:[5,8,10,15].includes(+d.time)?+d.time:5,players:P}}
+function cleanBilRun(d){d=d&&typeof d==="object"?d:{};const st=["playing","won","lost","walked","timeout","left"].includes(d.status)?d.status:"lost";
+ return{status:st,q:Math.max(0,Math.min(15,+d.q|0)),gp:Math.max(0,Math.min(1e9,+d.gp||0)),at:+d.at||0,end:+d.end||0,log:Array.isArray(d.log)?d.log.slice(0,15).map(l=>({q:String(l?.q||"").slice(0,200),a:String(l?.a||"").slice(0,80),ok:!!l?.ok})):[]}}
+async function hashBPw(p){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dragonkins-bil:"+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function bUnlocked(i){const pw=bil.players[i]?.pw;if(!pw)return false;try{return localStorage.getItem("bilUnlock"+i)===pw}catch(e){return false}}
+const bilCol=i=>BIL_COLORS[i%BIL_COLORS.length];
+
+/* question bank: built from OSRS Wiki tables (pets, prayers, spells, quests, fairy rings, runes, bosses, Slayer masters) */
+const BQ={"pets":[["Abyssal orphan","Abyssal Sire"],["Aggy","Mad Angel"],["Baby Mole","Giant Mole"],["Baron","Duke Sucellus"],["Beef","Brutus"],["Bran","Royal Titans"],["Butch","Vardorvis"],["Callisto cub","Callisto and Artio"],["Dom","Doom of Mokhaiotl"],["Gull","Shellbane Gryphon"],["Hellpuppy","Cerberus"],["Huberte","The Hueycoatl"],["Ikkle Hydra","Alchemical Hydra"],["Jal-Nib-Rek","The Inferno"],["Kalphite Princess","Kalphite Queen"],["Lil' Zik","Theatre of Blood"],["Lil'viathan","The Leviathan"],["Little Nightmare","The Nightmare"],["Maggot marquess","Maggot King"],["Moxi","Amoxliatl"],["Muphin","Phantom Muspah"],["Nexling","Nex"],["Nid","Araxxor"],["Noon","Grotesque Guardians"],["Olmlet","Chambers of Xeric"],["Orion","The Fractured Archive"],["Pet chaos elemental","Chaos Elemental"],["Pet Dagannoth Prime","Dagannoth Prime"],["Pet Dagannoth Rex","Dagannoth Rex"],["Pet Dagannoth Supreme","Dagannoth Supreme"],["Pet dark core","Corporeal Beast"],["Pet General Graardor","General Graardor"],["Pet K'ril Tsutsaroth","K'ril Tsutsaroth"],["Pet Kraken","Kraken"],["Pet Kree'arra","Kree'arra"],["Pet Smoke Devil","Thermonuclear smoke devil"],["Pet Snakeling","Zulrah"],["Pet Zilyana","Commander Zilyana"],["Phoenix","Wintertodt"],["Prince Black Dragon","King Black Dragon"],["Scorpia's offspring","Scorpia"],["Scurry","Scurrius"],["Skotos","Skotizo"],["Smol Heredit","Sol Heredit"],["Smolcano","Zalcano"],["Sraracha","Sarachnis"],["Tiny tempor","Tempoross"],["Tumeken's guardian","Tombs of Amascut"],["TzRek-Jad","TzHaar Fight Cave"],["Venenatis spiderling","Venenatis and Spindel"],["Vet'ion Jr.","Vet'ion and Calvar'ion"],["Vorki","Vorkath"],["Wisp","The Whisperer"],["Yami","Yama"],["Youngllef","The Gauntlet"],["Baby chinchompa","Hunter"],["Beaver","Woodcutting"],["Giant Squirrel","Agility"],["Heron","Fishing"],["Rift guardian","Runecraft"],["Rock golem","Mining"],["Rocky","Thieving"],["Soup","Sailing"],["Tangleroot","Farming"],["Abyssal protector","Guardians of the Rift"],["Bloodhound","Master clue scrolls"],["Chompy chick","Hunting chompy birds"],["Herbi","Hunting herbiboars"],["Lil' Creator","Soul Wars"],["Pet Penance Queen","Barbarian Assault"],["Quetzin","Hunters' Rumours"]],"prayers":[["Thick Skin",1],["Burst of Strength",4],["Clarity of Thought",7],["Sharp Eye",8],["Mystic Will",9],["Rock Skin",10],["Superhuman Strength",13],["Improved Reflexes",16],["Rapid Restore",19],["Rapid Heal",22],["Protect Item",25],["Hawk Eye",26],["Mystic Lore",27],["Steel Skin",28],["Ultimate Strength",31],["Incredible Reflexes",34],["Protect from Magic",37],["Protect from Missiles",40],["Protect from Melee",43],["Eagle Eye",44],["Mystic Might",45],["Retribution",46],["Redemption",49],["Smite",52],["Preserve",55],["Chivalry",60],["Deadeye",62],["Mystic Vigour",63],["Piety",70],["Rigour",74],["Augury",77]],"spells":[["Wind Strike",1],["Water Strike",5],["Earth Strike",9],["Fire Strike",13],["Wind Bolt",17],["Water Bolt",23],["Earth Bolt",29],["Fire Bolt",35],["Crumble Undead",39],["Wind Blast",41],["Water Blast",47],["Magic Dart",50],["Earth Blast",53],["Fire Blast",59],["Wind Wave",62],["Water Wave",65],["Earth Wave",70],["Fire Wave",75],["Wind Surge",81],["Water Surge",85],["Earth Surge",90],["Fire Surge",95],["Confuse",3],["Weaken",11],["Curse",19],["Bind",20],["Snare",50],["Vulnerability",66],["Enfeeble",73],["Entangle",79],["Stun",80],["Tele Block",85],["Varrock Teleport",25],["Lumbridge Teleport",31],["Falador Teleport",37],["Teleport to House",40],["Camelot Teleport",45],["Kourend Castle Teleport",48],["Ardougne Teleport",51],["Civitas illa Fortis Teleport",54],["Watchtower Teleport",58],["Trollheim Teleport",61],["Ape Atoll Teleport",64],["Teleother Lumbridge",74],["Teleother Falador",82],["Teleother Camelot",90],["Bones to Bananas",15],["Low Level Alchemy",21],["Superheat Item",43],["High Level Alchemy",55],["Bones to Peaches",60],["Lvl-1 Enchant",7],["Lvl-2 Enchant",27],["Lvl-3 Enchant",49],["Lvl-4 Enchant",57],["Lvl-5 Enchant",68],["Lvl-6 Enchant",87],["Lvl-7 Enchant",93],["Charge Water Orb",56],["Charge Earth Orb",60],["Charge Fire Orb",63],["Charge Air Orb",66],["Telekinetic Grab",33],["Charge",80]],"quests":[["Below Ice Mountain","Novice",1,2021],["X Marks the Spot","Novice",1,2019],["The Corsair Curse","Intermediate",2,2017],["Misthalin Mystery","Novice",1,2017],["Rune Mysteries","Novice",1,2004],["Dragon Slayer I","Experienced",2,2001],["Pirate's Treasure","Novice",2,2001],["Goblin Diplomacy","Novice",5,2001],["The Knight's Sword","Intermediate",1,2001],["Witch's Potion","Novice",1,2001],["Black Knights' Fortress","Intermediate",3,2001],["Doric's Quest","Novice",1,2001],["Prince Ali Rescue","Novice",3,2001],["Imp Catcher","Novice",1,2001],["Vampyre Slayer","Intermediate",3,2001],["Ernest the Chicken","Novice",4,2001],["The Restless Ghost","Novice",1,2001],["Sheep Shearer","Novice",1,2001],["Shield of Arrav","Novice",1,2001],["Demon Slayer","Novice",3,2001],["Romeo & Juliet","Novice",5,2001],["Cook's Assistant","Novice",1,2001],["Druidic Ritual","Novice",4,2002],["Lost City","Intermediate",3,2002],["Witch's House","Intermediate",4,2002],["Merlin's Crystal","Intermediate",6,2002],["Heroes' Quest","Experienced",1,2002],["Scorpion Catcher","Intermediate",1,2002],["Family Crest","Experienced",1,2002],["Fishing Contest","Novice",1,2002],["Tribal Totem","Intermediate",1,2002],["Monk's Friend","Novice",1,2002],["Temple of Ikov","Intermediate",1,2002],["Clock Tower","Novice",1,2002],["Holy Grail","Intermediate",2,2002],["Tree Gnome Village","Intermediate",2,2002],["Fight Arena","Intermediate",2,2002],["Hazeel Cult","Novice",1,2002],["Sheep Herder","Novice",4,2002],["Plague City","Novice",1,2002],["Sea Slug","Intermediate",1,2002],["Waterfall Quest","Intermediate",1,2002],["Jungle Potion","Novice",1,2002],["The Grand Tree","Intermediate",5,2002],["Underground Pass","Experienced",5,2003],["Observatory Quest","Intermediate",2,2003],["The Tourist Trap","Intermediate",2,2003],["Watchtower","Intermediate",4,2003],["Dwarf Cannon","Novice",1,2003],["Murder Mystery","Novice",3,2003],["The Dig Site","Intermediate",2,2003],["Gertrude's Cat","Novice",1,2003],["Legends' Quest","Master",4,2003],["Death Plateau","Novice",1,2004],["Eadgar's Ruse","Intermediate",1,2004],["Big Chompy Bird Hunting","Intermediate",2,2004],["Elemental Workshop I","Novice",1,2004],["Nature Spirit","Intermediate",2,2004],["Priest in Peril","Novice",1,2004],["Regicide","Experienced",3,2004],["Tai Bwo Wannai Trio","Intermediate",2,2004],["Troll Stronghold","Intermediate",1,2004],["Shades of Mort'ton","Intermediate",3,2004],["The Fremennik Trials","Intermediate",3,2004],["Horror from the Deep","Intermediate",2,2004],["Throne of Miscellania","Experienced",1,2004],["Monkey Madness I","Master",3,2004],["Haunted Mine","Experienced",2,2004],["Troll Romance","Intermediate",2,2005],["In Search of the Myreque","Intermediate",2,2005],["Creature of Fenkenstrain","Intermediate",2,2005],["Roving Elves","Experienced",1,2005],["Ghosts Ahoy","Intermediate",2,2005],["One Small Favour","Experienced",2,2005],["Mountain Daughter","Intermediate",2,2005],["The Feud","Intermediate",1,2005],["The Golem","Intermediate",1,2005],["Desert Treasure I","Master",3,2005],["Icthlarin's Little Helper","Intermediate",2,2005],["Tears of Guthix","Intermediate",1,2005],["The Lost Tribe","Intermediate",1,2005],["The Giant Dwarf","Intermediate",2,2005],["Recruitment Drive","Novice",1,2005],["Mourning's End Part I","Master",2,2005],["Garden of Tranquillity","Intermediate",2,2005],["A Tail of Two Cats","Intermediate",2,2005],["Mourning's End Part II","Master",2,2005],["Rum Deal","Experienced",2,2005],["Making History","Intermediate",3,2005],["Ratcatchers","Intermediate",2,2005],["Spirits of the Elid","Intermediate",2,2005],["Devious Minds","Experienced",1,2005],["The Hand in the Sand","Intermediate",1,2006],["Enakhra's Lament","Experienced",2,2006],["Cabin Fever","Experienced",2,2006],["Fairytale I - Growing Pains","Intermediate",2,2006],["Recipe for Disaster","Special",10,2006],["In Aid of the Myreque","Intermediate",2,2006],["A Soul's Bane","Intermediate",1,2006],["Swan Song","Master",2,2006],["Royal Trouble","Experienced",1,2006],["Death to the Dorgeshuun","Intermediate",1,2006],["Lunar Diplomacy","Experienced",2,2006],["Darkness of Hallowvale","Experienced",2,2006],["Eagles' Peak","Novice",2,2006],["Animal Magnetism","Intermediate",1,2006],["Cold War","Intermediate",1,2007],["The Great Brain Robbery","Experienced",2,2007],["Dream Mentor","Master",2,2007],["Grim Tales","Master",1,2007],["King's Ransom","Experienced",1,2007],["Shilo Village","Intermediate",2,2003],["Biohazard","Novice",3,2002],["Land of the Goblins","Experienced",2,2022],["While Guthix Sleeps","Grandmaster",5,2024],["Monkey Madness II","Grandmaster",4,2016],["Client of Kourend","Novice",1,2017],["Bone Voyage","Intermediate",1,2017],["Dragon Slayer II","Grandmaster",5,2018],["A Taste of Hope","Experienced",1,2018],["Song of the Elves","Grandmaster",4,2019],["The Fremennik Exiles","Master",2,2019],["The Curse of Arrav","Master",2,2024],["Defender of Varrock","Experienced",2,2024],["Sins of the Father","Master",2,2020],["A Kingdom Divided","Experienced",2,2021],["Daddy's Home","Novice",1,2020],["A Porcine of Interest","Novice",1,2020],["Getting Ahead","Intermediate",1,2020],["A Night at the Theatre","Master",2,2021],["Beneath Cursed Sands","Master",2,2022],["Temple of the Eye","Intermediate",1,2022],["Sleeping Giants","Intermediate",1,2022],["Desert Treasure II - The Fallen Empire","Grandmaster",5,2023],["Secrets of the North","Master",2,2023],["Children of the Sun","Novice",1,2024],["Perilous Moons","Master",2,2024],["Twilight's Promise","Intermediate",1,2024],["At First Light","Intermediate",1,2024],["The Heart of Darkness","Experienced",2,2024],["Death on the Isle","Intermediate",2,2024],["Ethically Acquired Antiquities","Novice",1,2024],["The Blood Moon Rises","Grandmaster",4,2026],["The Final Dawn","Master",3,2025],["Pandemonium","Novice",1,2025],["Current Affairs","Novice",1,2025],["Scrambled!","Intermediate",1,2025],["The Ides of Milk","Novice",1,2026]],"fairy":[["AIQ","Mudskipper Point (Asgarnia)"],["AIR","Island south-east of Ardougne"],["AIS","Auburn Valley (Varlamore)"],["AJP","Avium Savannah (Varlamore)"],["AJQ","Cave south of Dorgesh-Kaan"],["AJR","Slayer cave south-east of Rellekka"],["AJS","Penguins near Miscellania"],["AKP","Necropolis (Kharidian Desert)"],["AKQ","Piscatoris Hunter area"],["AKR","Hosidius Vinery"],["AKS","Feldip Hunter area"],["ALP","Lighthouse"],["ALQ","Haunted Woods east of Canifis"],["ALR","Abyssal Area"],["ALS","McGrubor's Wood"],["BIP","Island south-west of Mort Myre"],["BIQ","Near the Kalphite Hive"],["BIS","Ardougne Zoo unicorns"],["BJP","Isle of Souls"],["BJR","Realm of the Fisher King"],["BJS","Near Zul-Andra"],["BKP","Chompy marsh south of Castle Wars"],["BKQ","Enchanted Valley"],["BKR","Mort Myre Swamp"],["BKS","Zanaris"],["BLP","TzHaar area"],["BLR","Legends' Guild"],["BLS","South of Mount Quidamortem"],["CIP","Miscellania"],["CIQ","North-west of Yanille"],["CIR","South of Mount Karuulm"],["CIS","Arceuus Library"],["CKP","Cosmic entity's plane"],["CKQ","Aldarin (Varlamore)"],["CKR","South of Tai Bwo Wannai"],["CKS","Canifis"],["CLP","Draynor island"],["CLR","Ape Atoll"],["CLS","Yanille chain islands"],["DIP","Abyssal Nexus"],["DIR","Gorak's Plane"],["DIS","Wizards' Tower"],["DJP","Tower of Life"],["DJR","Chasm of Fire"],["DKP","Karamja gnome glider"],["DKR","Edgeville"],["DKS","Polar Hunter area"],["DLQ","North of Nardah"],["DLR","Poison Waste south of Isafdar"],["DLS","Myreque hideout under The Hollows"]],"runes":[["Air",1],["Mind",2],["Water",5],["Mist",6],["Earth",9],["Dust",10],["Mud",13],["Fire",14],["Smoke",15],["Steam",19],["Body",20],["Lava",23],["Cosmic",27],["Chaos",35],["Astral",40],["Nature",44],["Law",54],["Death",65],["Blood",77],["Soul",90],["Wrath",95]],"bosses":[["Ahrim the Blighted",98,"Barrows"],["Dharok the Wretched",115,"Barrows"],["Scurrius",200,"Varrock Sewers"],["Giant Mole",230,"Falador Park"],["Deranged Archaeologist",276,"Tar Swamp on Fossil Island"],["Dagannoth Rex",303,"Waterbirth Island Dungeon"],["Sarachnis",318,"Forthos Dungeon"],["Blood Moon",329,"Neypotzli"],["Kalphite Queen",333,"Kalphite Lair"],["Kree'arra",580,"God Wars Dungeon"],["Commander Zilyana",596,"God Wars Dungeon"],["General Graardor",624,"God Wars Dungeon"],["K'ril Tsutsaroth",650,"God Wars Dungeon"],["The Hueycoatl",642,"Darkfrost"],["Corporeal Beast",785,"Corporeal Beast Lair"],["Nex",1001,"God Wars Dungeon"],["Chaos Fanatic",202,"West of the Lava Maze"],["Crazy archaeologist",204,"Dareeyak ruins"],["Scorpia",225,"Scorpion Pit"],["King Black Dragon",276,"King Black Dragon Lair"],["Chaos Elemental",305,"West of the Rogues' Castle"],["Calvar'ion",264,"Skeletal Tomb"],["Spindel",302,"Web Chasm"],["Artio",320,"Hunter's End"],["Obor",106,"Edgeville Dungeon"],["Bryophyta",128,"Varrock Sewers"],["Amoxliatl",263,"Ruins of Tapoyauik"],["Royal Titans",350,"Asgarnian Ice Dungeon"],["Doom of Mokhaiotl",558,"Ruins of Mokhaiotl"],["Mad Angel",588,"Ardeaglais"],["Zulrah",725,"Zul-Andra"],["Vorkath",732,"Ungael"],["Phantom Muspah",741,"Ghorrock Dungeon"],["Maggot King",741,"Vampyrium"],["The Nightmare",814,"Sisterhood Sanctuary"],["Yama",1238,"Chasm of Fire"],["Duke Sucellus",758,"Ghorrock Dungeon"],["The Leviathan",798,"The Scar"],["The Whisperer",791,"Lassar Undercity"],["Vardorvis",784,"The Stranglewood"],["The Mimic",186,"Watson's house in Hosidius"],["Hespori",284,"The Farming Guild"],["Skotizo",321,"The Catacombs of Kourend"],["Shellbane gryphon",235,"The Great Conch"],["Grotesque Guardians",248,"Slayer Tower roof"],["Abyssal Sire",350,"Abyssal Nexus"],["Kraken",291,"Kraken Cove"],["Cerberus",318,"Cerberus' Lair"],["Araxxor",890,"Morytania Spider Cave"],["Thermonuclear smoke devil",301,"Smoke Devil Dungeon"],["Alchemical Hydra",426,"Karuulm Slayer Dungeon"],["Crystalline Hunllef",674,"The Gauntlet"],["Corrupted Hunllef",894,"The Corrupted Gauntlet"],["TzTok-Jad",702,"TzHaar Fight Caves"],["TzKal-Zuk",1400,"The Inferno"],["Sol Heredit",1563,"Fortis Colosseum"]],"masters":[["Mazchna",20],["Vannaka",40],["Chaeldar",70],["Konar",75],["Nieve",85],["Duradel",100]]};
+const bRnd=n=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}};
+const bPick=a=>a[bRnd(a.length)];
+const bShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=bRnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function bDistinct(correct,pool,n=3,near){let c=[...new Set(pool.filter(x=>x!==correct))];if(near!=null)c.sort((a,b)=>Math.abs(a-near)-Math.abs(b-near)),c=c.slice(0,Math.max(n+3,6));return bShuf(c).slice(0,n)}
+function bMk(q,correct,wrong){const opts=bShuf([correct,...wrong]);return{q,opts:opts.map(String),a:opts.indexOf(correct)}}
+const EASY_PET=new Set(["Prince Black Dragon","Pet Snakeling","Vorki","Olmlet","TzRek-Jad","Phoenix","Rocky","Beaver","Heron","Rock golem","Kalphite Princess","Baby Mole","Hellpuppy","Pet dark core","Pet General Graardor","Pet Zilyana","Pet Kree'arra","Pet K'ril Tsutsaroth","Tiny tempor","Pet Kraken","Giant Squirrel","Tangleroot","Rift guardian","Baby chinchompa","Scurry"]);
+const EASY_PRAY=new Set(["Protect from Melee","Protect from Magic","Protect from Missiles","Piety","Protect Item","Smite","Rigour","Augury","Thick Skin","Rapid Heal"]);
+const EASY_SPELL=new Set(["High Level Alchemy","Low Level Alchemy","Varrock Teleport","Camelot Teleport","Falador Teleport","Lumbridge Teleport","Wind Strike","Teleport to House","Fire Surge","Tele Block","Superheat Item"]);
+const EASY_RUNE=new Set(["Air","Water","Earth","Fire","Nature","Law","Death","Blood","Cosmic","Chaos","Mind","Body"]);
+const BIL_GEN={
+ petSrc:t=>{const pool=BQ.pets.filter(p=>t===1?EASY_PET.has(p[0]):!EASY_PET.has(p[0]));const p=bPick(pool.length?pool:BQ.pets);return bMk(`Where does the pet “${p[0]}” come from?`,p[1],bDistinct(p[1],BQ.pets.map(x=>x[1])))},
+ petName:t=>{const pool=BQ.pets.filter(p=>t===2?EASY_PET.has(p[0]):!EASY_PET.has(p[0]));const p=bPick(pool.length?pool:BQ.pets);return bMk(`What is the pet from ${p[1]} called?`,p[0],bDistinct(p[0],BQ.pets.map(x=>x[0])))},
+ pray:t=>{const pool=BQ.prayers.filter(p=>t===1?EASY_PRAY.has(p[0]):!EASY_PRAY.has(p[0]));const p=bPick(pool);return bMk(`What Prayer level unlocks ${p[0]}?`,p[1],bDistinct(p[1],BQ.prayers.map(x=>x[1]),3,p[1]))},
+ spell:t=>{const pool=BQ.spells.filter(p=>t===1?EASY_SPELL.has(p[0]):t===2?!EASY_SPELL.has(p[0])&&!/Enchant|Orb/.test(p[0]):/Enchant|Orb|Teleother|Surge|Wave/.test(p[0]));const p=bPick(pool);return bMk(`What Magic level do you need to cast ${p[0]}?`,p[1],bDistinct(p[1],BQ.spells.map(x=>x[1]),3,p[1]))},
+ rune:t=>{const pool=BQ.runes.filter(r=>t===1?EASY_RUNE.has(r[0]):!EASY_RUNE.has(r[0]));const r=bPick(pool);return bMk(`What Runecraft level do you need to craft ${r[0].toLowerCase()} runes?`,r[1],bDistinct(r[1],BQ.runes.map(x=>x[1]),3,r[1]))},
+ qp:t=>{const q=bPick(BQ.quests.filter(x=>x[1]!=="Special"));return bMk(`How many quest points does ${q[0]} give?`,q[2],bDistinct(q[2],[1,2,3,4,5,6]))},
+ qdiff:t=>{const q=bPick(BQ.quests.filter(x=>x[1]!=="Special"));return bMk(`What is the official difficulty of the quest ${q[0]}?`,q[1],bDistinct(q[1],["Novice","Intermediate","Experienced","Master","Grandmaster"]))},
+ qyear:t=>{const q=bPick(BQ.quests.filter(x=>x[3]>=2001));return bMk(`In which year was the quest ${q[0]} first released?`,q[3],bDistinct(q[3],BQ.quests.map(x=>x[3]),3,q[3]))},
+ fcode:t=>{const f=bPick(BQ.fairy);return bMk(`Which fairy ring code takes you to ${f[1]}?`,f[0],bDistinct(f[0],BQ.fairy.map(x=>x[0])))},
+ floc:t=>{const f=bPick(BQ.fairy);return bMk(`Where does fairy ring code ${f[0]} take you?`,f[1],bDistinct(f[1],BQ.fairy.map(x=>x[1])))},
+ bloc:t=>{const b=bPick(BQ.bosses);return bMk(`Where do you fight ${b[0]}?`,b[2],bDistinct(b[2],BQ.bosses.map(x=>x[2])))},
+ blvl:t=>{const b=bPick(BQ.bosses);return bMk(`What is the combat level of ${b[0]}?`,b[1],bDistinct(b[1],BQ.bosses.map(x=>x[1]),3,b[1]))},
+ master:t=>{const m=bPick(BQ.masters);return bMk(`What combat level do you need to get Slayer tasks from ${m[0]}?`,m[1],bDistinct(m[1],BQ.masters.map(x=>x[1]).concat([3,50,60,90])))},
+};
+const BIL_TIERS={1:["petSrc","pray","spell","rune","qdiff","bloc"],2:["petSrc","petName","pray","spell","rune","qp","qdiff","bloc","master"],3:["petName","spell","rune","qp","qyear","fcode","floc","blvl","bloc"]};
+function bilQuestion(n,used){const t=n<5?1:n<10?2:3;for(let k=0;k<40;k++){const g=bPick(BIL_TIERS[t]);const q=BIL_GEN[g](t);if(q&&!used.has(q.q)&&new Set(q.opts).size===4){used.add(q.q);return q}}return BIL_GEN.bloc(t)}
+
+/* rendering */
+function renderBil(){if(!$("bStage"))return;const P=bil.players,on=bil.live;
+ $("bTimeTxt").textContent=bil.time;
+ $("bLadder").innerHTML=BIL_LADDER.map((g,i)=>{const cur=bilG&&!bilG.over?bilG.n:-1,done=bilG&&i<bilG.n;return`<li class="${BIL_SAFE.includes(i)?"safe":""}${done?" done":""}${i===cur?" now":""}"><span>${i+1}</span><span>${bilGp(g)}</span></li>`}).join("");
+ if(bilMe>=P.length)bilMe=-1;
+ $("bPlayers").innerHTML=P.length?P.map((p,i)=>{const r=bilRuns[i];return`<button class="chip" style="--c:${bilCol(i)}" data-bp="${i}" aria-pressed="${i===bilMe}"><i class="helm" style="--c:${bilCol(i)}"></i>${esc(p.name)}${r&&r.status!=="playing"?` <small style="opacity:.7">· ${bilGp(r.gp)}</small>`:""}${p.pw&&!bUnlocked(i)?`<svg aria-label="locked" style="width:14px;height:14px"><use href="#i-lock"/></svg>`:""}</button>`}).join(""):`<span style="color:#a9a0d0">${isAdmin?"Add players with Edit players below.":"No players yet. An admin will add them."}</span>`;
+ // leaderboard
+ const rows=P.map((p,i)=>({i,p,r:bilRuns[i]})).filter(x=>x.r);rows.sort((a,b)=>b.r.gp-a.r.gp||b.r.q-a.r.q||(a.r.end||9e15)-(b.r.end||9e15));
+ const stTxt={playing:"Playing now",won:"Won the billion!",lost:"Wrong answer",timeout:"Ran out of time",walked:"Walked away",left:"Left mid-question"};
+ $("bLb").innerHTML=rows.length?rows.map((x,k)=>`<li><span class="k">${k+1}</span><span class="nm">${esc(x.p.name)}<small>${stTxt[x.r.status]} · ${x.r.q}/15 correct</small></span><span class="gp">${bilGp(x.r.gp)}</span>${isAdmin?`<button class="btn" type="button" data-breset="${x.i}">Reset</button>`:"<span></span>"}</li>`).join(""):`<li style="grid-template-columns:1fr;color:#a9a0d0">No runs yet. Pick your name and start!</li>`;
+ $("bAdmin").hidden=!isAdmin;$("bLiveBtn").textContent=on?"End the event":"Go live";$("bTimeSel").value=String(bil.time);
+ if(!bilG||bilG.over)renderBilIntro()}
+function renderBilIntro(){const P=bil.players,i=bilMe,r=bilRuns[i];let h="";
+ if(bilG&&bilG.over){const g=bilG;const head={won:"YOU WON THE BILLION!",walked:"You walked away",lost:"Wrong answer!",timeout:"Time's up!",left:"Run ended"}[g.status];
+  h=`<div class="bres"><div style="font:700 22px 'Chakra Petch',sans-serif;color:#fff">${head}</div><div class="big">${bilGp(g.gp)}</div><div style="color:#d6d0ee">${bilGpLong(g.gp)} · ${g.n}/15 correct${g.reveal?`<br>The answer was <b style="color:#7be08f">${esc(g.reveal)}</b>`:""}</div></div>`}
+ else if(!bilLoaded)h=`<p class="bintro">Loading…</p>`;
+ else if(!bil.live)h=`<div class="bintro"><p style="font:700 20px 'Chakra Petch',sans-serif;color:#fff">The game show isn't live right now.</p><p>${isAdmin?"Press Go live in the admin panel to open it.":"Check back when an admin opens it."}</p></div>`;
+ else if(i<0||!P[i])h=`<div class="bintro"><p style="font:700 20px 'Chakra Petch',sans-serif;color:#fff">Pick your name below to take the hot seat.</p><ul><li>15 questions, getting harder as the prize grows</li><li>${bil.time} seconds per question</li><li>Safe amounts at <b style="color:#ffcf5a">1M</b> and <b style="color:#ffcf5a">32M</b></li><li>Lifelines: <b>50:50</b> and <b>+5 seconds</b>, once each</li><li>You can walk away with your winnings before answering</li></ul></div>`;
+ else if(r&&r.status!=="playing")h=`<div class="bres"><div style="color:#d6d0ee">${esc(P[i].name)}, your run is finished.</div><div class="big">${bilGp(r.gp)}</div><div style="color:#d6d0ee">${r.q}/15 correct. Ask an admin to reset your run if you get another go.</div></div>`;
+ else h=`<div class="bintro"><p style="font:700 22px 'Chakra Petch',sans-serif;color:#fff">Ready, ${esc(P[i].name)}?</p><p>You'll have ${bil.time} seconds for each question. Once you start, leaving the page ends your run.</p><div class="bctl"><button class="btn gold" type="button" id="bStart" style="font-size:18px;padding:10px 26px">Let's play!</button></div></div>`;
+ $("bStage").innerHTML=h}
+
+/* the game */
+function bilStart(){if(!bil.live||bilMe<0||!bUnlocked(bilMe))return;const r=bilRuns[bilMe];if(r&&r.status!=="playing")return;
+ bilG={n:0,used:new Set(),q:null,life:{ff:true,tt:true},over:false,status:"",gp:0,log:[],at:Date.now(),busy:false,timer:0,raf:0};
+ bilSave("playing");bilNext()}
+function bilSafe(n){let s=0;for(const k of BIL_SAFE)if(n>k)s=BIL_LADDER[k];return s}
+function bilNext(){const g=bilG;g.q=bilQuestion(g.n,g.used);g.removed=new Set();g.busy=false;g.left=bil.time*1000;g.t0=performance.now();g.extra=0;
+ const L=["A","B","C","D"];
+ $("bStage").innerHTML=`<div class="bstat"><span class="who"><i class="helm" style="--c:${bilCol(bilMe)}"></i>${esc(bil.players[bilMe].name)}</span><span class="bank">Playing for ${bilGp(BIL_LADDER[g.n])}</span></div>
+ <div class="btimer" id="bTm"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="bTmC" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="bTmN">${bil.time}</b></div>
+ <div class="bq"><div><small>Question ${g.n+1} of 15</small>${esc(g.q.q)}</div></div>
+ <div class="bans" id="bAns">${g.q.opts.map((o,k)=>`<button type="button" data-ba="${k}"><b>${L[k]}:</b> ${esc(o)}</button>`).join("")}</div>
+ <div class="blife"><button type="button" id="bFF" ${g.life.ff?"":"disabled"}>50:50</button><button type="button" id="bTT" ${g.life.tt?"":"disabled"}>+5 seconds</button><button type="button" id="bWalk">Walk away with ${bilGp(g.n?BIL_LADDER[g.n-1]:0)}</button></div>
+ <p class="bmsg" id="bMsg"></p>`;
+ renderBil();cancelAnimationFrame(g.raf);g.raf=requestAnimationFrame(bilTick);$("bAns").querySelector("button")?.focus({preventScroll:true})}
+function bilTick(now){const g=bilG;if(!g||g.over||g.busy)return;const total=(bil.time*1000)+g.extra,left=Math.max(0,total-(now-g.t0)),f=left/total;
+ const c=$("bTmC"),n=$("bTmN"),tm=$("bTm");if(c){c.style.strokeDashoffset=String(276.5*(1-f));n.textContent=Math.ceil(left/1000);tm.classList.toggle("low",left<=2000);tm.classList.toggle("mid",left>2000&&f<.6)}
+ if(left<=0){bilAnswer(-1);return}g.raf=requestAnimationFrame(bilTick)}
+function bilAnswer(k){const g=bilG;if(!g||g.over||g.busy)return;g.busy=true;cancelAnimationFrame(g.raf);
+ const btns=[...$("bAns").querySelectorAll("button")];btns.forEach(b=>b.disabled=true);["bFF","bTT","bWalk"].forEach(id=>{const b=$(id);if(b)b.disabled=true});
+ const ok=k===g.q.a;if(k>=0)btns[k].classList.add("pick");else $("bMsg").textContent="Time's up!";
+ g.log.push({q:g.q.q,a:g.q.opts[g.q.a],ok});
+ setTimeout(()=>{btns[g.q.a].classList.add("right");if(!ok&&k>=0){btns[k].classList.remove("pick");btns[k].classList.add("wrong")}
+  if(ok){g.n++;if(g.n>=15){g.gp=1e9;bilEnd("won");return}
+   $("bMsg").innerHTML=`Correct! You have <b style="color:#ffcf5a">${bilGp(BIL_LADDER[g.n-1])}</b>.`;bilSave("playing");
+   setTimeout(()=>{if(bilG===g&&!g.over)bilNext()},1500)}
+  else{g.gp=bilSafe(g.n);g.reveal=g.q.opts[g.q.a];setTimeout(()=>bilEnd(k<0?"timeout":"lost"),1600)}},k>=0?700:200)}
+function bilEnd(status){const g=bilG;g.over=true;g.status=status;if(status==="walked")g.gp=g.n?BIL_LADDER[g.n-1]:0;
+ bilSave(status);renderBil();
+ if(status==="won"){try{fxBig("BILLION","1,000,000,000 gp! Legendary!",true)}catch(x){}}
+ else if(g.gp>=32e6){try{fxBig(bilGp(g.gp),"What a run!",false)}catch(x){}}}
+async function bilSave(status){const g=bilG;if(!g||bilMe<0)return;const rec={status,q:g.n,gp:status==="playing"?(g.n?BIL_LADDER[g.n-1]:0):g.gp,at:g.at,end:status==="playing"?0:Date.now(),log:g.log.slice(-15)};
+ bilRuns[bilMe]=cleanBilRun(rec);if(!db)return;try{await db.doc("bil/p"+bilMe).set(rec)}catch(x){$("bMsg")&&($("bMsg").textContent="Your progress didn't save. Check your connection.")}}
+document.addEventListener("click",e=>{const t=e.target;
+ const pb=t.closest("[data-bp]");if(pb){if(bilG&&!bilG.over)return;const i=+pb.dataset.bp;
+  if(!bUnlocked(i)){if(!bil.players[i]?.pw){$("bPick").textContent=`${bil.players[i]?.name} doesn't have a password yet. Ask an admin to set one in Edit players.`;return}
+   bPwFor=i;$("bpwT").textContent=bil.players[i].name;$("bpwIn").value="";$("bpwErr").textContent="";$("bpwDlg").showModal();$("bpwIn").focus();return}
+  bilMe=i;try{localStorage.setItem("bilMe",i)}catch(x){}bilG=null;$("bPick").textContent="";renderBil();$("bStage").scrollIntoView({block:"start",behavior:"smooth"});return}
+ if(t.closest("#bStart")){bilStart();return}
+ const ab=t.closest("[data-ba]");if(ab&&bilG&&!bilG.over){if(bilG.removed.has(+ab.dataset.ba))return;bilAnswer(+ab.dataset.ba);return}
+ if(t.closest("#bFF")&&bilG&&bilG.life.ff&&!bilG.busy){bilG.life.ff=false;t.closest("#bFF").disabled=true;const wrong=bShuf([0,1,2,3].filter(k=>k!==bilG.q.a)).slice(0,2);wrong.forEach(k=>{bilG.removed.add(k);const b=$("bAns").querySelector(`[data-ba="${k}"]`);b.classList.add("gone");b.disabled=true});return}
+ if(t.closest("#bTT")&&bilG&&bilG.life.tt&&!bilG.busy){bilG.life.tt=false;t.closest("#bTT").disabled=true;bilG.extra+=5000;$("bMsg").textContent="+5 seconds!";return}
+ if(t.closest("#bWalk")&&bilG&&!bilG.busy){bilG.busy=true;cancelAnimationFrame(bilG.raf);bilG.reveal=bilG.q.opts[bilG.q.a];bilEnd("walked");return}
+ const rs=t.closest("[data-breset]");if(rs){if(!adminOnly())return;const i=+rs.dataset.breset;if(!confirmReset(i))return;delete bilRuns[i];renderBil();db&&db.doc("bil/p"+i).delete().catch(()=>{say("That reset didn't save.")})}});
+function confirmReset(i){return true}
+document.addEventListener("keydown",e=>{if(!bilG||bilG.over||bilG.busy||$("v-bil").hidden)return;const k="abcd".indexOf(e.key.toLowerCase());if(k>=0&&!bilG.removed.has(k)){e.preventDefault();bilAnswer(k)}});
+// leaving mid-question ends the run
+addEventListener("pagehide",()=>{if(bilG&&!bilG.over&&bilMe>=0){bilG.over=true;bilG.gp=bilSafe(bilG.n);bilSave("left")}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&bilG&&!bilG.over&&!bilG.busy){bilG.busy=true;cancelAnimationFrame(bilG.raf);bilG.gp=bilSafe(bilG.n);bilG.reveal=bilG.q.opts[bilG.q.a];bilEnd("left")}});
+var bPwFor=-1;
+$("bpwCancel").addEventListener("click",()=>$("bpwDlg").close());
+$("bpwForm").addEventListener("submit",async e=>{e.preventDefault();const i=bPwFor;const h=await hashBPw($("bpwIn").value);
+ if(h!==bil.players[i]?.pw){$("bpwErr").textContent="That password isn't right.";return}
+ try{localStorage.setItem("bilUnlock"+i,h)}catch(x){}$("bpwDlg").close();bilMe=i;try{localStorage.setItem("bilMe",i)}catch(x){}bilG=null;renderBil()});
+async function saveBil(next){const prev=bil;bil=cleanBil(next);renderBil();renderLive();if(!db)return;try{await db.doc("board/bil").set(bil)}catch(x){bil=prev;renderBil();say("That change didn't save.")}}
+$("bLiveBtn").addEventListener("click",()=>{if(!adminOnly())return;saveBil({...bil,live:!bil.live})});
+$("bTimeSel").addEventListener("change",()=>{if(!adminOnly())return;saveBil({...bil,time:+$("bTimeSel").value})});
+$("bEditBtn").addEventListener("click",()=>{if(!adminOnly())return;const list=bil.players.concat(Array.from({length:Math.max(0,Math.min(50,bil.players.length+5)-bil.players.length)},()=>({name:"",pw:""})));
+ $("bpList").innerHTML=list.map((p,i)=>`<div class="prow"><span>${i+1}</span><input type="text" maxlength="24" value="${esc(p.name)}" aria-label="Player ${i+1} name" placeholder="Player name"><input type="password" maxlength="40" autocomplete="new-password" data-haspw="${p.pw?1:0}" aria-label="Player ${i+1} password" placeholder="${p.pw?"Password set (type to change)":"Set a password"}"></div>`).join("");
+ $("bpErr").textContent="";$("bpDlg").showModal()});
+$("bpMore").addEventListener("click",()=>{const n=$("bpList").children.length;if(n>=50){$("bpErr").textContent="50 players is the limit.";return}
+ const add=Math.min(5,50-n);for(let k=0;k<add;k++)$("bpList").insertAdjacentHTML("beforeend",`<div class="prow"><span>${n+k+1}</span><input type="text" maxlength="24" placeholder="Player name" aria-label="Player ${n+k+1} name"><input type="password" maxlength="40" autocomplete="new-password" data-haspw="0" placeholder="Set a password" aria-label="Player ${n+k+1} password"></div>`)});
+$("bpCancel").addEventListener("click",()=>$("bpDlg").close());
+$("bpForm").addEventListener("submit",async e=>{e.preventDefault();const rows=[...$("bpList").querySelectorAll(".prow")],old=bil.players,players=[];
+ for(let k=0;k<rows.length;k++){const [n,pw]=rows[k].querySelectorAll("input");const name=n.value.trim();if(!name)continue;
+  let h=old[k]&&old[k].name?old[k].pw:"";if(pw.value)h=await hashBPw(pw.value);players.push({name,pw:h})}
+ if(players.length>50){$("bpErr").textContent="50 players is the limit.";return}
+ $("bpDlg").close();saveBil({...bil,players})});
+
 /* ---------- Clan memories ---------- */
 var mems=[],memI=0,memT=null,memHover=false;
 const MEM_BUILTIN=[{src:"memories/m01.jpg",cap:"Corporeal Beast mass trip"},{src:"memories/m02.jpg",cap:"Clan group trip, May 2025"},{src:"memories/m03.jpg",cap:"Out in the ice with the crew"},{src:"memories/m04.jpg",cap:"Corp cave crew, June 2025"},{src:"memories/m05.jpg",cap:"Clan outing in the snow"},{src:"memories/m06.jpg",cap:"Big clan meetup"},{src:"memories/m07.jpg",cap:"Gathering at the notice board"},{src:"memories/m08.jpg",cap:"Hanging out with Weety"},{src:"memories/m09.jpg",cap:"Saurfang and friends"},{src:"memories/m10.jpg",cap:"Another Corp mass"},{src:"memories/m11.jpg",cap:"Corp with Nella Love and the team"},{src:"memories/m12.jpg",cap:"Clan trip in the caves"},{src:"memories/m13.jpg",cap:"Cave adventures"},{src:"memories/m14.jpg",cap:"BB Divine's Armadyl crossbow drop"}];
@@ -1684,7 +1921,7 @@ function renderHome(){
  $("sDrops").textContent=[...info.entries()].filter(([k,v])=>v.drop&&marks.has(k)).length;
  $("top3").innerHTML=rows.slice(0,3).map((r,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${color(r.t.color)}${symV(r.t)}"${symA(r.t)}></i><span class="nm">${esc(r.t.name)}</span><span class="pt">${fmt(r.pts)}</span></li>`).join("");
 }
-const VIEWS={home:"Dragonkins OSRS",calendar:"Calendar · Dragonkins OSRS",members:"Members · Dragonkins OSRS",ranks:"Rank tracker · Dragonkins OSRS",race:"Tile Race · Events · Dragonkins OSRS",says:"Nella Says · Events · Dragonkins OSRS",support:"Support the clan · Dragonkins OSRS",events:"Events · Dragonkins OSRS",bingo:"Bingo · Events · Dragonkins OSRS",leaderboards:"Clan hiscores · Dragonkins OSRS",discord:"Discord · Dragonkins OSRS"};
+const VIEWS={home:"Dragonkins OSRS",calendar:"Calendar · Dragonkins OSRS",members:"Members · Dragonkins OSRS",ranks:"Rank tracker · Dragonkins OSRS",race:"Tile Race · Events · Dragonkins OSRS",says:"Nella Says · Events · Dragonkins OSRS",bil:"Who Wants to Be a Billionaire · Events · Dragonkins OSRS",support:"Support the clan · Dragonkins OSRS",events:"Events · Dragonkins OSRS",bingo:"Bingo · Events · Dragonkins OSRS",leaderboards:"Clan hiscores · Dragonkins OSRS",discord:"Discord · Dragonkins OSRS"};
 const SKILLS=["Attack","Strength","Defence","Ranged","Prayer","Magic","Runecraft","Construction","Hitpoints","Agility","Herblore","Thieving","Crafting","Fletching","Slayer","Hunter","Mining","Smithing","Fishing","Cooking","Firemaking","Woodcutting","Farming","Sailing"];
 const skIcon=t=>SKILLS.includes(t)?`<img class="sk" src="skills/${t.toLowerCase()}.png" alt="">`:"";
 let wk={botw:cleanWk(null,true),sotw:cleanWk(null,false)};
@@ -2265,7 +2502,7 @@ function mProfile(name){const r=mState.rows.find(x=>x.n===name);if(!r)return;con
  $("mDlg").showModal()}
 function route(){
  let v=location.hash.slice(1);if(!VIEWS[v])v="home";
- const tabOf=k=>k==="bingo"||k==="race"||k==="says"?"events":k;
+ const tabOf=k=>k==="bingo"||k==="race"||k==="says"||k==="bil"?"events":k;
  for(const k in VIEWS)$("v-"+k).hidden=k!==v;
  for(const k of ["home","events","calendar","leaderboards","discord","support","ranks","members"]){const t=$("tab"+k[0].toUpperCase()+k.slice(1));if(k===tabOf(v))t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")}
  document.title=VIEWS[v];window.scrollTo(0,0);
@@ -2299,7 +2536,7 @@ function render(){
  if(team>=cfg.teams.length||(team>=0&&!unlocked(team)))team=-1;
  $("event").textContent=cfg.event||"";
  renderTeams();renderBoard();renderBoardLb();
- renderFeed();renderHome();renderDiscord();renderChat();renderWeeks();renderRace();renderSays();renderHiscores();renderStaff();renderEvents();renderLive();renderAbout();renderMems();
+ renderFeed();renderHome();renderDiscord();renderChat();renderWeeks();renderRace();renderSays();renderHiscores();renderStaff();renderEvents();renderLive();renderAbout();renderMems();renderBil();
  $("hint").textContent=!isLive()&&!editing?"This event has ended. The board shows the final results.":editing?"Editing: click a tile to change its name, icon and drops.":(team<0?"Pick your team to start stamping. Locked teams ask for a password.":`Stamping as ${cfg.teams[team].name}. Click a tile to mark it done.${isAdmin?" Click again to undo.":" Only admins can remove a stamp."}`);
 }
 
@@ -2639,7 +2876,7 @@ route();render();
 (async()=>{
  const timer=setTimeout(()=>{if(!live)$("status").textContent="The shared board can't be reached yet. You can still practise here."},10000);
  const checkAdmin=async()=>{try{const u=window.claude&&await window.claude.use("user");isAdmin=!!(u&&await u.canEdit())}catch(e){isAdmin=false}
-  renderAuth();$("tools").hidden=!isAdmin;$("adminNote").hidden=isAdmin;$("dcAdmin").hidden=!isAdmin;if(isAdmin)$("dcIn").value=cfg.discord||"";renderWeeks();renderStaff();renderEvents();renderLive();renderAbout();renderMems();renderHiscores();renderRace();renderSays();renderWom();renderRanks();renderChat();if(isAdmin){womKey="";womLoad()}if(!isAdmin&&editing){editing=false;render()}};
+  renderAuth();$("tools").hidden=!isAdmin;$("adminNote").hidden=isAdmin;$("dcAdmin").hidden=!isAdmin;if(isAdmin)$("dcIn").value=cfg.discord||"";renderWeeks();renderStaff();renderEvents();renderLive();renderAbout();renderMems();renderBil();renderHiscores();renderRace();renderSays();renderWom();renderRanks();renderChat();if(isAdmin){womKey="";womLoad()}if(!isAdmin&&editing){editing=false;render()}};
  checkAdmin();addEventListener("dk-auth",checkAdmin);
  try{db=window.claude&&await window.claude.use("db")}catch(e){db=null}
  if(!db){clearTimeout(timer);$("status").innerHTML="<b>Practice mode</b> · stamps aren't shared here. Open the shared link to play with your clan.";return}
@@ -2647,6 +2884,10 @@ route();render();
  db.collection("race").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^t(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanRTeam(d.data())}rteams=n;renderRace()},()=>{});
  db.collection("teamicons").onSnapshot(s=>{const n={};for(const d of s.docs)if(/^[tpr]\d{1,2}$/.test(d.id)){const v=d.data()?.sym;if(MOTIFS.includes(v))n[d.id]=v}tsym=n;symAll()},()=>{});
  db.doc("board/ranks").onSnapshot(s=>{rkData=rkClean(s.exists?s.data():null);renderRanks()},()=>{});
+ db.doc("board/bil").onSnapshot(s=>{bil=cleanBil(s.exists?s.data():null);bilLoaded=true;renderBil();renderLive()},()=>{});
+ db.collection("bil").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^p(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanBilRun(d.data())}bilRuns=n;
+  if(bilMe>=0&&bilRuns[bilMe]?.status==="playing"&&(!bilG||bilG.over)&&bil.players[bilMe]&&bUnlocked(bilMe)){const r=bilRuns[bilMe];let sf=0;for(const k of BIL_SAFE)if(r.q>k)sf=BIL_LADDER[k];db.doc("bil/p"+bilMe).set({...r,status:"left",gp:sf,end:Date.now()}).catch(()=>{})}
+  renderBil()},()=>{});
  db.doc("board/says").onSnapshot(s=>{says=cleanSays(s.exists?s.data():null);saysLoaded=true;renderSays();renderLive()},()=>{});
  db.collection("says").onSnapshot(s=>{const n={};for(const d of s.docs){const m=/^p(\d{1,2})$/.exec(d.id);if(m)n[+m[1]]=cleanSP(d.data())}sp=n;renderSays()},()=>{});
  db.doc("board/history").onSnapshot(s=>{const d=s.exists?s.data():null;hist=cleanHist(d);histSkip=new Set(Array.isArray(d?.skip)?d.skip.map(String).filter(x=>/^wom-\d+$/.test(x)).slice(-500):[]);renderHiscores()},()=>{});
