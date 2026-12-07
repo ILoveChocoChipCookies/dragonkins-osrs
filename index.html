@@ -363,6 +363,12 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .bsvg .pick image{filter:drop-shadow(0 0 6px rgba(200,190,255,.45))}
 .bsvg .spill{mix-blend-mode:screen;animation:bspill 2.6s ease-in-out infinite}
 @keyframes bspill{0%,100%{opacity:.5}50%{opacity:1}}
+.bsvg .bkglow{mix-blend-mode:screen;transform-origin:center;animation:bkg 2.4s ease-in-out infinite}
+@keyframes bkg{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+.bsvg .bksp circle{fill:#fff6cf;filter:drop-shadow(0 0 4px #ffcf5a);opacity:0;animation:bksp 3s ease-out var(--d) infinite}
+@keyframes bksp{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-150px)}}
+.bscene.talk .hup{animation:bhtalk2 .45s ease-in-out infinite alternate}
+@keyframes bhtalk2{from{transform:translateY(0) rotate(-.6deg)}to{transform:translateY(-5px) rotate(.6deg)}}
 @media(prefers-reduced-motion:reduce){.bsvg *{animation:none!important}}
 .bstwrap{position:relative}
 .bscene .bcurt{border-radius:18px;order:2}.bscene>.bcurt{z-index:6}.bscene .bgo b{font-size:clamp(34px,5.5vw,64px)}
@@ -467,7 +473,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 <linearGradient id="podF1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d1d5a"/><stop offset="1" stop-color="#140c33"/></linearGradient>
 <linearGradient id="podF2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2872"/><stop offset="1" stop-color="#1c1146"/></linearGradient>
 <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset=".5" stop-color="#f4c542"/><stop offset="1" stop-color="#a8741a"/></linearGradient>
-<linearGradient id="spillG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7cb4ff" stop-opacity=".35"/><stop offset="1" stop-color="#7cb4ff" stop-opacity="0"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="14"/></filter><filter id="glow"><feGaussianBlur stdDeviation="4"/></filter>
+<linearGradient id="spillG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7cb4ff" stop-opacity=".35"/><stop offset="1" stop-color="#7cb4ff" stop-opacity="0"/></linearGradient><radialGradient id="bookG"><stop offset="0" stop-color="#ffd76a" stop-opacity=".7"/><stop offset=".5" stop-color="#ff9f3a" stop-opacity=".25"/><stop offset="1" stop-color="#ff9f3a" stop-opacity="0"/></radialGradient><filter id="soft"><feGaussianBlur stdDeviation="14"/></filter><filter id="glow"><feGaussianBlur stdDeviation="4"/></filter>
 </defs>
 <rect width="1600" height="900" fill="url(#bgG)"/>
 <g class="pnls"><rect x="40" y="70" width="46" height="560" rx="4" class="pnl" style="--i:0"/><rect x="100" y="70" width="46" height="560" rx="4" class="pnl" style="--i:1"/><rect x="160" y="70" width="46" height="560" rx="4" class="pnl" style="--i:2"/><rect x="220" y="70" width="46" height="560" rx="4" class="pnl" style="--i:3"/><rect x="280" y="70" width="46" height="560" rx="4" class="pnl" style="--i:4"/><rect x="1260" y="70" width="46" height="560" rx="4" class="pnl" style="--i:5"/><rect x="1320" y="70" width="46" height="560" rx="4" class="pnl" style="--i:6"/><rect x="1380" y="70" width="46" height="560" rx="4" class="pnl" style="--i:7"/><rect x="1440" y="70" width="46" height="560" rx="4" class="pnl" style="--i:8"/><rect x="1500" y="70" width="46" height="560" rx="4" class="pnl" style="--i:9"/></g>
@@ -477,13 +483,9 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 <circle cx="800" cy="400" r="306" class="ring2" />
 <g class="bulbs"><circle cx="1130.0" cy="400.0" r="9" class="bb" style="--i:0"/><circle cx="1125.9" cy="451.6" r="9" class="bb" style="--i:1"/><circle cx="1113.8" cy="502.0" r="9" class="bb" style="--i:2"/><circle cx="1094.0" cy="549.8" r="9" class="bb" style="--i:3"/><circle cx="1067.0" cy="594.0" r="9" class="bb" style="--i:4"/><circle cx="1033.3" cy="633.3" r="9" class="bb" style="--i:5"/><circle cx="994.0" cy="667.0" r="9" class="bb" style="--i:6"/><circle cx="949.8" cy="694.0" r="9" class="bb" style="--i:7"/><circle cx="902.0" cy="713.8" r="9" class="bb" style="--i:8"/><circle cx="851.6" cy="725.9" r="9" class="bb" style="--i:9"/><circle cx="800.0" cy="730.0" r="9" class="bb" style="--i:10"/><circle cx="748.4" cy="725.9" r="9" class="bb" style="--i:11"/><circle cx="698.0" cy="713.8" r="9" class="bb" style="--i:12"/><circle cx="650.2" cy="694.0" r="9" class="bb" style="--i:13"/><circle cx="606.0" cy="667.0" r="9" class="bb" style="--i:14"/><circle cx="566.7" cy="633.3" r="9" class="bb" style="--i:15"/><circle cx="533.0" cy="594.0" r="9" class="bb" style="--i:16"/><circle cx="506.0" cy="549.8" r="9" class="bb" style="--i:17"/><circle cx="486.2" cy="502.0" r="9" class="bb" style="--i:18"/><circle cx="474.1" cy="451.6" r="9" class="bb" style="--i:19"/><circle cx="470.0" cy="400.0" r="9" class="bb" style="--i:20"/><circle cx="474.1" cy="348.4" r="9" class="bb" style="--i:21"/><circle cx="486.2" cy="298.0" r="9" class="bb" style="--i:22"/><circle cx="506.0" cy="250.2" r="9" class="bb" style="--i:23"/><circle cx="533.0" cy="206.0" r="9" class="bb" style="--i:24"/><circle cx="566.7" cy="166.7" r="9" class="bb" style="--i:25"/><circle cx="606.0" cy="133.0" r="9" class="bb" style="--i:26"/><circle cx="650.2" cy="106.0" r="9" class="bb" style="--i:27"/><circle cx="698.0" cy="86.2" r="9" class="bb" style="--i:28"/><circle cx="748.4" cy="74.1" r="9" class="bb" style="--i:29"/><circle cx="800.0" cy="70.0" r="9" class="bb" style="--i:30"/><circle cx="851.6" cy="74.1" r="9" class="bb" style="--i:31"/><circle cx="902.0" cy="86.2" r="9" class="bb" style="--i:32"/><circle cx="949.8" cy="106.0" r="9" class="bb" style="--i:33"/><circle cx="994.0" cy="133.0" r="9" class="bb" style="--i:34"/><circle cx="1033.3" cy="166.7" r="9" class="bb" style="--i:35"/><circle cx="1067.0" cy="206.0" r="9" class="bb" style="--i:36"/><circle cx="1094.0" cy="250.2" r="9" class="bb" style="--i:37"/><circle cx="1113.8" cy="298.0" r="9" class="bb" style="--i:38"/><circle cx="1125.9" cy="348.4" r="9" class="bb" style="--i:39"/></g>
 <g class="beams" filter="url(#soft)"><polygon class="beam l" points="150,-40 250,-40 900,900 560,900"/><polygon class="beam r" points="1350,-40 1450,-40 1040,900 700,900"/><polygon class="beam c" points="760,-40 840,-40 1010,760 590,760"/></g>
-<g class="host"><g class="hands">
-<image class="hl" href="bil-h-handL.png" x="521.7" y="697.4" width="105.8" height="117.3"/>
-<image class="hr" href="bil-h-handR.png" x="903.5" y="722.7" width="89.7" height="121.9"/>
-</g>
-<g class="hup">
-<image href="bil-h-torso.png" x="521.7" y="352.4" width="549.7" height="409.4"/>
-<image class="hhead" image-rendering="optimizeQuality" href="bil-h-head.png" x="668.9" y="150.0" width="273.7" height="278.3"/>
+<g class="host"><g class="hup"><image href="bil-wom.png" x="349" y="107" width="901.7" height="774.7"/>
+<circle class="bkglow" cx="1035" cy="298" r="120" fill="url(#bookG)"/>
+<g class="bksp"><circle cx="978" cy="329" r="4" style="--d:0s;--x:-14px"/><circle cx="1016" cy="329" r="3" style="--d:0.5s;--x:8px"/><circle cx="1054" cy="329" r="5" style="--d:1.1s;--x:-6px"/><circle cx="1086" cy="329" r="3" style="--d:1.6s;--x:12px"/><circle cx="1117" cy="329" r="4" style="--d:2.2s;--x:-10px"/><circle cx="1035" cy="329" r="3" style="--d:2.7s;--x:4px"/><circle cx="1098" cy="329" r="4" style="--d:0.8s;--x:-4px"/></g>
 </g></g>
 <g class="pod">
 <polygon points="360,674 1240,674 1280,730 320,730" fill="url(#podTop)"/>
@@ -512,7 +514,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 </g></g><g class="dust"><circle cx="420" cy="520" r="3" class="ds" style="--d:0s;--t:7s"/><circle cx="560" cy="300" r="2.5" class="ds" style="--d:1.5s;--t:8s"/><circle cx="1100" cy="420" r="3" class="ds" style="--d:0.8s;--t:6.5s"/><circle cx="1230" cy="620" r="2.5" class="ds" style="--d:2.6s;--t:7.5s"/><circle cx="700" cy="620" r="2" class="ds" style="--d:3.4s;--t:6s"/><circle cx="980" cy="240" r="2.5" class="ds" style="--d:4.1s;--t:8s"/><circle cx="330" cy="380" r="2" class="ds" style="--d:2s;--t:7s"/><circle cx="1340" cy="300" r="3" class="ds" style="--d:5s;--t:7.2s"/><circle cx="860" cy="560" r="2" class="ds" style="--d:1.1s;--t:6.8s"/><circle cx="1480" cy="520" r="2.5" class="ds" style="--d:3.8s;--t:7s"/></g>
 </svg></div>
   <div class="bhead"><div class="blogo"><small>Who wants to be a</small><h2>BILLIONAIRE</h2></div>
-    <p>50 OSRS Wiki questions between you and <b style="color:#ffcf5a">1,000,000,000 gp</b>. You get <b id="bTimeTxt">15</b> seconds per question. A wrong answer or running out of time sends you home with your last safe amount.</p><p style="color:#c9b8ff;font-size:14px">Your host tonight: <b style="color:#fff">Nella</b>.</p></div></div>
+    <p>50 OSRS Wiki questions between you and <b style="color:#ffcf5a">1,000,000,000 gp</b>. You get <b id="bTimeTxt">15</b> seconds per question. A wrong answer or running out of time sends you home with your last safe amount.</p><p style="color:#c9b8ff;font-size:14px">Your host tonight: <b style="color:#fff">the Wise Old Man</b>.</p></div></div>
   <div class="bgrid">
     <div>
       <div class="bstwrap"><section class="bstage" id="bStage" aria-live="polite"></section><div class="bcurt" id="bCurt" aria-hidden="true"><i class="cl"></i><i class="cr"></i><div class="bgo" id="bGo"></div></div></div>
