@@ -1,0 +1,18 @@
+/* Discord page (#discord). */
+#v-discord{min-height:calc(100vh - 66px);background:linear-gradient(180deg,rgba(10,14,8,.55) 0%,rgba(10,12,8,.7) 45%,rgba(4,10,17,.92) 100%),url(../images/discord-bg.jpg) center 30%/cover no-repeat}
+.dc{max-width:760px;margin:0 auto;padding:clamp(36px,6vw,80px) 16px 60px;text-align:center}
+.dcbadge{width:96px;height:96px;margin:0 auto 18px;border-radius:24px;background:#5865f2;display:grid;place-items:center;box-shadow:0 12px 30px rgba(88,101,242,.4)}
+.dcbadge svg{width:58px;height:58px;fill:#fff}
+.dc h2{font:700 clamp(32px,4.4vw,48px)/1.1 'Pixelify Sans',monospace;color:var(--gold);margin:0}
+.dc h2{text-shadow:0 3px 0 #010f1f,0 0 18px rgba(0,0,0,.8)}
+.dc .sub{text-shadow:0 1px 4px #000;color:#d9e0e8;margin:12px auto 26px;max-width:52ch}
+.dcbtn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:12px 28px;border-radius:14px;background:#5865f2;color:#fff;font-weight:700;font-size:20px;text-decoration:none;border:2px solid #3c45c4}
+.dcbtn:hover{background:#4752e0}
+.dcnone{display:inline-block;padding:12px 20px;border-radius:12px;background:rgba(8,15,24,.9);border:2px dashed #364f6b;color:var(--mute)}
+.dclink{font-size:14px;color:var(--mute);margin:12px 0 0;overflow-wrap:anywhere}
+.perks{list-style:none;padding:0;margin:36px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:left}
+@media(max-width:700px){.perks{grid-template-columns:minmax(0,1fr)}}
+.perks li{background:rgba(15,28,42,.88);border:2px solid #1b3048;border-radius:14px;padding:16px}
+.perks b{display:block;color:#e0eaf5;font-size:18px;margin-bottom:4px}.perks span{color:#b1c4d9;font-size:15px}
+.dcadmin{margin:36px auto 0;max-width:560px;text-align:left;background:rgba(15,28,42,.9);border:2px solid #32455b;border-radius:14px;padding:16px}
+.dcadmin .r{display:flex;gap:8px;flex-wrap:wrap}.dcadmin input{flex:1 1 240px}

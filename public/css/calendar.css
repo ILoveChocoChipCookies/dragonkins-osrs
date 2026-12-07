@@ -1,0 +1,66 @@
+/* Calendar page (#calendar). */
+#v-calendar{min-height:calc(100vh - 66px);background:linear-gradient(180deg,rgba(4,12,24,.35) 0%,rgba(4,12,24,.55) 45%,rgba(3,9,18,.8) 100%),url(../images/calendar-bg3.jpg) center top/cover fixed no-repeat,#06101c}
+@supports (-webkit-touch-callout:none){#v-calendar{background-attachment:scroll}}
+.calhead h2{text-shadow:0 3px 0 #010f1f,0 0 16px rgba(0,0,0,.8)}.calhead .sub,.calkey{color:#e3ecf5!important;text-shadow:0 1px 4px #000}
+.cals{max-width:1320px;margin:0 auto;padding:clamp(28px,4vw,56px) 16px 60px}
+.calhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.calhead h2{font:700 clamp(32px,4.4vw,48px)/1.1 'Pixelify Sans',monospace;color:var(--gold);margin:0}
+.calhead .sub{color:#b1c4d9;margin:8px 0 0}
+.calnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.calnav b{font:700 30px/1 'Chakra Petch',system-ui,sans-serif;color:var(--gold2);min-width:3.2ch;text-align:center}
+.calnav .btn{min-width:44px}
+.calkey{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 18px;padding:0;list-style:none;font-size:14px;color:#b1c4d9}
+.calkey li{display:flex;align-items:center;gap:7px}.calkey i{width:12px;height:12px;border-radius:4px;background:var(--c)}
+.callay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media(max-width:1000px){.callay{grid-template-columns:minmax(0,1fr)}}
+.calyear{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:1250px) and (min-width:1001px){.calyear{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.calyear{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:520px){.calyear{grid-template-columns:minmax(0,1fr)}}
+.calm{background:rgba(9,22,38,.78);backdrop-filter:blur(3px);border:2px solid #1b3048;border-radius:14px;padding:12px 10px 10px;transition:border-color .25s,box-shadow .25s}
+.calm.now{border-color:#305a8a;box-shadow:inset 0 0 0 1px #203b5a}
+.calm:hover{border-color:#5a9ce8;box-shadow:0 0 0 1px rgba(120,180,255,.4),0 0 22px rgba(90,156,232,.35)}
+.calm h3{display:flex;justify-content:space-between;align-items:baseline;font:700 18px/1.2 'Chakra Petch',system-ui,sans-serif;color:#e0eaf5;margin:0 4px 8px}
+.calm h3 small{font:500 12px 'Rubik',system-ui,sans-serif;color:var(--mute)}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.calg .wd{font-size:11px;font-weight:700;color:var(--mute);text-align:center;padding-bottom:2px}
+.cd{position:relative;aspect-ratio:1;min-height:30px;border:0;border-radius:7px;background:transparent;color:#c6d3e1;font:600 13px/1 'Rubik',system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:5px 0 0;gap:3px;transition:background-color .15s,transform .15s}
+.cd:hover{background:#18304b;transform:scale(1.08);z-index:1}
+.cd.out{visibility:hidden}
+.cd.we{color:#93a7bd}
+.cd.has{background:color-mix(in srgb,var(--c) 22%,transparent);color:#fff}
+.cd.span{border-radius:0}.cd.span.s0{border-radius:7px 0 0 7px}.cd.span.s1{border-radius:0 7px 7px 0}.cd.span.s0.s1{border-radius:7px}
+.cd.past{opacity:.55}
+.cd.today{box-shadow:inset 0 0 0 2px var(--gold2);color:#fff;font-weight:700}
+.cd.sel{background:linear-gradient(#74aff2,#3379c9)!important;color:#001832!important;opacity:1}
+.cd .dots{display:flex;gap:2px;height:5px}.cd .dots i{width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 4px var(--c)}
+.cd.sel .dots i{background:#001832;box-shadow:none}
+.calday{position:sticky;top:84px;background:rgba(15,28,42,.94);border:2px solid #305a8a;border-radius:16px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+@media(max-width:1000px){.calday{position:static;order:-1}}
+.calearly{display:none;width:100%;margin-bottom:10px}
+@media(max-width:760px){.calyear:not(.all) .calm.early{display:none}.calearly{display:block}.calyear.all+.calearly,.calearly.nope{display:none}}
+.calday h3{font:700 22px/1.2 'Chakra Petch',system-ui,sans-serif;color:var(--gold2);margin:0 0 4px}
+.calday .dsub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.cev{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.cev li{border-left:4px solid var(--c);background:rgba(255,255,255,.04);border-radius:0 10px 10px 0;padding:10px 12px}
+.cev .ct{display:inline-block;font-size:12px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.04em}
+.cev h4{margin:2px 0 2px;font:700 17px/1.25 'Chakra Petch',system-ui,sans-serif;color:#e0eaf5}
+.cev p{margin:0;color:#b1c4d9;font-size:14px}
+.cev .btn{margin-top:8px;min-height:36px;padding:4px 12px;font-size:14px}
+.cev .none{border:0;background:none;padding:0;color:var(--mute)}
+.calup{border-top:1px solid #1b3048;padding-top:14px}
+.calup h4{margin:0 0 10px;font:700 16px 'Chakra Petch',system-ui,sans-serif;color:#e0eaf5}
+.calup ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.calup button{all:unset;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;width:100%;box-sizing:border-box;padding:6px 8px;border-radius:8px}
+.calup button:hover,.calup button:focus-visible{background:#18304b}
+.calup .d{font:700 13px 'Chakra Petch',system-ui,sans-serif;color:var(--c);text-align:center}
+.calup .t{font-size:14px;color:#d0d8e2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cake{width:18px;height:18px;flex:none;filter:drop-shadow(0 0 4px rgba(255,122,184,.7))}
+.cd.bd{background:color-mix(in srgb,#ff7ab8 26%,transparent);padding-top:3px}
+.cd.bd .cake{width:70%;max-width:24px;height:auto;animation:cakebob 2.4s ease-in-out infinite}
+.cd.bd .dots{display:none}.cd.bd.past{opacity:.85}
+@keyframes cakebob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.cev h4 .cake,.calup .t .cake{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.calkey .cake{width:14px;height:14px}
+@media(prefers-reduced-motion:reduce){.cd.bd .cake{animation:none}}
+@media(prefers-reduced-motion:reduce){.cd,.calm{transition:none}.cd:hover{transform:none}}

@@ -1,0 +1,15 @@
+/* Base: colour variables, page background, fonts and focus outlines. Loaded first. */
+/* VOICE: a torch-lit clan hall, playful and competitive.
+   IDEA: the stone bingo board from the intro video, now a live board teams stamp.
+   PICTURE: the 5x5 board itself, stone tiles with the same icons, gold stamps.
+   COLOUR and TYPE: night stone #1d1610, gold #e8be5a, team colours as accents; Pixelify Sans throughout, game-style pixel lettering.
+   LAYOUT: title, team picker, board large; leaderboard beside on wide screens, below on narrow. */
+:root{color-scheme:dark;--bg:#0b141f;--stone:#2b3948;--stone2:#1d2f44;--edge:#030d18;--line:#4a5d73;--gold:#5a9ce8;--gold2:#8ac1ff;--ink:#d7dfe9;--mute:#859db8;--ok:#3c8c32}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.55 'Rubik',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;min-height:100vh;
+ background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(4,11,19,.9),rgba(4,11,19,.9)),url(../images/bg2.jpg) 30% 45%/cover no-repeat}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

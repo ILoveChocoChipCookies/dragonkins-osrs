@@ -1,0 +1,45 @@
+/* Home page: staff team, join section, Discord chat and clan memories. */
+.staff{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:960px){.staff{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.staff{grid-template-columns:minmax(0,1fr)}}
+.role{background:rgba(15,28,42,.9);border:2px solid #1b3048;border-radius:16px;padding:20px;text-align:center}
+.role.top{border-color:#305a8a;box-shadow:inset 0 0 0 1px #203b5a,0 10px 28px rgba(0,0,0,.4)}
+.role svg{width:44px;height:44px;filter:drop-shadow(0 2px 0 #000)}
+.role h3{font:700 21px/1.2 'Chakra Petch',system-ui,sans-serif;margin:8px 0 12px;color:var(--gold)}
+.role ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.role li{font-weight:700;color:#e0eaf5;background:rgba(255,255,255,.04);border-radius:8px;padding:6px 8px;overflow-wrap:anywhere}
+.role .silver{filter:grayscale(1) brightness(1.5) contrast(1.1)}
+.role li.tba{font-weight:400;color:var(--mute);background:none}
+.stafftop{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}.stafftop .sub{margin-bottom:0}
+.joinlay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.joinlay{grid-template-columns:minmax(0,1fr)}}
+.mem{background:rgba(15,28,42,.9);border:2px solid #1b3048;border-radius:16px;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:border-color .25s,box-shadow .25s}
+.mem:hover,.mem:focus-within{border-color:#5a9ce8;box-shadow:0 0 0 1px rgba(120,180,255,.5),0 0 28px rgba(90,156,232,.45),0 14px 34px rgba(0,0,0,.45)}
+.memh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 10px}
+.memh h3{font:700 21px/1.2 'Chakra Petch',system-ui,sans-serif;color:var(--gold);margin:0;display:flex;align-items:center;gap:8px}
+.memh h3 svg{width:20px;height:20px;fill:var(--gold2);shape-rendering:crispEdges}
+.memh .btn{min-height:36px;padding:4px 12px;font-size:14px}
+.memv{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#08111b;box-shadow:inset 0 0 0 1px #24384f}
+.membg{position:absolute;inset:-20px;background:center/cover no-repeat;filter:blur(16px) brightness(.55);transition:background-image .7s}
+.memv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s ease,transform 6s ease;transform:scale(1.04);cursor:zoom-in}
+.memv img.on{opacity:1;transform:scale(1);pointer-events:auto}
+.memv img:not(.on){pointer-events:none}
+.memcap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(180deg,transparent,rgba(2,8,14,.88));color:#eef3f9;font-weight:600;font-size:15px;pointer-events:none;text-shadow:0 1px 3px #000}
+.memcap small{display:block;font-weight:400;font-size:12px;color:#a9bdd2}
+.memnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:2px solid rgba(138,193,255,.6);background:rgba(4,12,22,.7);color:#e6f0fa;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;opacity:.85;transition:opacity .2s,background-color .2s,transform .2s}
+.memnav:hover,.memnav:focus-visible{opacity:1;background:#3379c9;transform:translateY(-50%) scale(1.08)}
+.memnav.p{left:8px}.memnav.n{right:8px}
+.memdots{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:10px}
+.memdots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:#2c435c;cursor:pointer;transition:background-color .2s,transform .2s}
+.memdots button[aria-current=true]{background:var(--gold2);transform:scale(1.3)}
+.memdots button:hover{background:#5a9ce8}
+.memempty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);background:radial-gradient(ellipse at 50% 40%,#13263b,#08111b)}
+.memempty svg{width:48px;height:48px;fill:#3d6a9c;shape-rendering:crispEdges;margin:0 auto 8px;display:block}
+#memBig{width:min(1600px,96vw);max-width:96vw;padding:10px;background:#060d16}
+#memBig img{display:block;width:100%;height:auto;max-height:84vh;object-fit:contain;margin:0 auto;border-radius:10px;image-rendering:auto}
+#memBig p{margin:10px 4px 2px;color:#d7dfe9}
+.memlist{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px;max-height:46vh;overflow:auto}
+.memlist li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(255,255,255,.04);border-radius:10px;padding:6px}
+.memlist img{width:72px;height:45px;object-fit:cover;border-radius:6px}
+.memlist input{min-height:38px}
+@media(prefers-reduced-motion:reduce){.memv img{transition:none;transform:none}}
