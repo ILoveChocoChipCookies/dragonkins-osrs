@@ -373,6 +373,17 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .bscene.talk .hup{animation:bhtalk2 .45s ease-in-out infinite alternate}
 @keyframes bhtalk2{from{transform:translateY(0) rotate(-.6deg)}to{transform:translateY(-5px) rotate(.6deg)}}
 @media(prefers-reduced-motion:reduce){.bsvg *{animation:none!important}}
+#v-bil.bplay .bhead{display:none}
+#v-bil.bplay .bhero{grid-template-columns:minmax(0,1fr);margin:0 0 10px}
+#v-bil.bplay .bscene{width:min(100%,calc((100vh - 500px)*1.6),760px);min-width:min(100%,300px);margin:0 auto}
+@media(min-width:901px){#v-bil.bplay .bhero{padding-right:280px}}
+#v-bil.bplay .bgrid>div>*:not(.bstwrap){display:none}
+#v-bil.bplay .bstage{padding:12px 18px}
+#v-bil.bplay .btimer{width:58px;height:58px;margin:0 auto 4px}
+#v-bil.bplay .btimer b{font-size:22px}
+#v-bil.bplay .bq{margin:6px 0 10px}
+#v-bil.bplay .bladder{max-height:max(240px,calc(100vh - 380px))}
+@media(max-width:900px){#v-bil.bplay .bscene{width:min(100%,calc((100vh - 660px)*1.6));min-width:min(100%,240px)}#v-bil.bplay .bq{min-height:72px;padding:12px 18px}#v-bil.bplay .bladder{display:none}}
 .bstwrap{position:relative}
 .bscene .bcurt{border-radius:18px;order:2}.bscene>.bcurt{z-index:6}.bscene .bgo b{font-size:clamp(34px,5.5vw,64px)}
 .bcurt{position:absolute;inset:0;pointer-events:none;border-radius:22px;overflow:hidden;z-index:6;visibility:hidden}
@@ -1844,7 +1855,7 @@ function bilQuestion(n,used){const t=n<17?1:n<34?2:3,last=used.lastTopic;
 /* rendering */
 function renderBil(){if(!$("bStage"))return;const P=bil.players,on=bil.live;
  $("bTimeTxt").textContent=bil.time;
- const LD=$("bLadder");LD.innerHTML=BIL_LADDER.map((g,i)=>{const cur=bilG&&!bilG.over?bilG.n:-1,done=bilG&&i<bilG.n;return`<li class="${BIL_SAFE.includes(i)?"safe":""}${done?" done":""}${i===cur?" now":""}"><span>${i+1}</span><span>${bilGp(g)}</span></li>`}).join("");{const cur=LD.querySelector(".now");if(cur&&LD.scrollHeight>LD.clientHeight)LD.scrollTop+=cur.getBoundingClientRect().top-LD.getBoundingClientRect().top-LD.clientHeight/2+cur.offsetHeight/2;}
+ const LD=$("bLadder");LD.innerHTML=BIL_LADDER.map((g,i)=>{const cur=bilG&&!bilG.over?bilG.n:-1,done=bilG&&i<bilG.n;return`<li class="${BIL_SAFE.includes(i)?"safe":""}${done?" done":""}${i===cur?" now":""}"><span>${i+1}</span><span>${bilGp(g)}</span></li>`}).join("");{const fit=()=>{if($("v-bil").classList.contains("bplay")&&innerWidth>900){const t=LD.getBoundingClientRect().top;LD.style.maxHeight=Math.max(240,innerHeight-Math.max(t,70)-16)+"px"}else LD.style.maxHeight="";const cur=LD.querySelector(".now");if(cur&&LD.scrollHeight>LD.clientHeight)LD.scrollTop+=cur.getBoundingClientRect().top-LD.getBoundingClientRect().top-LD.clientHeight/2+cur.offsetHeight/2};fit();requestAnimationFrame(fit);setTimeout(fit,400)}
  if(bilMe>=P.length)bilMe=-1;
  $("bPlayers").innerHTML=P.length?P.map((p,i)=>{const r=bilRuns[i];return`<button class="chip" style="--c:${bilCol(i)}" data-bp="${i}" aria-pressed="${i===bilMe}"><i class="helm" style="--c:${bilCol(i)}"></i>${esc(p.name)}${r&&r.status!=="playing"?` <small style="opacity:.7">· ${bilGp(r.gp)}</small>`:""}${p.pw&&!bUnlocked(i)?`<svg aria-label="locked" style="width:14px;height:14px"><use href="#i-lock"/></svg>`:""}</button>`}).join(""):`<span style="color:#a9a0d0">${isAdmin?"Add players with Edit players below.":"No players yet. An admin will add them."}</span>`;
  // leaderboard
@@ -1873,12 +1884,13 @@ function bilCurts(){const L=[...document.querySelectorAll(".bcurt")];if(!L.lengt
  return{set className(v){L.forEach(e=>e.className=v)},get offsetWidth(){return L.reduce((x,e)=>x+e.offsetWidth,0)},
   classList:{add:(...k)=>L.forEach(e=>e.classList.add(...k)),remove:(...k)=>L.forEach(e=>e.classList.remove(...k)),contains:k=>L[0].classList.contains(k)}}}
 function bilGoHtml(h){document.querySelectorAll(".bgo").forEach(e=>e.innerHTML=h)}
-function bilOpenCurtains(){const c=bilCurts(),st=$("bStage");st.classList.remove("bglow-red","bglow-gold");void st.offsetWidth;st.classList.add("bglow-gold");bilSceneFx("gold");
+function bilPlayMode(on){const v=$("v-bil");if(!v)return;v.classList.toggle("bplay",!!on);
+ if(on){const top=v.getBoundingClientRect().top+scrollY-8;scrollTo({top,behavior:bilRM()?"auto":"smooth"});setTimeout(()=>{try{renderBil()}catch(e){}},700)}else{const L=$("bLadder");if(L)L.style.maxHeight=""}}
+function bilOpenCurtains(){const c=bilCurts(),st=$("bStage");bilPlayMode(1);st.classList.remove("bglow-red","bglow-gold");void st.offsetWidth;st.classList.add("bglow-gold");bilSceneFx("gold");
  setTimeout(()=>st.classList.remove("bglow-gold"),1700);
  if(!c||bilRM()){bilNext();return}
  c.className="bcurt on shut notr";void c.offsetWidth;c.classList.remove("notr");
  bilNext();const g=bilG;g.busy=true;cancelAnimationFrame(g.raf);
- st.scrollIntoView({block:"nearest",behavior:"smooth"});
  setTimeout(()=>c.classList.remove("shut"),450);
  setTimeout(()=>{c.className="bcurt";if(bilG===g&&!g.over){g.busy=false;g.t0=performance.now();g.raf=requestAnimationFrame(bilTick)}},450+1150)}
 function bilGameOver(g,status){const c=bilCurts(),st=$("bStage");st.classList.add("bglow-red");bilSceneFx("red");bilTalk(0);
@@ -1913,7 +1925,7 @@ function bilAnswer(k){const g=bilG;if(!g||g.over||g.busy)return;g.busy=true;canc
    $("bMsg").innerHTML=`Correct! You have <b style="color:#ffcf5a">${bilGp(BIL_LADDER[g.n-1])}</b>.`;bilSave("playing");
    setTimeout(()=>{if(bilG===g&&!g.over)bilNext()},1500)}
   else{g.gp=bilSafe(g.n);g.reveal=g.q.opts[g.q.a];bilGameOver(g,k<0?"timeout":"lost")}},k>=0?700:200)}
-function bilEnd(status){const g=bilG;bilTalk(0);g.over=true;g.status=status;if(status==="walked")g.gp=g.n?BIL_LADDER[g.n-1]:0;
+function bilEnd(status){const g=bilG;bilTalk(0);bilPlayMode(0);g.over=true;g.status=status;if(status==="walked")g.gp=g.n?BIL_LADDER[g.n-1]:0;
  bilSave(status);renderBil();
  if(status==="won"){try{fxBig("BILLION","1,000,000,000 gp! Legendary!",true)}catch(x){}}
  else if(status==="walked"&&g.gp>=32e6){try{fxBig(bilGp(g.gp),"What a run!",false)}catch(x){}}}
