@@ -63,6 +63,7 @@ Then open <http://localhost:5173/>. Run `npm run check` before pushing; it runs 
 | `public/og-image.jpg` | Picture used when the site is shared on Discord and social media |
 | `public/CNAME` | Custom domain for GitHub Pages |
 | `public/.nojekyll` | Tells GitHub Pages to serve the files as they are |
+| `CNAME`, `.nojekyll` (top level) | Temporary copies that keep the custom domain while the Pages source is still "Deploy from a branch". See [docs/OPERATIONS.md](docs/OPERATIONS.md#deploying) |
 | `tests/` | End-to-end smoke tests (Playwright) |
 | `docs/` | Project documentation |
 | `package.json`, `vite.config.js`, `playwright.config.js`, `eslint.config.js`, `.prettierrc.json` | Packages, build and check settings |
