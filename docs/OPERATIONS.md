@@ -34,7 +34,14 @@ Every push to `main` runs `.github/workflows/pages.yml`:
 
 1. Installs packages (`npm ci`), then runs lint, the formatting check, unit tests, the build and the end-to-end browser tests.
 2. Uploads the build in `dist/`.
-3. Deploys it to GitHub Pages. `public/CNAME` serves it at `dragonkinsosrs.com`.
+3. Deploys it to GitHub Pages at `dragonkinsosrs.com`.
+
+**GitHub Pages settings.** The repository's **Settings → Pages → Source** should be **GitHub Actions**, with `dragonkinsosrs.com` as the custom domain. It is still set to **Deploy from a branch** (only the repository owner can change it), so GitHub also runs its own "pages build and deployment" on every push. That build publishes the raw repository and takes the custom domain from a `CNAME` file at the top of `main`; without that file it removes the domain. Until the source is switched:
+
+- Keep the top-level `CNAME` and `.nojekyll` (copies of the files in `public/`).
+- After each push, the site shows a blank page for about 40 seconds, until our workflow's deploy replaces GitHub's. If it stays blank, run **Actions → Deploy site to GitHub Pages → Run workflow** on `main`.
+
+Once the source is **GitHub Actions** and the custom domain is set there, delete the top-level `CNAME` and `.nojekyll`.
 
 Pull requests run steps 1 and 2 only, as a check. **If any check fails, nothing is deployed.** Run `npm run check` before pushing to catch problems first.
 
