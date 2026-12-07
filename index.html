@@ -222,6 +222,17 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
     </div>
     <ol class="top3 stop" id="hsTop"></ol>
   </div>
+  <div class="live hbil" id="homeBil" hidden>
+    <div>
+      <span class="badge">Live now</span>
+      <h3>Who Wants to Be a Billionaire</h3>
+      <p style="margin:0;color:#c9c0ee">The Wise Old Man asks, you answer. 50 OSRS questions, 15 seconds each and no walking away. Get them all right to win 1,000,000,000 gp.</p>
+      <div class="stats"><div><b id="hbPlayers">0</b><span>players</span></div><div><b id="hbNow">0</b><span>playing now</span></div><div><b id="hbDone">0</b><span>runs finished</span></div><div><b id="hbBest">0</b><span>best prize</span></div></div>
+      <p class="hrlast" id="hbLast" hidden></p>
+      <div class="ctas" style="justify-content:flex-start;margin-top:0"><a class="cta1" href="#bil">Play now</a></div>
+    </div>
+    <div class="hbside"><img src="bil-wom-thumb.png" alt="" class="hbwom" loading="lazy"><ol class="top3 btop" id="hbTop"></ol></div>
+  </div>
   <ol class="evlist hlive" id="homeOthers"></ol>
 </div>
 
@@ -922,6 +933,18 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 @media(prefers-reduced-motion:reduce){.feat.bilf .art span{animation:none}}
 .feat.says .art{background:url(nella-says.png) center 30%/auto 118% no-repeat,radial-gradient(circle at 50% 45%,#7a1d14,#2a0d08 70%,#0c1826)}
 @media(max-width:760px){.feat.says .art{min-height:220px;background:url(nella-says.png) center 30%/auto 115% no-repeat,radial-gradient(circle at 50% 45%,#7a1d14,#2a0d08 75%)}}
+.hbil{margin-top:16px;border-color:#6b4fd8;background:linear-gradient(135deg,rgba(28,16,72,.94),rgba(12,8,36,.94))}
+.hbil .badge{background:#ffcf5a;color:#2a1a00}
+.hbil .hrlast{border-left-color:#ffcf5a;background:rgba(255,207,90,.08);color:#f2ecff}
+.hbil .cta1{background:linear-gradient(180deg,#ffd76a,#e0a92c);color:#2a1a00}
+.hbside{display:grid;gap:10px;align-content:start}
+.hbwom{width:150px;justify-self:center;margin:-6px 0 -4px;filter:drop-shadow(0 6px 18px rgba(255,207,90,.35));animation:hbwom 4s ease-in-out infinite}
+@keyframes hbwom{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.hbwom{animation:none}}
+.btop li{background:#211654}.btop li:first-child{background:#2e1f6e;box-shadow:inset 0 0 0 2px #ffcf5a}
+.btop .pt{color:#ffcf5a}
+.hbil .stats b{color:#ffcf5a}
+.hbwom{width:170px}
 .hsays{margin-top:16px;border-color:#8a2a22;background:rgba(38,14,11,.92)}
 .stop li{background:#33160f}.stop li:first-child{background:#4a1c12;box-shadow:inset 0 0 0 2px #c9483a}
 .hsays .hrlast{border-left-color:#e0584a;background:rgba(224,88,74,.1);color:#f6dcd5}
@@ -1853,7 +1876,17 @@ function bilQuestion(n,used){const t=n<17?1:n<34?2:3,last=used.lastTopic;
  const list=by[tops[ti]],q=list[bRnd(list.length)];used.add(q[0]);used.lastTopic=tops[ti];
  const order=bShuf([0,1,2,3]);return{q:q[0],opts:order.map(k=>q[1][k]),a:order.indexOf(0),topic:q[4]}}
 /* rendering */
-function renderBil(){if(!$("bStage"))return;const P=bil.players,on=bil.live;
+function renderHomeBil(){const el=$("homeBil");if(!el)return;const on=!!bil.live;el.hidden=!on;if(!on)return;
+ const P=bil.players,rows=P.map((p,i)=>({p,i,r:bilRuns[i]})).filter(x=>x.r);
+ const done=rows.filter(x=>x.r.status!=="playing"),now=rows.filter(x=>x.r.status==="playing");
+ $("hbPlayers").textContent=P.length;$("hbNow").textContent=now.length;$("hbDone").textContent=done.length;
+ const best=done.reduce((m,x)=>Math.max(m,x.r.gp||0),0);$("hbBest").textContent=bilGp(best)+" gp";
+ const last=done.slice().sort((a,b)=>(b.r.end||0)-(a.r.end||0))[0];
+ const how={won:"won the billion!",lost:"got one wrong",timeout:"ran out of time",left:"left the game",walked:"walked away"};
+ $("hbLast").hidden=!last;if(last)$("hbLast").innerHTML=`<b style="color:${bilCol(last.i)}">${esc(last.p.name)}</b> ${last.r.status==="won"?"answered all "+BIL_N+" questions and":(how[last.r.status]||"finished")+" on question "+Math.min((last.r.q||0)+1,BIL_N)+" and"} leaves with <b style="color:#ffcf5a">${bilGp(last.r.gp||0)} gp</b>.`;
+ const top=rows.slice().sort((a,b)=>(b.r.gp||0)-(a.r.gp||0)||(b.r.q||0)-(a.r.q||0)).slice(0,3);
+ $("hbTop").innerHTML=top.length?top.map((x,k)=>`<li><span class="rk">${k+1}</span><i class="helm" style="--c:${bilCol(x.i)}"></i><span class="nm">${esc(x.p.name)}</span><span class="pt">${bilGp(x.r.gp||0)}</span></li>`).join(""):`<li style="display:block;color:var(--mute)">${P.length?"No runs yet. Be the first to play.":"Players appear here once an admin adds them."}</li>`}
+function renderBil(){renderHomeBil();if(!$("bStage"))return;const P=bil.players,on=bil.live;
  $("bTimeTxt").textContent=bil.time;
  const LD=$("bLadder");LD.innerHTML=BIL_LADDER.map((g,i)=>{const cur=bilG&&!bilG.over?bilG.n:-1,done=bilG&&i<bilG.n;return`<li class="${BIL_SAFE.includes(i)?"safe":""}${done?" done":""}${i===cur?" now":""}"><span>${i+1}</span><span>${bilGp(g)}</span></li>`}).join("");{const fit=()=>{if($("v-bil").classList.contains("bplay")&&innerWidth>900){const t=LD.getBoundingClientRect().top;LD.style.maxHeight=Math.max(240,innerHeight-Math.max(t,70)-16)+"px"}else LD.style.maxHeight="";const cur=LD.querySelector(".now");if(cur&&LD.scrollHeight>LD.clientHeight)LD.scrollTop+=cur.getBoundingClientRect().top-LD.getBoundingClientRect().top-LD.clientHeight/2+cur.offsetHeight/2};fit();requestAnimationFrame(fit);setTimeout(fit,400)}
  if(bilMe>=P.length)bilMe=-1;
