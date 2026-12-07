@@ -1853,7 +1853,7 @@ function renderBilIntro(){const P=bil.players,i=bilMe,r=bilRuns[i];let h="";
   h=`<div class="bres"><div style="font:700 22px 'Chakra Petch',sans-serif;color:#fff">${head}</div><div class="big">${bilGp(g.gp)}</div><div style="color:#d6d0ee">${bilGpLong(g.gp)} · ${g.n}/${BIL_N} correct${g.reveal?`<br>The answer was <b style="color:#7be08f">${esc(g.reveal)}</b>`:""}</div></div>`}
  else if(!bilLoaded)h=`<p class="bintro">Loading…</p>`;
  else if(!bil.live)h=`<div class="bintro"><p style="font:700 20px 'Chakra Petch',sans-serif;color:#fff">The game show isn't live right now.</p><p>${isAdmin?"Press Go live in the admin panel to open it.":"Check back when an admin opens it."}</p></div>`;
- else if(i<0||!P[i])h=`<div class="bintro"><p style="font:700 20px 'Chakra Petch',sans-serif;color:#fff">Pick your name below to take the hot seat.</p><ul><li>${BIL_N} questions, getting harder as the prize grows</li><li>${bil.time} seconds per question</li><li>Safe amounts at ${BIL_SAFE.map(k=>`<b style="color:#ffcf5a">${bilGp(BIL_LADDER[k])}</b>`).join(", ")}</li><li>Lifelines: <b>50:50</b> and <b>+5 seconds</b>, once each</li><li>You can walk away with your winnings before answering</li></ul></div>`;
+ else if(i<0||!P[i])h=`<div class="bintro"><p style="font:700 20px 'Chakra Petch',sans-serif;color:#fff">Pick your name below to take the hot seat.</p><ul><li>${BIL_N} questions, getting harder as the prize grows</li><li>${bil.time} seconds per question</li><li>Safe amounts at ${BIL_SAFE.map(k=>`<b style="color:#ffcf5a">${bilGp(BIL_LADDER[k])}</b>`).join(", ")}</li><li>Lifelines: <b>50:50</b> and <b>+5 seconds</b>, once each</li><li>No walking away: you play until you win or get one wrong</li></ul></div>`;
  else if(r&&r.status!=="playing")h=`<div class="bres"><div style="color:#d6d0ee">${esc(P[i].name)}, your run is finished.</div><div class="big">${bilGp(r.gp)}</div><div style="color:#d6d0ee">${r.q}/${BIL_N} correct. Ask an admin to reset your run if you get another go.</div></div>`;
  else h=`<div class="bintro"><p style="font:700 22px 'Chakra Petch',sans-serif;color:#fff">Ready, ${esc(P[i].name)}?</p><p>You'll have ${bil.time} seconds for each question. Once you start, leaving the page ends your run.</p><div class="bctl"><button class="btn gold" type="button" id="bStart" style="font-size:18px;padding:10px 26px">Let's play!</button></div></div>`;
  $("bStage").innerHTML=h}
@@ -1893,7 +1893,7 @@ function bilNext(){const g=bilG;bilTalk(1);g.q=bilQuestion(g.n,g.used);g.removed
  <div class="btimer" id="bTm"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="bTmC" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="bTmN">${bil.time}</b></div>
  <div class="bq"><div><small>Question ${g.n+1} of ${BIL_N}${g.q.topic?" · "+esc(g.q.topic):""}</small>${esc(g.q.q)}</div></div>
  <div class="bans" id="bAns">${g.q.opts.map((o,k)=>`<button type="button" data-ba="${k}"><b>${L[k]}:</b> ${esc(o)}</button>`).join("")}</div>
- <div class="blife"><button type="button" id="bFF" ${g.life.ff?"":"disabled"}>50:50</button><button type="button" id="bTT" ${g.life.tt?"":"disabled"}>+5 seconds</button><button type="button" id="bWalk">Walk away with ${bilGp(g.n?BIL_LADDER[g.n-1]:0)}</button></div>
+ <div class="blife"><button type="button" id="bFF" ${g.life.ff?"":"disabled"}>50:50</button><button type="button" id="bTT" ${g.life.tt?"":"disabled"}>+5 seconds</button></div>
  <p class="bmsg" id="bMsg"></p>`;
  renderBil();cancelAnimationFrame(g.raf);g.raf=requestAnimationFrame(bilTick);$("bAns").querySelector("button")?.focus({preventScroll:true})}
 function bilTick(now){const g=bilG;if(!g||g.over||g.busy)return;const total=(bil.time*1000)+g.extra,left=Math.max(0,total-(now-g.t0)),f=left/total;
@@ -1923,7 +1923,6 @@ document.addEventListener("click",e=>{const t=e.target;
  const ab=t.closest("[data-ba]");if(ab&&bilG&&!bilG.over){if(bilG.removed.has(+ab.dataset.ba))return;bilAnswer(+ab.dataset.ba);return}
  if(t.closest("#bFF")&&bilG&&bilG.life.ff&&!bilG.busy){bilG.life.ff=false;t.closest("#bFF").disabled=true;const wrong=bShuf([0,1,2,3].filter(k=>k!==bilG.q.a)).slice(0,2);wrong.forEach(k=>{bilG.removed.add(k);const b=$("bAns").querySelector(`[data-ba="${k}"]`);b.classList.add("gone");b.disabled=true});return}
  if(t.closest("#bTT")&&bilG&&bilG.life.tt&&!bilG.busy){bilG.life.tt=false;t.closest("#bTT").disabled=true;bilG.extra+=5000;$("bMsg").textContent="+5 seconds!";return}
- if(t.closest("#bWalk")&&bilG&&!bilG.busy){bilG.busy=true;cancelAnimationFrame(bilG.raf);bilG.reveal=bilG.q.opts[bilG.q.a];bilEnd("walked");return}
  const rs=t.closest("[data-breset]");if(rs){if(!adminOnly())return;const i=+rs.dataset.breset;if(!confirmReset(i))return;delete bilRuns[i];renderBil();db&&db.doc("bil/p"+i).delete().catch(()=>{say("That reset didn't save.")})}});
 function confirmReset(i){return true}
 document.addEventListener("keydown",e=>{if(!bilG||bilG.over||bilG.busy||$("v-bil").hidden)return;const k="abcd".indexOf(e.key.toLowerCase());if(k>=0&&!bilG.removed.has(k)){e.preventDefault();bilAnswer(k)}});
