@@ -29,12 +29,10 @@ Board designed and created by Nella Love.
 
 For more detail, see:
 
-- [docs/UPGRADING.md](docs/UPGRADING.md): **read this after pulling.** What has changed in the project, and how to carry on
+- [docs/UPGRADING.md](docs/UPGRADING.md): **read this if you worked on the old single-file `index.html`.** What changed, and how to move your work over
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the site is put together, with a map of the files
 - [docs/DATA-MODEL.md](docs/DATA-MODEL.md): every piece of data the site stores and who can change it
 - [docs/OPERATIONS.md](docs/OPERATIONS.md): running locally, deploying, admins, settings and outside services
-- [docs/SUPABASE-SCHEMA.md](docs/SUPABASE-SCHEMA.md): how to export the database setup (tables, access rules) from Supabase
-- [docs/REFACTOR-PLAN.md](docs/REFACTOR-PLAN.md): known problems, and the move to React + Vite step by step
 
 ## Run it locally
 

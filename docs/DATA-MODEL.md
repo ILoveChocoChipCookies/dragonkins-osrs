@@ -12,17 +12,23 @@ All shared data is stored as JSON documents in one Supabase table, `docs`. Each 
 | `uploads` | public storage bucket | Event pictures and other uploads. Only admins can upload |
 | Realtime on `docs` | publication | Pushes changes to every open page |
 
-> **Not in this repository:** the SQL that creates these objects, and the row-level security (RLS) policies that decide who can write. They exist only in the Supabase dashboard. [SUPABASE-SCHEMA.md](SUPABASE-SCHEMA.md) explains how to export them, and lists what the site expects until then.
+`docs.path` must be the primary key: writes are upserts by `path`, and realtime delete events only carry key columns.
+
+> **Not in this repository:** the SQL that creates these objects, and the row-level security (RLS) policies that decide who can write. They exist only in Supabase. The next section is what the site relies on, worked out from `src/data/supabaseStore.js` and `src/auth/`. Don't add tables, columns, database functions or new document paths without knowing the real setup.
 
 ## Who can write what
 
-This is what the site expects (see `src/data/supabaseStore.js`). Check the RLS policies in Supabase to confirm.
-
-| Paths | Who can write |
+| Object | What the site relies on |
 |---|---|
-| `board/*` | Signed-in admins only |
-| `marks/*`, `race/*`, `says/*`, `bil/*`, `teamicons/*` | Any visitor (the clan games are open to players) |
-| Storage `uploads` | Admins only |
+| Reading `docs` | Anyone, signed in or not |
+| `board/*` | Written and deleted by signed-in admins only |
+| `marks/*`, `race/*`, `says/*`, `bil/*`, `teamicons/*` | Written and deleted by any visitor (the clan games are open to players). Admin "reset" buttons delete or overwrite them |
+| Other paths in `docs` | Not used. Nobody should be able to write them |
+| `admins` | A signed-in user can read at least their own row (the nav looks up `name, role` by email) |
+| `is_admin()` | No arguments; `true` when the signed-in user's email is in `admins`. Called as `rpc("is_admin")` |
+| Realtime | `docs` is in the `supabase_realtime` publication |
+| Storage `uploads` | Public reading; only admins upload; files are never overwritten (`upsert: false`) |
+| Authentication | Email and password. Users are invited, not self-registered. Invite and reset links only work for addresses in Supabase's redirect list (`https://dragonkinsosrs.com/`, and `http://localhost:5173/` for local testing) |
 
 Some rules are enforced **only in the browser**: for example, "only admins can remove a bingo stamp", team and player passwords, and "the event has ended" locks. Anyone who opens the browser console can get around them, unless RLS blocks the same writes.
 

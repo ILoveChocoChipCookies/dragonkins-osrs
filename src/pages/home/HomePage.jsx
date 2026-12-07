@@ -225,7 +225,7 @@ export default function HomePage() {
 
 /**
  * The Discord chat (WidgetBot), shown when a channel is set. While `blocked` is set, the site
- * only shows admins a note instead of the chat (see docs/REFACTOR-PLAN.md, known issue 13).
+ * only shows admins a note instead of the chat (see Known issues in docs/ARCHITECTURE.md).
  */
 function ClanChat({ channel }) {
   const { kind } = useDataSource()

@@ -1,6 +1,6 @@
 # Architecture
 
-How the Dragonkins site works (December 2026, after the switch-over to React), so you can find your way around.
+How the Dragonkins site works, so you can find your way around.
 
 ## The short version
 
@@ -127,3 +127,18 @@ A store has `get(path)`, `list(collection)`, `subscribe()`, `status` (`loading`,
 | WidgetBot | Embedded Discord chat on the home page (hidden unless a channel is set) | `src/pages/home/HomePage.jsx` |
 | GitHub Pages | Hosting | `.github/workflows/pages.yml` |
 | npm registry | Packages, installed at build time (`@supabase/supabase-js` is bundled into the site) | `package.json` |
+
+## Known issues
+
+Open problems and ideas, none of them urgent:
+
+- **Rules enforced only in the browser.** Removing bingo stamps, team and player passwords, and "event ended" locks are checked by the page, not by the database. Anyone using the public key directly can get round them; moving them into Supabase access rules or database functions would fix that.
+- **Team and player passwords are honour-system locks.** Their SHA-256 hashes are in public data, and the page unlocks a team by storing that same hash, so they stop mistakes, not cheating. Players shouldn't reuse real passwords.
+- **The whole `docs` table is loaded on every visit,** and again whenever the tab regains focus. Loading per page would scale better.
+- **Memories can be stored as inline base64 images** of up to about 900 KB each in `board/memories`. Moving them into the `uploads` bucket would shrink every page load.
+- **Nothing backs up the data automatically** (see [OPERATIONS.md](OPERATIONS.md#backups)).
+- **The Home page Discord chat never shows.** `blocked` in `pages/home/HomePage.jsx` (a leftover from the Claude artifact the site started as) hides it from visitors and shows admins a note instead. Remove it if the clan wants the chat.
+- **Event categories and ranks are looked up in plain objects,** so a stored value such as `"constructor"` is accepted as valid.
+- **SheetJS 0.18.5** is loaded from cdnjs for the Rank tracker without an `integrity` hash, and that version has known issues when reading crafted files (CVE-2023-30533, CVE-2024-22363). Only admins import spreadsheets. Add the hash or move to a current release (`lib/spreadsheet.js`).
+- **The local test data** (`data/localSeed.json`) is a snapshot from 5 December 2026. Refresh it when it gets too far from the live data.
+- **Four unused Billionaire host images** (`public/images/bil/bil-h-*.png`, about 790 KB) from an earlier version of the host. Delete them once nobody wants them.
