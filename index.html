@@ -231,7 +231,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
       <p class="hrlast" id="hbLast" hidden></p>
       <div class="ctas" style="justify-content:flex-start;margin-top:0"><a class="cta1" href="#bil">Play now</a></div>
     </div>
-    <div class="hbside"><img src="bil-wom-thumb.png" alt="" class="hbwom" loading="lazy"><ol class="top3 btop" id="hbTop"></ol></div>
+    <div class="hbside"><div class="hbart" aria-hidden="true"><div class="bart"><small>Who wants to be a</small><b>BILLIONAIRE</b></div></div><ol class="top3 btop" id="hbTop"></ol></div>
   </div>
   <ol class="evlist hlive" id="homeOthers"></ol>
 </div>
@@ -942,6 +942,8 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 .hbil .hrlast{border-left-color:#ffcf5a;background:rgba(255,207,90,.08);color:#f2ecff}
 .hbil .cta1{background:linear-gradient(180deg,#ffd76a,#e0a92c);color:#2a1a00}
 .hbside{display:grid;gap:10px;align-content:start}
+.hbart{display:grid;justify-items:center;align-items:start;min-height:170px;border-radius:12px;overflow:hidden;background:url(bil-coins.svg) 45% 72%/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(160,140,255,.35)}
+.hbart .bart b{font-size:clamp(26px,3.2vw,38px)}
 .hbwom{width:150px;justify-self:center;margin:-6px 0 -4px;filter:drop-shadow(0 6px 18px rgba(255,207,90,.35));animation:hbwom 4s ease-in-out infinite}
 @keyframes hbwom{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){.hbwom{animation:none}}
