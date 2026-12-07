@@ -927,10 +927,14 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
 @media(max-width:760px){.feat.race .art{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,#0c1826),url(race-thumb.jpg) center/cover no-repeat}}
 .feat.says{border-color:#a8322a}
 .feat.bilf{border-color:#6a5ce0}.feat.bilf:hover{border-color:#a99cff}
-.feat.bilf .art{display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#3a2a9a,#120b40 65%,#0c1826)}
-.feat.bilf .art span{font:700 clamp(54px,9vw,110px)/1 'Pixelify Sans',monospace;background:linear-gradient(#fff6cf,#ffcf5a 45%,#c7841c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #2a1600) drop-shadow(0 0 26px rgba(255,200,80,.5));animation:bcoin 3.2s ease-in-out infinite}
+.feat.bilf .art{position:relative;display:grid;align-items:start;justify-items:center;background:linear-gradient(90deg,rgba(0,0,0,0) 62%,#0c1826),url(bil-coins.jpg) center 60%/cover no-repeat}
+@media(max-width:700px){.bilf .art{background:linear-gradient(180deg,rgba(0,0,0,0) 60%,#0c1826),url(bil-coins.jpg) center 62%/cover no-repeat}}
+.bart{margin-top:clamp(8px,1.6vw,16px);text-align:center;line-height:1;padding:12px 26px 14px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(6,16,58,.78) 0,rgba(6,16,58,.55) 45%,rgba(6,16,58,0) 72%);animation:bcoin 3.2s ease-in-out infinite}
+.bart small{display:block;font:700 clamp(13px,1.6vw,18px)/1.1 'Chakra Petch',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 #0b1f55,0 0 10px rgba(10,30,90,.8)}
+.bart b{display:block;margin-top:4px;font:800 clamp(28px,4.4vw,50px)/1 'Chakra Petch',system-ui,sans-serif;letter-spacing:.04em;background:linear-gradient(#fffbe6,#ffd76a 45%,#d08e1c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #3a2200) drop-shadow(0 0 14px rgba(255,210,90,.55))}
+.feat.bilf .art span.unused{font:700 clamp(54px,9vw,110px)/1 'Pixelify Sans',monospace;background:linear-gradient(#fff6cf,#ffcf5a 45%,#c7841c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #2a1600) drop-shadow(0 0 26px rgba(255,200,80,.5));animation:bcoin 3.2s ease-in-out infinite}
 @keyframes bcoin{50%{transform:translateY(-6px) scale(1.04)}}
-@media(prefers-reduced-motion:reduce){.feat.bilf .art span{animation:none}}
+@media(prefers-reduced-motion:reduce){.feat.bart{animation:none}}
 .feat.says .art{background:url(nella-says.png) center 30%/auto 118% no-repeat,radial-gradient(circle at 50% 45%,#7a1d14,#2a0d08 70%,#0c1826)}
 @media(max-width:760px){.feat.says .art{min-height:220px;background:url(nella-says.png) center 30%/auto 115% no-repeat,radial-gradient(circle at 50% 45%,#7a1d14,#2a0d08 75%)}}
 .hbil{margin-top:16px;border-color:#6b4fd8;background:linear-gradient(135deg,rgba(28,16,72,.94),rgba(12,8,36,.94))}
@@ -976,7 +980,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px 40px
   </a>
   <div class="liveadm" id="sLiveAdm" hidden><span id="sLiveTxt"></span><button class="btn" type="button" id="sLiveBtn2"></button></div>
   <a class="feat bilf" href="#bil">
-    <div class="art" aria-hidden="true"><span>1B</span></div>
+    <div class="art" aria-hidden="true"><div class="bart"><small>Who wants to be a</small><b>BILLIONAIRE</b></div></div>
     <div class="tx"><span class="badge" id="bfBadge">Live now</span><h3>Who Wants to Be a Billionaire</h3>
       <p>Up to 50 players take the hot seat: 50 OSRS Wiki questions against the clock, with 1,000,000,000 gp at the top of the ladder.</p>
       <span class="go">Take the hot seat</span></div>
