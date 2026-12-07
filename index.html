@@ -1801,8 +1801,13 @@ var BIL_BANK=null,bilBankP=null;
 function bilLoadBank(){if(!bilBankP)bilBankP=fetch("bil-bank.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(b=>{BIL_BANK=b.filter(q=>Array.isArray(q)&&q.length>=4&&Array.isArray(q[1])&&q[1].length===4);renderBil();return BIL_BANK}).catch(()=>{bilBankP=null;return null});return bilBankP}
 const bRnd=n=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}};
 const bShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=bRnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-function bilQuestion(n,used){const t=n<17?1:n<34?2:3;let pool=BIL_BANK.filter(q=>q[3]===t&&!used.has(q[0]+"|"+q[1][0]));if(!pool.length)pool=BIL_BANK.filter(q=>q[3]===t);
- const q=pool[bRnd(pool.length)];used.add(q[0]+"|"+q[1][0]);const order=bShuf([0,1,2,3]);return{q:q[0],opts:order.map(k=>q[1][k]),a:order.indexOf(0),topic:q[4]}}
+function bilQuestion(n,used){const t=n<17?1:n<34?2:3,last=used.lastTopic;
+ let pool=BIL_BANK.filter(q=>q[3]===t&&!used.has(q[0]));if(!pool.length)pool=BIL_BANK.filter(q=>q[3]===t);
+ const by={};for(const q of pool)(by[q[4]||"General"]||(by[q[4]||"General"]=[])).push(q);
+ let tops=Object.keys(by);if(tops.length>1)tops=tops.filter(k=>k!==last);
+ const w=tops.map(k=>Math.sqrt(by[k].length)),tot=w.reduce((x,y)=>x+y,0);let r=bRnd(1e6)/1e6*tot,ti=0;while(ti<tops.length-1&&(r-=w[ti])>0)ti++;
+ const list=by[tops[ti]],q=list[bRnd(list.length)];used.add(q[0]);used.lastTopic=tops[ti];
+ const order=bShuf([0,1,2,3]);return{q:q[0],opts:order.map(k=>q[1][k]),a:order.indexOf(0),topic:q[4]}}
 /* rendering */
 function renderBil(){if(!$("bStage"))return;const P=bil.players,on=bil.live;
  $("bTimeTxt").textContent=bil.time;
