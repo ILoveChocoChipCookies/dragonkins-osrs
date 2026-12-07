@@ -17,15 +17,18 @@ export default function AdminProvider({ source, children }) {
   useEffect(() => {
     if (!client) return undefined
     let active = true
+    // Sign-in changes can come close together; only the newest check may set the state.
+    let latest = 0
 
     async function refresh(session) {
       const nextUser = session?.user ?? null
       if (nextUser?.id === lastUserId.current) return
       lastUserId.current = nextUser?.id
+      const run = ++latest
       setUser(nextUser)
       setStaff(null)
       const admin = await store.isAdmin()
-      if (!active) return
+      if (!active || run !== latest) return
       setIsAdmin(admin)
       if (!nextUser) return
       try {
@@ -34,7 +37,7 @@ export default function AdminProvider({ source, children }) {
           .select('name,role')
           .eq('email', nextUser.email)
           .maybeSingle()
-        if (active && reply.data?.name) setStaff(reply.data)
+        if (active && run === latest && reply.data?.name) setStaff(reply.data)
       } catch {
         // The name is only for show; the email-based name is used instead.
       }
