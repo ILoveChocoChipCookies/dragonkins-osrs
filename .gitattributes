@@ -1,0 +1,9 @@
+# The app's files always use LF line endings, even on Windows, so Prettier's check
+# (npm run check) passes after every checkout.
+src/** text=auto eol=lf
+tests/** text=auto eol=lf
+/index.html text eol=lf
+/*.js text eol=lf
+/*.json text eol=lf
+/.prettierrc.json text eol=lf
+/.prettierignore text eol=lf

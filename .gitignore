@@ -1,0 +1,5 @@
+# Installed packages, build output and test reports
+node_modules/
+dist/
+test-results/
+playwright-report/

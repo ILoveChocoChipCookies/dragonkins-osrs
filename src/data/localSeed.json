@@ -1,0 +1,1022 @@
+{
+  "board/config": {
+    "event": "Dragonkins OSRS Bingo Event",
+    "staff": {
+      "admin": [
+        "MysticMoss 👑",
+        "DarkRising 👑",
+        "1000 Sunny 👑",
+        "DeKoet 👑",
+        "Weety 👑",
+        "Minferno 👑",
+        "CatLovesFood 👑",
+        "Ru5h 👑"
+      ],
+      "deputy": ["NotaMurderer 🔨"],
+      "owner": ["Nella Love ♥"],
+      "senior": ["Heidentum 👑", "Nugget2707 👑"]
+    },
+    "teams": [
+      {
+        "color": "#f11c09",
+        "name": "Team Dragon",
+        "pw": "9f3c1fddfac7e86dcb94da2d38c10896b3b43de7830fd88484641641d7c30e50"
+      },
+      {
+        "color": "#4a7ad6",
+        "name": "Team Wizard",
+        "pw": ""
+      },
+      {
+        "color": "#4fa548",
+        "name": "Team Goblin",
+        "pw": ""
+      },
+      {
+        "color": "#d9a52e",
+        "name": "Team Knight",
+        "pw": ""
+      }
+    ],
+    "tiles": [
+      {
+        "drops": ["Mooleta", "Milk Bucket", "Pet"],
+        "icons": ["b00"],
+        "label": "Brutus"
+      },
+      {
+        "drops": ["Tome of Fire", "Dragon Axe", "Pet"],
+        "icons": ["b01"],
+        "label": "Wintertodt"
+      },
+      {
+        "drops": ["Tome of Water", "Dragon Harpoon", "Pet"],
+        "icons": ["b02"],
+        "label": "Tempoross"
+      },
+      {
+        "drops": ["Barrows Armor Drop"],
+        "icons": ["b03"],
+        "label": "Barrows"
+      },
+      {
+        "drops": ["Hill Giant Club", "Byrophyta's  Essence"],
+        "icons": ["b04", "b05"],
+        "label": "Obor & Bryophyta"
+      },
+      {
+        "drops": ["Steel Ring"],
+        "icons": ["b06"],
+        "label": "Deranged archaeologist"
+      },
+      {
+        "drops": ["Scurrius Spine", "Pet"],
+        "icons": ["b07"],
+        "label": "Scurrius"
+      },
+      {
+        "drops": ["Belle's Folly", "Pet"],
+        "icons": ["b08"],
+        "label": "Shellbane Gryphon"
+      },
+      {
+        "drops": ["High Gamble", "Pet"],
+        "icons": ["b09"],
+        "label": "Barbarian Assault"
+      },
+      {
+        "drops": ["Glacial temotli", "Pendant of Ates", "Pet"],
+        "icons": ["b10"],
+        "label": "Amoxliatl"
+      },
+      {
+        "drops": ["Dragon hunter wand", "Hueycoatl hide", "Tome of Earth"],
+        "icons": ["b11"],
+        "label": "The Hueycoatl"
+      },
+      {
+        "drops": ["Anima seeds", "Bottomless compost bucket"],
+        "icons": ["b12"],
+        "label": "Hespori"
+      },
+      {
+        "drops": ["Pet"],
+        "icons": ["b13"],
+        "label": "Giant Mole"
+      },
+      {
+        "drops": ["Shield Shard"],
+        "icons": ["b14", "b15"],
+        "label": "Crazy arch. & Chaos Fanatic"
+      },
+      {
+        "drops": ["Trident of the Seas", "Kraken tentacle", "Pet"],
+        "icons": ["b16"],
+        "label": "Kraken"
+      },
+      {
+        "drops": ["Sarachnis cudgel", "Giant egg sac", "Pristine spider silk", "Pet"],
+        "icons": ["b17"],
+        "label": "Sarachnis"
+      },
+      {
+        "drops": ["KBD Head", "Draconic Visage", "Pet"],
+        "icons": ["b18"],
+        "label": "King Black Dragon"
+      },
+      {
+        "drops": ["Crystal tool seed", "Zalcano shard", "Pet"],
+        "icons": ["b19"],
+        "label": "Zalcano"
+      },
+      {
+        "drops": ["Occult necklace", "Smoke battlestaff"],
+        "icons": ["b20"],
+        "label": "Thermy smoke devil"
+      },
+      {
+        "drops": ["Ring of 3rd Age"],
+        "icons": ["b21"],
+        "label": "The Mimic"
+      },
+      {
+        "drops": ["Elemental crown pieces", "Prayer upgrades", "Pet"],
+        "icons": ["b22"],
+        "label": "Royal Titans"
+      },
+      {
+        "drops": ["Blood Moon armour", "Blue Moon armour", "Eclipse Moon armour"],
+        "icons": ["b23"],
+        "label": "Moons of Peril"
+      },
+      {
+        "drops": ["Hallowfell", "Pet"],
+        "icons": ["b24"],
+        "label": "Mad Angel"
+      },
+      {
+        "drops": [
+          "Bandos Armour",
+          "Armadyl Armour",
+          "Zamorak Spear/Staff of the dead",
+          "Armadyl Cross Bow",
+          "Pet"
+        ],
+        "icons": ["b25"],
+        "label": "GWD bosses (Teams)"
+      },
+      {
+        "drops": ["Odium shard 3", "Malediction shard 3", "Dragon 2h sword", "Pet"],
+        "icons": ["b26"],
+        "label": "Scorpia"
+      },
+      {
+        "drops": ["Dragon pickaxe", "Dragon 2h sword", "Pet"],
+        "icons": ["b27"],
+        "label": "Chaos Elemental"
+      },
+      {
+        "drops": ["Voidwaker blade", "Dragon pickaxe", "Skull", "Pet"],
+        "icons": ["b28"],
+        "label": "Vet'ion and Calvar'ion"
+      },
+      {
+        "drops": ["Voidwaker gem", "Dragon pickaxe", "Fang"],
+        "icons": ["b29"],
+        "label": "Venenatis and Spindel"
+      },
+      {
+        "drops": ["Voidwaker hilt", "Dragon pickaxe", "Claws"],
+        "icons": ["b30"],
+        "label": "Callisto and Artio"
+      },
+      {
+        "drops": ["Berserker ring", "Archers ring", "Seers ring", "Pet"],
+        "icons": ["b31"],
+        "label": "Dagannoth Kings"
+      },
+      {
+        "drops": ["Granite hammer", "Black tourmaline core", "Pet"],
+        "icons": ["b32"],
+        "label": "Grotesque Guardians"
+      },
+      {
+        "drops": ["Pet", "Jar"],
+        "icons": ["b33"],
+        "label": "Skotizo"
+      },
+      {
+        "drops": ["Pet"],
+        "icons": ["b34"],
+        "label": "TzTok-Jad"
+      },
+      {
+        "drops": ["Zenythe", "Ballista components"],
+        "icons": ["b35"],
+        "label": "Demonic gorillas"
+      },
+      {
+        "drops": ["Tormented synapse", "Burning claw"],
+        "icons": ["b36"],
+        "label": "Tormented Demons"
+      },
+      {
+        "drops": [
+          "Crystal weapon seed",
+          "Crystal armour seed",
+          "Enhance Crystal Weapon Seed",
+          "Pet"
+        ],
+        "icons": ["b37"],
+        "label": "The Gauntlet"
+      },
+      {
+        "drops": ["Abby Dagger", "Abby Bludgeon Piece", "Abby Head", "Pet"],
+        "icons": ["b38"],
+        "label": "Abyssal Sire"
+      },
+      {
+        "drops": [
+          "Primordial crystal",
+          "Eternal crystal",
+          "Pegasian crystal",
+          "Smouldering stone",
+          "Pet"
+        ],
+        "icons": ["b39"],
+        "label": "Cerberus"
+      },
+      {
+        "drops": ["Araxyte fang", "Noxious halberd components", "Pet"],
+        "icons": ["b40"],
+        "label": "Araxxor"
+      },
+      {
+        "drops": ["Hydra's claw", "Hydra leather", "Pet"],
+        "icons": ["b41"],
+        "label": "Alchemical Hydra"
+      },
+      {
+        "drops": ["Spirit shield", "Holy elixir", "Spirit sigils", "Pet"],
+        "icons": ["b42"],
+        "label": "Corporeal Beast"
+      },
+      {
+        "drops": ["Dragon chainbody", "Dragon pickaxe", "KQ Head", "Pet"],
+        "icons": ["b43"],
+        "label": "Kalphite Queen"
+      },
+      {
+        "drops": ["Armadyl crossbow", "Saradomin hilt", "Pet"],
+        "icons": ["b44"],
+        "label": "Zilyana (Solo)"
+      },
+      {
+        "drops": ["Zamorakian hasta", "Staff of the Dead", "Zamorak hilt", "Pet"],
+        "icons": ["b45"],
+        "label": "K'ril (Solo)"
+      },
+      {
+        "drops": ["Tanzanite fang", "Magic fang", "Serpentine visage", "Pet"],
+        "icons": ["b46"],
+        "label": "Zulrah"
+      },
+      {
+        "drops": ["Vorkath's head", "Skeletal visage", "Dragonbone necklace", "Pet"],
+        "icons": ["b47"],
+        "label": "Vorkath"
+      },
+      {
+        "drops": ["Ancient icon", "Venator shard", "Pet"],
+        "icons": ["b48"],
+        "label": "Phantom Muspah"
+      },
+      {
+        "drops": ["Magus ring", "Eye of the Duke", "Virtus Piece", "Pet"],
+        "icons": ["b49"],
+        "label": "Duke Sucellus"
+      },
+      {
+        "drops": ["Crimson kisten", "Elder venator fang", "Pet"],
+        "icons": ["b50"],
+        "label": "Maggot King"
+      },
+      {
+        "drops": ["Enhanced crystal weapon seed", "Crystal armour and weapon seeds", "Pet"],
+        "icons": ["b51"],
+        "label": "The Corrupted Gauntlet"
+      },
+      {
+        "drops": ["Bellator ring", "Siren's staff", "Virtus PIece", "Pet"],
+        "icons": ["b52"],
+        "label": "The Whisperer"
+      },
+      {
+        "drops": ["Venator ring", "Leviathan's lure", "Virtus PIece", "Pet"],
+        "icons": ["b53"],
+        "label": "The Leviathan"
+      },
+      {
+        "drops": ["Ultor ring", "Executioner's axe head", "Virtus PIece", "Pet"],
+        "icons": ["b54"],
+        "label": "Vardorvis"
+      },
+      {
+        "drops": ["Torva armour", "Nihil horn", "Zaryte vambraces", "Pet"],
+        "icons": ["b55"],
+        "label": "Nex"
+      },
+      {
+        "drops": ["Oathplate armour", "Soulflame horn", "Pet"],
+        "icons": ["b56"],
+        "label": "Yama"
+      },
+      {
+        "drops": [
+          "Osmumten's fang",
+          "Lightbearer",
+          "Elidinis' ward",
+          "Masori mask",
+          "Masori body",
+          "Masori chaps",
+          "Tumeken's shadow",
+          "Pet"
+        ],
+        "icons": ["b57"],
+        "label": "Tombs of Amascut (300+)"
+      },
+      {
+        "drops": [
+          "Dexterous prayer scroll",
+          "Arcane prayer scroll",
+          "Twisted buckler",
+          "Dragon hunter crossbow",
+          "Ancestral hat",
+          "Ancestral robe top",
+          "Ancestral robe bottom",
+          "Dinh's bulwark",
+          "Dragon claws",
+          "Elder maul.png",
+          "Kodai insignia",
+          "Twisted bow"
+        ],
+        "icons": ["b58"],
+        "label": "Chambers of Xeric"
+      },
+      {
+        "drops": ["Inquisitor's equipment", "Nightmare staff", "Nightmare staff orbs", "Pet"],
+        "icons": ["b59"],
+        "label": "Nightmare & Phosani's"
+      },
+      {
+        "drops": ["Brutus slippers", "Pet"],
+        "icons": ["b60"],
+        "label": "Demonic Brutus"
+      },
+      {
+        "drops": ["Avernic treads", "Eye of Ayak", "Mokhaiotl cloth", "Pet"],
+        "icons": ["b61"],
+        "label": "Doom of Mokhaiotl"
+      },
+      {
+        "drops": [
+          "Rondache",
+          "Zorya's tome (uncharged)",
+          "Horn of Bran",
+          "Ascension crossbows",
+          "Obligator (uncharged"
+        ],
+        "icons": ["b62"],
+        "label": "The Fractured Archive"
+      },
+      {
+        "drops": [
+          "Avernic defender hilt",
+          "Ghrazi rapier",
+          "Sanguinesti staff",
+          "Justiciar faceguard",
+          "Justiciar chestguard",
+          "Justiciar legguards",
+          "Scythe of Vitur"
+        ],
+        "icons": ["b63"],
+        "label": "Theatre of Blood"
+      },
+      {
+        "drops": ["Dizana's quiver"],
+        "icons": ["b64"],
+        "label": "Sol Heredit"
+      },
+      {
+        "drops": ["Infernal Cape"],
+        "icons": ["b65"],
+        "label": "TzKal-Zuk"
+      }
+    ],
+    "about": "Dragonkins is an Old School RuneScape clan led by Nella Love and a friendly staff team. We're a mix of bossers, skillers and raiders who like playing together more than playing alone.\n\nMost weeks you'll find us chasing a Boss of the Week, grinding a Skill of the Week or racing each other across the clan bingo board. Whether you're brand new or maxed, there's a place for you here.",
+    "discord": "https://discord.gg/ztSjK9t4VW",
+    "live": true
+  },
+  "board/race": {
+    "live": true,
+    "tiles": [
+      {
+        "label": "Deranged archaeologist",
+        "color": "white",
+        "kind": "task",
+        "n": 0,
+        "icon": "b06",
+        "drops": ["Steel Ring"],
+        "jump": 0,
+        "tier": 0
+      },
+      {
+        "label": "Obor & Bryophyta",
+        "color": "yellow",
+        "kind": "task",
+        "n": 0,
+        "icon": "b04",
+        "drops": ["Hill Giant Club", "Byrophyta's  Essence"],
+        "jump": 0,
+        "tier": 0
+      },
+      {
+        "label": "Barrows",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b03",
+        "drops": ["Barrows Armor Drop"],
+        "jump": 0,
+        "tier": 0
+      },
+      {
+        "label": "Wintertodt",
+        "color": "yellow",
+        "kind": "task",
+        "n": 0,
+        "icon": "b01",
+        "drops": ["Tome of Fire", "Dragon Axe", "Pet"],
+        "jump": 10,
+        "tier": 0
+      },
+      {
+        "label": "Shellbane Gryphon",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b08",
+        "drops": ["Belle's Folly", "Pet"],
+        "jump": 0,
+        "tier": 0
+      },
+      {
+        "label": "Start Over",
+        "color": "red",
+        "kind": "restart",
+        "n": 0,
+        "icon": "",
+        "drops": [],
+        "jump": 0,
+        "tier": -1
+      },
+      {
+        "label": "The Hueycoatl",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b11",
+        "drops": ["Dragon hunter wand", "Hueycoatl hide", "Tome of Earth"],
+        "jump": 0,
+        "tier": 1
+      },
+      {
+        "label": "Repeat last tile",
+        "color": "purple",
+        "kind": "repeat",
+        "n": 0,
+        "icon": "",
+        "drops": [],
+        "jump": 0,
+        "tier": -1
+      },
+      {
+        "label": "Crazy arch. & Chaos Fanatic",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b14",
+        "drops": ["Shield Shard"],
+        "jump": 0,
+        "tier": 1
+      },
+      {
+        "label": "Kraken",
+        "color": "yellow",
+        "kind": "task",
+        "n": 0,
+        "icon": "b16",
+        "drops": ["Trident of the Seas", "Kraken tentacle", "Pet"],
+        "jump": 0,
+        "tier": 1
+      },
+      {
+        "label": "Sarachnis",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b17",
+        "drops": ["Sarachnis cudgel", "Giant egg sac", "Pristine spider silk", "Pet"],
+        "jump": 0,
+        "tier": 1
+      },
+      {
+        "label": "Complete any 2 previous tiles",
+        "color": "red",
+        "kind": "task",
+        "n": 0,
+        "icon": "",
+        "drops": [],
+        "jump": 0,
+        "tier": -1
+      },
+      {
+        "label": "King Black Dragon",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b18",
+        "drops": ["KBD Head", "Draconic Visage", "Pet"],
+        "jump": 7,
+        "tier": 2
+      },
+      {
+        "label": "GWD bosses (Teams)",
+        "color": "yellow",
+        "kind": "task",
+        "n": 0,
+        "icon": "b25",
+        "drops": [
+          "Bandos Armour",
+          "Armadyl Armour",
+          "Zamorak Spear/Staff of the dead",
+          "Armadyl Cross Bow",
+          "Pet"
+        ],
+        "jump": 0,
+        "tier": 2
+      },
+      {
+        "label": "Moons of Peril",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b23",
+        "drops": ["Blood Moon armour", "Blue Moon armour", "Eclipse Moon armour"],
+        "jump": 19,
+        "tier": 2
+      },
+      {
+        "label": "Skip 2 tiles",
+        "color": "purple",
+        "kind": "skip",
+        "n": 2,
+        "icon": "",
+        "drops": [],
+        "jump": 0,
+        "tier": -1
+      },
+      {
+        "label": "Mad Angel",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b24",
+        "drops": ["Hallowfell", "Pet"],
+        "jump": 0,
+        "tier": 2
+      },
+      {
+        "label": "Royal Titans",
+        "color": "yellow",
+        "kind": "task",
+        "n": 0,
+        "icon": "b22",
+        "drops": ["Elemental crown pieces", "Prayer upgrades", "Pet"],
+        "jump": 14,
+        "tier": 2
+      },
+      {
+        "label": "Grotesque Guardians",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b32",
+        "drops": ["Granite hammer", "Black tourmaline core", "Pet"],
+        "jump": 0,
+        "tier": 3
+      },
+      {
+        "label": "1 level in RC / Agility",
+        "color": "red",
+        "kind": "task",
+        "n": 0,
+        "icon": "",
+        "drops": ["Runecraft level", "Agility level"],
+        "jump": 0,
+        "tier": -1
+      },
+      {
+        "label": "Dagannoth Kings",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b31",
+        "drops": ["Berserker ring", "Archers ring", "Seers ring", "Pet"],
+        "jump": 0,
+        "tier": 3
+      },
+      {
+        "label": "Chaos Elemental",
+        "color": "yellow",
+        "kind": "task",
+        "n": 0,
+        "icon": "b27",
+        "drops": ["Dragon pickaxe", "Dragon 2h sword", "Pet"],
+        "jump": 27,
+        "tier": 3
+      },
+      {
+        "label": "Scorpia",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b26",
+        "drops": ["Odium shard 3", "Malediction shard 3", "Dragon 2h sword", "Pet"],
+        "jump": 0,
+        "tier": 3
+      },
+      {
+        "label": "Back 2 tiles",
+        "color": "purple",
+        "kind": "back",
+        "n": 2,
+        "icon": "",
+        "drops": [],
+        "jump": 0,
+        "tier": -1
+      },
+      {
+        "label": "Abyssal Sire",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b38",
+        "drops": ["Abby Dagger", "Abby Bludgeon Piece", "Abby Head", "Pet"],
+        "jump": 0,
+        "tier": 4
+      },
+      {
+        "label": "Araxxor",
+        "color": "yellow",
+        "kind": "task",
+        "n": 0,
+        "icon": "b40",
+        "drops": ["Araxyte fang", "Noxious halberd components", "Pet"],
+        "jump": 21,
+        "tier": 4
+      },
+      {
+        "label": "Tormented Demons",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b36",
+        "drops": ["Tormented synapse", "Burning claw"],
+        "jump": 0,
+        "tier": 4
+      },
+      {
+        "label": "Demonic gorillas",
+        "color": "yellow",
+        "kind": "task",
+        "n": 0,
+        "icon": "b35",
+        "drops": ["Zenythe", "Ballista components"],
+        "jump": 0,
+        "tier": 4
+      },
+      {
+        "label": "Clue worth over 500k",
+        "color": "green",
+        "kind": "task",
+        "n": 0,
+        "icon": "",
+        "drops": [],
+        "jump": 0,
+        "tier": -1
+      },
+      {
+        "label": "TzTok-Jad",
+        "color": "yellow",
+        "kind": "task",
+        "n": 0,
+        "icon": "b34",
+        "drops": ["Pet"],
+        "jump": 0,
+        "tier": 4
+      },
+      {
+        "label": "Corporeal Beast",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b42",
+        "drops": ["Spirit shield", "Holy elixir", "Spirit sigils", "Pet"],
+        "jump": 35,
+        "tier": 5
+      },
+      {
+        "label": "Repeat last tile",
+        "color": "purple",
+        "kind": "repeat",
+        "n": 0,
+        "icon": "",
+        "drops": [],
+        "jump": 0,
+        "tier": -1
+      },
+      {
+        "label": "Zilyana (Solo)",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b44",
+        "drops": ["Armadyl crossbow", "Saradomin hilt", "Pet"],
+        "jump": 0,
+        "tier": 5
+      },
+      {
+        "label": "Kalphite Queen",
+        "color": "yellow",
+        "kind": "task",
+        "n": 0,
+        "icon": "b43",
+        "drops": ["Dragon chainbody", "Dragon pickaxe", "KQ Head", "Pet"],
+        "jump": 30,
+        "tier": 5
+      },
+      {
+        "label": "Zulrah",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b46",
+        "drops": ["Tanzanite fang", "Magic fang", "Serpentine visage", "Pet"],
+        "jump": 0,
+        "tier": 5
+      },
+      {
+        "label": "Jar Drop",
+        "color": "red",
+        "kind": "task",
+        "n": 0,
+        "icon": "",
+        "drops": [],
+        "jump": 0,
+        "tier": -1
+      },
+      {
+        "label": "Tombs of Amascut (300+)",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b57",
+        "drops": [
+          "Osmumten's fang",
+          "Lightbearer",
+          "Elidinis' ward",
+          "Masori mask",
+          "Masori body",
+          "Masori chaps",
+          "Tumeken's shadow",
+          "Pet"
+        ],
+        "jump": 0,
+        "tier": 6
+      },
+      {
+        "label": "The Whisperer",
+        "color": "yellow",
+        "kind": "task",
+        "n": 0,
+        "icon": "b52",
+        "drops": ["Bellator ring", "Siren's staff", "Virtus PIece", "Pet"],
+        "jump": 43,
+        "tier": 6
+      },
+      {
+        "label": "The Leviathan",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b53",
+        "drops": ["Venator ring", "Leviathan's lure", "Virtus PIece", "Pet"],
+        "jump": 0,
+        "tier": 6
+      },
+      {
+        "label": "Skip 2 tiles",
+        "color": "purple",
+        "kind": "skip",
+        "n": 2,
+        "icon": "",
+        "drops": [],
+        "jump": 0,
+        "tier": -1
+      },
+      {
+        "label": "Vardorvis",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b54",
+        "drops": ["Ultor ring", "Executioner's axe head", "Virtus PIece", "Pet"],
+        "jump": 0,
+        "tier": 6
+      },
+      {
+        "label": "Maggot King",
+        "color": "yellow",
+        "kind": "task",
+        "n": 0,
+        "icon": "b50",
+        "drops": ["Crimson kisten", "Elder venator fang", "Pet"],
+        "jump": 0,
+        "tier": 6
+      },
+      {
+        "label": "Demonic Brutus",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b60",
+        "drops": ["Brutus slippers", "Pet"],
+        "jump": 0,
+        "tier": 7
+      },
+      {
+        "label": "Back 2 tiles",
+        "color": "purple",
+        "kind": "back",
+        "n": 2,
+        "icon": "",
+        "drops": [],
+        "jump": 0,
+        "tier": -1
+      },
+      {
+        "label": "Sol Heredit",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b64",
+        "drops": ["Dizana's quiver"],
+        "jump": 39,
+        "tier": 7
+      },
+      {
+        "label": "Nightmare & Phosani's",
+        "color": "yellow",
+        "kind": "task",
+        "n": 0,
+        "icon": "b59",
+        "drops": ["Inquisitor's equipment", "Nightmare staff", "Nightmare staff orbs", "Pet"],
+        "jump": 0,
+        "tier": 7
+      },
+      {
+        "label": "Theatre of Blood",
+        "color": "blue",
+        "kind": "task",
+        "n": 0,
+        "icon": "b63",
+        "drops": [
+          "Avernic defender hilt",
+          "Ghrazi rapier",
+          "Sanguinesti staff",
+          "Justiciar faceguard",
+          "Justiciar chestguard",
+          "Justiciar legguards",
+          "Scythe of Vitur"
+        ],
+        "jump": 0,
+        "tier": 7
+      },
+      {
+        "label": "Chambers of Xeric",
+        "color": "white",
+        "kind": "task",
+        "n": 0,
+        "icon": "b58",
+        "drops": [
+          "Dexterous prayer scroll",
+          "Arcane prayer scroll",
+          "Twisted buckler",
+          "Dragon hunter crossbow",
+          "Ancestral hat",
+          "Ancestral robe top",
+          "Ancestral robe bottom",
+          "Dinh's bulwark",
+          "Dragon claws",
+          "Elder maul.png",
+          "Kodai insignia",
+          "Twisted bow"
+        ],
+        "jump": 0,
+        "tier": 7
+      }
+    ]
+  },
+  "board/botw": {
+    "end": "2026-12-09",
+    "entries": [],
+    "icon": "b03",
+    "start": "2026-12-01",
+    "title": "Barrows"
+  },
+  "board/events": {
+    "list": [
+      {
+        "date": "2026-12-05",
+        "desc": "",
+        "id": "mxansl0y",
+        "img": "",
+        "status": "ended",
+        "time": "8am utc",
+        "title": "Clan"
+      }
+    ]
+  },
+  "board/history": {
+    "weeks": [
+      {
+        "end": "",
+        "entries": [
+          {
+            "name": "Minferno",
+            "score": 1
+          }
+        ],
+        "icon": "b51",
+        "id": "mxaqstn3",
+        "start": "",
+        "title": "The Corrupted Gauntlet",
+        "type": "botw"
+      }
+    ]
+  },
+  "race/t0": {
+    "finished": false,
+    "finishedAt": 0,
+    "log": [],
+    "pos": 0
+  },
+  "race/t1": {
+    "finished": false,
+    "finishedAt": 0,
+    "log": [
+      {
+        "admin": false,
+        "at": 1796492926407,
+        "drop": "Steel Ring",
+        "fin": false,
+        "from": 0,
+        "note": "",
+        "roll": 1,
+        "to": 1
+      },
+      {
+        "at": 1796493068445,
+        "drop": "Hill Giant Club",
+        "from": 1,
+        "note": "",
+        "roll": 3,
+        "to": 4
+      }
+    ],
+    "pos": 4
+  },
+  "race/t2": {
+    "finished": false,
+    "finishedAt": 0,
+    "log": [],
+    "pos": 0
+  },
+  "race/t3": {
+    "finished": false,
+    "finishedAt": 0,
+    "log": [],
+    "pos": 0
+  }
+}
