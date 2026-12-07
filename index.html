@@ -1625,11 +1625,11 @@ function renderCal(){if(!$("calYear"))return;
  const sd=pd(calSel),on=calOn(items,calSel);
  const li=on.map(i=>{const [cn,cc]=CAL_CATS[i.cat];const rng=i.start!==i.end?`${pd(i.start).toLocaleDateString(undefined,{day:"numeric",month:"short"})} to ${pd(i.end).toLocaleDateString(undefined,{day:"numeric",month:"short"})}`:"";
   return `<li style="--c:${cc}"><span class="ct">${cn}</span><h4>${i.cat==="bday"?CAKE:""}${esc(i.title)}</h4>${rng||i.time?`<p>${[rng,i.time?esc(i.time):""].filter(Boolean).join(" · ")}</p>`:""}${i.desc?`<p>${esc(i.desc)}</p>`:""}${i.ev&&isAdmin?`<button class="btn" type="button" data-ev="${esc(i.id)}">Edit</button>`:""}${!i.ev&&(i.cat==="botw"||i.cat==="sotw")?`<p><a href="#leaderboards" style="color:var(--gold2)">See the hiscores</a></p>`:""}</li>`}).join("");
- const up=items.filter(i=>i.end>=today&&!calOn([i],calSel).length).slice(0,6);
+ const soon=ymd(new Date(Date.now()+60*864e5)),up=items.filter(i=>i.end>=today&&!calOn([i],calSel).length&&(i.cat!=="bday"||i.start<=soon)).slice(0,6);
  $("calDay").innerHTML=`<h3>${sd.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})}</h3><p class="dsub">${calSel===today?"Today":sd.getFullYear()}</p>
   <ul class="cev">${li||`<li class="none">Nothing on this day.</li>`}</ul>
   ${isAdmin?`<button class="btn gold" type="button" id="calAddDay" style="width:100%;margin-bottom:16px">Add event on this day</button>`:""}
-  ${up.length?`<div class="calup"><h4>Coming up</h4><ol>${up.map(i=>`<li><button type="button" data-cd="${i.start<today?today:i.start}" style="--c:${CAL_CATS[i.cat][1]}"><span class="d">${pd(i.start<today?today:i.start).toLocaleDateString(undefined,{day:"numeric",month:"short"})}</span><span class="t">${i.cat==="bday"?CAKE:""}${esc(i.title)}</span></button></li>`).join("")}</ol></div>`:""}`}
+  ${up.length?`<div class="calup"><h4>Coming up</h4><ol>${up.map(i=>`<li><button type="button" data-cd="${i.start<today?today:i.start}" style="--c:${CAL_CATS[i.cat][1]}"><span class="d">${(d=>d.toLocaleDateString(undefined,d.getFullYear()===new Date().getFullYear()?{day:"numeric",month:"short"}:{day:"numeric",month:"short",year:"2-digit"}))(pd(i.start<today?today:i.start))}</span><span class="t">${i.cat==="bday"?CAKE:""}${esc(i.title)}</span></button></li>`).join("")}</ol></div>`:""}`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cd]");if(!b)return;calSel=b.dataset.cd;const y=+calSel.slice(0,4);calYr=y;renderCal();
  if(b.closest(".calup")){const t=document.querySelector(`.cd[data-cd="${calSel}"]`);t&&t.scrollIntoView({block:"center",behavior:"smooth"});}
  else if(innerWidth<=1000)$("calDay").scrollIntoView({block:"start",behavior:"smooth"})});
