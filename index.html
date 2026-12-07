@@ -1134,6 +1134,42 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;max-width:1
 .tick{position:absolute;right:4%;top:4%;width:28%;aspect-ratio:1;border-radius:50%;background:var(--ok);border:2px solid var(--edge);
  display:grid;place-items:center}
 .tick svg{width:62%}
+
+/* bingo celebrations */
+.bfx{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:visible}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bfx .seal{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);animation:sealslam .55s cubic-bezier(.2,1.4,.35,1) forwards}
+.bfx .seal b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:4px solid #ffcf5a;box-shadow:0 0 0 3px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,207,90,.5),0 0 22px rgba(255,200,80,.7);color:#ffcf5a;font:700 clamp(12px,1.8vw,22px)/1 'Pixelify Sans',monospace;letter-spacing:.04em;text-shadow:0 2px 0 #3a2200;background:radial-gradient(circle,rgba(255,200,80,.25),rgba(255,200,80,0) 70%);transform:rotate(-14deg)}
+@keyframes sealslam{0%{opacity:0;transform:translate(-50%,-50%) scale(2.6) rotate(25deg)}55%{opacity:1;transform:translate(-50%,-50%) scale(.9) rotate(-4deg)}75%{transform:translate(-50%,-50%) scale(1.06)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.15)}}
+.bfx .ink{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);transform:translate(-50%,-50%);animation:inkfly .7s cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes inkfly{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}}
+.bfx .ring{position:absolute;border-radius:50%;border:3px solid #8ac1ff;transform:translate(-50%,-50%) scale(.3);animation:ringout .7s ease-out forwards}
+@keyframes ringout{to{transform:translate(-50%,-50%) scale(1.9);opacity:0}}
+.board.shake{animation:bshake .35s ease-in-out}
+@keyframes bshake{20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,1px)}80%{transform:translate(1px,0)}}
+.bfx .lglow{position:absolute;border-radius:12px;transform:translate(-50%,-50%);box-shadow:0 0 0 3px #ffe07a,0 0 30px 8px rgba(255,215,90,.85);animation:lglow 1.4s ease-out var(--d) both}
+@keyframes lglow{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+.bfx .beam{position:absolute;height:10px;border-radius:6px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(255,224,122,0),#fff3c4,rgba(255,224,122,0));box-shadow:0 0 18px 6px rgba(255,210,90,.7);animation:beam .9s ease-out .1s both}
+@keyframes beam{0%{opacity:0;clip-path:inset(0 100% 0 0)}40%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:0;clip-path:inset(0 0 0 0)}}
+.bigfx{position:fixed;inset:0;z-index:60;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.bigfx .word{display:flex;gap:clamp(4px,1.2vw,14px);filter:drop-shadow(0 6px 0 #071322) drop-shadow(0 0 24px rgba(255,200,80,.6))}
+.bigfx .word span{display:grid;place-items:center;width:clamp(48px,10vw,120px);aspect-ratio:1;border-radius:18%;background:linear-gradient(#ffe58a,#d8a32e);border:4px solid #fff3c4;color:#3a2200;font:700 clamp(32px,7vw,88px)/1 'Pixelify Sans',monospace;animation:ldrop .6s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*.12s)}
+.bigfx .word span:nth-child(2n){background:linear-gradient(#a8d3ff,#3f86d6);color:#04203f}
+.bigfx .sub{margin-top:14px;text-align:center;font:700 clamp(18px,3vw,32px)/1.2 'Chakra Petch',system-ui,sans-serif;color:#fff;text-shadow:0 3px 0 #071322,0 0 18px rgba(90,156,232,.9);animation:subin .5s ease-out .75s both}
+.bigfx .wrap{display:flex;flex-direction:column;align-items:center;animation:bigout .5s ease-in var(--out) forwards}
+@keyframes ldrop{0%{opacity:0;transform:translateY(-60vh) rotate(-20deg)}70%{opacity:1;transform:translateY(8px) rotate(4deg)}100%{transform:none}}
+@keyframes subin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes bigout{to{opacity:0;transform:scale(1.15)}}
+.bigfx .conf{position:absolute;top:-4vh;left:var(--x);width:var(--w);height:calc(var(--w)*1.6);background:var(--c);border-radius:2px;animation:conf var(--t) linear var(--d) forwards}
+@keyframes conf{to{transform:translate(var(--dx),110vh) rotate(var(--r));}}
+.bigfx .flash{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,230,150,.55),rgba(255,230,150,0) 60%);animation:bflash 1s ease-out forwards}
+@keyframes bflash{from{opacity:1}to{opacity:0}}
+.bigfx .fw{position:absolute;left:var(--x);top:var(--y);width:6px;height:6px}
+.bigfx .fw i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);animation:fwb 1.2s cubic-bezier(.1,.7,.3,1) var(--d) both}
+@keyframes fwb{0%{transform:none;opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.board.wave .tile{animation:twave .7s ease-in-out both;animation-delay:calc(var(--k)*45ms)}
+@keyframes twave{50%{transform:translateY(-10px) rotateY(180deg);filter:brightness(1.5)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.bfx,.bigfx .conf,.bigfx .fw,.board.wave .tile{display:none!important;animation:none!important}.board.shake{animation:none}.bigfx .word span,.bigfx .sub,.bigfx .wrap{animation-duration:.01s!important;animation-delay:0s!important}}
 .tile.stamp .tick{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{from{transform:scale(2.4);opacity:0}to{transform:scale(1);opacity:1}}
 .rh{display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 clamp(11px,1.4vw,17px)/1 'Chakra Petch',system-ui,sans-serif;color:var(--gold2);padding:0 2px}
@@ -1146,8 +1182,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;max-width:1
 .sample{text-align:center;font-size:13px;color:var(--mute);margin:10px 0 0}
 </style>
 <main>
-<section aria-label="Bingo board">
-  <div class="board" id="board"></div>
+<section aria-label="Bingo board" style="position:relative">
+  <div class="board" id="board"></div><div class="bfx" id="bfx" aria-hidden="true"></div><div class="sr" id="bfxSay" role="status" aria-live="polite"></div>
   <p class="sample">The board shows 25 of the 64 boss tiles. “Edit board” shows all 64 so you can rename a tile, change its icon or set its drops. “Randomise board” picks a new 25, keeping each row's difficulty.</p>
 </section>
 
@@ -2286,10 +2322,39 @@ $("dropCancel").addEventListener("click",()=>$("dropDlg").close());
 $("dropForm").addEventListener("submit",e=>{e.preventDefault();const v=$("dropSel").value;
  if(v===""){$("dropErr").textContent="Choose a drop first.";return}
  $("dropDlg").close();stamp(dropTile,cfg.tiles[dropTile].drops[+v])});
+
+/* ---------- Bingo celebrations ---------- */
+const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tileRect(i){const b=document.querySelector(`#board .tile[data-i="${i}"]`),host=$("bfx").getBoundingClientRect();if(!b)return null;const r=b.getBoundingClientRect();return{x:r.left-host.left+r.width/2,y:r.top-host.top+r.height/2,w:r.width,h:r.height}}
+function fxAdd(html,ms){const d=document.createElement("div");d.innerHTML=html;const nodes=[...d.children];nodes.forEach(n=>$("bfx").appendChild(n));setTimeout(()=>nodes.forEach(n=>n.remove()),ms)}
+function fxStamp(i){if(RM())return;const r=tileRect(i);if(!r)return;const c=color(cfg.teams[team]?.color||"#5a9ce8");
+ let h=`<span class="ring" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.w}px"></span><span class="seal" style="left:${r.x}px;top:${r.y}px;width:${r.w*.82}px;height:${r.w*.82}px"><b>DK</b></span>`;
+ for(let k=0;k<12;k++){const a=k/12*Math.PI*2+Math.random()*.4,dist=r.w*(.55+Math.random()*.5);h+=`<span class="ink" style="left:${r.x}px;top:${r.y}px;--s:${4+Math.random()*6}px;--c:${k%3?c:"#ffcf5a"};--dx:${Math.cos(a)*dist}px;--dy:${Math.sin(a)*dist}px"></span>`}
+ fxAdd(h,900);const bd=$("board");bd.classList.remove("shake");void bd.offsetWidth;bd.classList.add("shake");setTimeout(()=>bd.classList.remove("shake"),400)}
+function fxLines(lines){if(RM())return;let h="";
+ lines.forEach((ln,li)=>{const rs=ln.map(tileRect).filter(Boolean);if(rs.length<5)return;
+  rs.forEach((r,k)=>{h+=`<span class="lglow" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;--d:${li*.25+k*.09}s"></span>`});
+  const a=rs[0],b=rs[4],len=Math.hypot(b.x-a.x,b.y-a.y),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+  h+=`<span class="beam" style="left:${a.x}px;top:${a.y-5}px;width:${len}px;transform:rotate(${ang}deg)"></span>`});
+ fxAdd(h,2200)}
+function fxBig(letters,sub,big){const el=document.createElement("div");el.className="bigfx";const out=big?3.6:2.2;
+ const cols=["#ffcf5a","#8ac1ff","#5a9ce8","#ff7ab8","#7be08f","#ffffff","#c77dff"];let conf="";
+ const n=RM()?0:(big?140:60);for(let k=0;k<n;k++)conf+=`<i class="conf" style="--x:${Math.random()*100}%;--w:${5+Math.random()*7}px;--c:${cols[k%cols.length]};--t:${1.8+Math.random()*1.8}s;--d:${Math.random()*(big?1.2:.5)}s;--dx:${(Math.random()-.5)*30}vw;--r:${(Math.random()-.5)*1440}deg"></i>`;
+ let fw="";if(big&&!RM())for(let f=0;f<6;f++){const x=10+Math.random()*80,y=10+Math.random()*45,d=.3+f*.35;fw+=`<span class="fw" style="--x:${x}%;--y:${y}%">`+Array.from({length:16},(_,k)=>{const a=k/16*Math.PI*2,dist=70+Math.random()*60;return`<i style="--c:${cols[(f+k)%cols.length]};--dx:${Math.cos(a)*dist}px;--dy:${Math.sin(a)*dist}px;--d:${d}s"></i>`}).join("")+`</span>`}
+ el.innerHTML=`${big?'<span class="flash"></span>':""}${fw}${conf}<div class="wrap" style="--out:${out}s"><div class="word">${[...letters].map((ch,k)=>`<span style="--i:${k}">${esc(ch)}</span>`).join("")}</div><div class="sub">${esc(sub)}</div></div>`;
+ document.body.appendChild(el);setTimeout(()=>el.remove(),(out+.6)*1000+(big?1500:800))}
+function celebrate(i,s0,s1){if(i!=null)fxStamp(i);
+ const L=layout(),fresh=i==null?[]:LINES5.map(l=>l.map(p=>L[p])).filter(l=>l.includes(i)&&l.every(x=>has(team,x)));
+ if(s1.tiles===L.length&&s0.tiles<L.length){if(fresh.length)setTimeout(()=>fxLines(fresh),300);
+  setTimeout(()=>{const bd=$("board");if(!RM()){bd.classList.add("wave");[...bd.querySelectorAll(".tile")].forEach((t,k)=>t.style.setProperty("--k",k));setTimeout(()=>bd.classList.remove("wave"),2200)}fxBig("BLACKOUT",`${cfg.teams[team]?.name||"Your team"} completed the whole board!`,true)},900);
+  $("bfxSay").textContent="Board complete! Every tile is stamped.";return}
+ if(s1.bingos>s0.bingos){setTimeout(()=>fxLines(fresh.length?fresh:[]),300);setTimeout(()=>fxBig("BINGO",s1.bingos-s0.bingos>1?`${s1.bingos-s0.bingos} lines at once! +${5*(s1.bingos-s0.bingos)} points`:`Line complete! +5 points`,false),550);
+  $("bfxSay").textContent=`Bingo! ${s1.bingos} line${s1.bingos===1?"":"s"} complete.`}}
 async function stamp(i,drop){
- const k=key(team,i), on=!marks.has(k);
+ const k=key(team,i), on=!marks.has(k), s0=score(team);
  if(on){marks.add(k);info.set(k,{drop,at:Date.now()});lastStamp=i;if(drop)say(`Stamped with ${drop}.`)}else{marks.delete(k);info.delete(k)}
  render();
+ if(on)try{celebrate(i,s0,score(team))}catch(x){console.error(x)}
  if(!db)return;
  try{
   const ref=db.doc("marks/"+k);
