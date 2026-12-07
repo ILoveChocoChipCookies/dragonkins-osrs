@@ -1,54 +1,71 @@
 # Dragonkins OSRS
 
-The Dragonkins clan website: Home, Events (Bingo, Tile Race, weekly competitions), Leaderboards, Discord, Support and Who are we.
+The website for **Dragonkins**, an Old School RuneScape clan (est. 30 November 2024). It is live at **<https://dragonkinsosrs.com>**.
+
 Board designed and created by Nella Love.
 
-This folder is a snapshot of the site as of 5 December 2026. It includes the teams, bingo tiles and drop lists, staff team, the 48-tile Tile Race board, Boss of the Week, hiscores, events and the Discord invite link.
+## What's on the site
 
-## Run it on localhost
+| Page (URL hash) | What it does |
+|---|---|
+| Home (`#home`) | Hero artwork, clan intro, staff team, clan memories slideshow, live event summary, optional Discord chat |
+| Events (`#events`) | List of clan events, with links to the three games below |
+| Bingo (`#bingo`) | 5×5 team bingo board drawn from a 64-tile pool. Teams stamp tiles and pick the drop they got |
+| Tile Race (`#race`) | Snakes-and-ladders style race on a 16–64 tile board, rolled with a d4 |
+| Nella Says (`#says`) | "Simon says" game: players are dealt OSRS tasks, some of them traps |
+| Calendar (`#calendar`) | Year calendar of events, Boss/Skill of the Week and the clan birthday |
+| Leaderboards (`#leaderboards`) | Boss of the Week, Skill of the Week and all-time clan hiscores, fed by Wise Old Man |
+| Members (`#members`) | Clan roster from Wise Old Man: levels, EHP/EHB, collection log, clan points |
+| Rank tracker (`#ranks`) | Clan rank ladder, special ranks and who is due a promotion |
+| Discord (`#discord`) | Discord invite |
+| Support (`#support`) | Ways to support the clan |
 
-You need a small local web server. Opening `index.html` by double-clicking won't work properly, because browsers block the team helm images on `file://` pages.
+## How it's built
 
-With Python installed, open a terminal in this folder and run:
+It's a static site with **no build step**:
+
+- `index.html` holds every page, all the CSS and all the JavaScript (about 2,700 lines).
+- `supabase-db.js` connects the page to a **Supabase** project. Every visitor sees the same live data, and clan staff sign in to edit.
+- GitHub Actions publishes the repository to **GitHub Pages** on every push to `main`. `CNAME` points it at `dragonkinsosrs.com`.
+
+For more detail, see:
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the page is put together, with a map of `index.html`
+- [docs/DATA-MODEL.md](docs/DATA-MODEL.md): every piece of data the site stores and who can change it
+- [docs/OPERATIONS.md](docs/OPERATIONS.md): running locally, deploying, admins, settings and outside services
+- [docs/REFACTOR-PLAN.md](docs/REFACTOR-PLAN.md): known problems and a step-by-step plan to make the code easier to read
+
+## Run it locally
+
+Browsers block parts of the page on `file://`, so serve the folder with a small web server:
 
 ```
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000> in your browser.
+Then open <http://localhost:8000>. No Python? With Node.js installed, run `npx serve` instead, or use the VS Code "Live Server" extension.
 
-Other options: the "Live Server" extension in VS Code, or `npx serve` if you have Node.js.
-
-## Put it on GitHub Pages
-
-1. Create a new repository on GitHub, for example `dragonkins-osrs`.
-2. Upload everything in this folder to the repository's main branch, including the `icons` folder and the `.nojekyll` file.
-3. In the repository, go to **Settings → Pages**. Under "Build and deployment", choose **Deploy from a branch**, pick `main` and `/ (root)`, then save.
-4. After a minute the site is live at `https://<your-username>.github.io/dragonkins-osrs/`.
-
-## How data works in this version
-
-The live version on Claude kept one shared board for everyone. This standalone copy has no server, so:
-
-- **Each browser keeps its own copy.** Stamps, drops, leaderboards, staff and settings are saved in that browser's local storage, starting from the snapshot. Other players won't see your changes.
-- **Everyone is an admin.** The Edit board, Edit teams, Reset marks, staff, leaderboard and Discord controls are open to anyone using the page, because there are no accounts.
-- **Event pictures** uploaded on the claude.ai site don't carry over; add them again by editing the event.
-- **Team passwords still work** the same soft way as before. Team Dragon's password carries over.
-- **Starting over:** to go back to the snapshot, open the browser console (F12) and run `DK_resetLocal()`.
-
-To make it a shared live site again, the page needs a backend (for example Firebase or Supabase) in place of `local-db.js`. The rest of the page already talks to its data through that one file.
+**Be careful:** a local copy talks to the **live** Supabase database. If you sign in as an admin locally, your changes appear on the real site. See [docs/OPERATIONS.md](docs/OPERATIONS.md#local-development) for ways to work offline.
 
 ## Files
 
-| File | What it is |
+| Path | What it is |
 |---|---|
-| `index.html` | The whole site: layout, styles and code |
-| `local-db.js` | Local data layer and the saved snapshot |
-| `icons/` | The 66 boss icons used on the board |
-| `helm-*.png` | The pieces that make the coloured team helms |
-| `*.jpg`, `*.png` in the main folder | Artwork and backgrounds for each page |
+| `index.html` | The whole site: markup, styles and code |
+| `supabase-db.js` | Data layer: Supabase client, live updates, admin check, picture uploads, site settings (`DK_WOM`, `DK_CHAT`) |
+| `local-db.js` | Old offline data layer with a 5 Dec 2026 data snapshot. **Not loaded by the page any more.** Kept for reference and offline testing |
+| `icons/b00–b65.png` | The 66 boss and activity icons used on the bingo board, race and hiscores |
+| `skills/` | OSRS skill icons (Skill of the Week, members page) |
+| `staff/` | Staff portraits for the home page |
+| `memories/` | Built-in photos for the clan memories slideshow |
+| `helm-*.png` | Layers that build the coloured team helms |
+| `nella-*.png` | Layers of the animated Nella figure on the Nella Says page |
+| `*-bg*.jpg/png`, `home-*`, `sup-*` | Page backgrounds and artwork |
+| `og-image.jpg` | Picture used when the site is shared on Discord and social media |
+| `CNAME` | Custom domain for GitHub Pages |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+| `.github/workflows/pages.yml` | Deploys the site to GitHub Pages |
 
 ## Artwork
 
-The boss icons and background images come from images supplied for the clan and from Old School RuneScape fan art. If you make the repository public, check that you're happy sharing them, and credit the artists where you can.
+The boss icons and background images come from images supplied for the clan and from Old School RuneScape fan art. Credit the artists where you can. Clan symbols and account-type icons load from the OSRS Wiki at runtime.
