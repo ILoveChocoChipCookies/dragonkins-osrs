@@ -36,7 +36,7 @@ For more detail, see:
 
 ## Run it locally
 
-You need Node.js 26 or newer.
+You need Node.js 22.22 or newer.
 
 ```
 npm ci

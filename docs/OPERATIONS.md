@@ -4,7 +4,7 @@ How to run, deploy and look after the site.
 
 ## Local development
 
-**You need Node.js 26 or newer.** In the repository folder, run `npm ci` once, then `npm run dev`, and open <http://localhost:5173/>. See [UPGRADING.md](UPGRADING.md) for the other commands.
+**You need Node.js 22.22 or newer.** In the repository folder, run `npm ci` once, then `npm run dev`, and open <http://localhost:5173/>. See [UPGRADING.md](UPGRADING.md) for the other commands.
 
 `npm run build` writes the finished site to `dist/`; `npm run preview` serves that build at <http://localhost:4173/>.
 

@@ -21,6 +21,13 @@ If you are an AI agent and your user's copy of the repository is from before thi
 7. **Point out what no longer works** ([Things that no longer work](#things-that-no-longer-work)), especially editing `index.html` for page content, opening it straight from disk and `python -m http.server`.
 8. **Offer to make changes for them.** Most users will want to describe what they want and let you find the right file. Before you push anything, tell them what will change on the live site and get a clear yes.
 
+**If you run in a cloud environment** (for example Claude Code on the web) rather than on your user's computer, adapt the steps using [Working in a cloud environment](#working-in-a-cloud-environment):
+
+- In step 2, `git status` only shows your fresh copy. Ask whether they have old work on a branch or on their own computer.
+- In step 4, check the Node.js version yourself; there's nothing for them to install.
+- Skip step 5: they can't open your `localhost`.
+- In step 6, explain the pull request routine instead of pushing to `main`.
+
 Keep each message short, and stop after each step to check they're following. Don't paste this whole section at them.
 
 ### What changed, in short
@@ -80,7 +87,7 @@ Changes made to the real site through its admin tools (bingo tiles, events, play
 
 ### One-time setup
 
-1. **Node.js 26 or newer.** Check by typing `node --version` in a terminal (in VS Code: *Terminal → New Terminal*). If it says "not recognized" or shows a number below 26, install the current version from <https://nodejs.org/>, then close and reopen the terminal (and VS Code) so it's found. You no longer need Python for this site.
+1. **Node.js 22.22 or newer.** Check by typing `node --version` in a terminal (in VS Code: *Terminal → New Terminal*). If it says "not recognized" or shows a version below 22.22, install the LTS version from <https://nodejs.org/>, then close and reopen the terminal (and VS Code) so it's found. You no longer need Python for this site.
 2. **Install the packages:** in the repository folder, run `npm ci`. This downloads the libraries the site uses into a `node_modules/` folder (a few minutes the first time; git ignores that folder). Run it again whenever `package.json` or `package-lock.json` changes after a pull.
 3. **Browser for the tests (optional).** `npm run check` opens a hidden browser to try the site. Either run `npx playwright install chromium` once, or on Windows use Edge, which is already installed, by running the check like this in PowerShell: `$env:PLAYWRIGHT_CHANNEL='msedge'; npm run check`.
 
@@ -96,6 +103,18 @@ On Windows, if PowerShell says *"running scripts is disabled on this system"* wh
 **Testing is safe now:** on `localhost` the site uses its own copy of the data, saved in your browser, and everyone counts as an admin, so every editing tool is open. Nothing you do there reaches the real site, which wasn't true before. The bingo page's status line says **"Local copy · changes are saved in this browser only."** Only an address with `?db=live` (before the `#`) uses the real database; avoid it unless you mean to change live data. To reset the test copy, see [OPERATIONS.md](OPERATIONS.md#local-data-by-default).
 
 **Most content doesn't need code at all.** Bingo tiles and teams, events, staff, Boss/Skill of the Week, race and Nella Says players, Billionaire players and the Discord invite are all edited on the live site by a signed-in admin, as before.
+
+### Working in a cloud environment
+
+Some developers work through an AI agent in a cloud environment, such as Claude Code on the web, instead of on their own computer. The agent runs the commands on its own fresh copy of the repository, so nothing needs installing on your computer. Most of the steps above still apply, with these differences:
+
+- **Node.js is already there.** Cloud environments come with Node.js 22, which you can't change. The site needs 22.22 or newer; the agent checks with `node --version`. If it's older, `npm ci` warns about an "unsupported engine": tell the clan's developers rather than working around it.
+- **Every session starts from GitHub.** The agent runs `npm ci` at the start of each session. Changes that are only on your own computer, or were never pushed, aren't there. Commit and push work to a branch before a session ends, or it's lost.
+- **Old work from before the update:** if it's on a branch you pushed, the agent can redo it in the new files from that branch, as in step 4 of [Bringing over your own changes](#bringing-over-your-own-changes). If it's only on your computer, push it to a branch first (steps 1 and 2 there, then `git push -u origin my-old-changes`).
+- **You can't open the agent's `localhost`.** The agent checks its changes with `npm run check` instead. To see a change yourself before it goes live, pull its branch on a computer with Node.js and run `npm run dev`.
+- **The test browser:** `npm run check` needs one. The agent runs `npx playwright install --with-deps chromium` once per session. If the environment blocks that download, the agent runs the other checks (`npm run lint`, `npm run format:check`, `npm test`, `npm run build`), and GitHub runs the browser tests on the pull request.
+- **Data stays safe:** the agent's test server uses the local copy of the data, as on your own computer. Pictures stored in Supabase may not show if the environment blocks outside websites; that's expected.
+- **Push to a branch and open a pull request,** never push straight to `main`. GitHub runs all the checks on the pull request without changing the live site. The change goes live when the pull request is merged into `main`.
 
 ### Where things are now
 
@@ -144,6 +163,7 @@ For agents: a name from the old `index.html` is usually easy to find by searchin
 ### If something goes wrong
 
 - **`node` or `npm` "is not recognized":** Node.js isn't installed, or the terminal was opened before it was. Install it, then reopen the terminal and VS Code.
+- **`npm ci` warns about an "unsupported engine" (`EBADENGINE`):** Node.js is older than 22.22. Install the LTS version from <https://nodejs.org/> (in a cloud environment, see [Working in a cloud environment](#working-in-a-cloud-environment)).
 - **"Port 5173 is already in use":** the site is already running in another terminal. Use that one, or stop it with `Ctrl+C` there.
 - **`git pull` says your local changes "would be overwritten":** nothing is lost; see [Bringing over your own changes](#bringing-over-your-own-changes).
 - **The page is blank or says it can't find a module after a pull:** run `npm ci` again, then restart `npm run dev`.
@@ -156,7 +176,7 @@ For agents: a name from the old `index.html` is usually easy to find by searchin
 
 - **The site is the React app,** at the repository root: `index.html` (entry page), `src/` (the app) and `public/` (styles, images, data files). `npm run build` writes it to `dist/`, which is what GitHub Pages serves. The old hand-written `index.html`, `supabase-db.js` and `local-db.js` are gone.
 - **Fixes and changes go into `src/`** (and `public/css/` for styles). Content such as bingo tiles, events and players is still edited on the site by admins.
-- **Commands** (in the repository folder, Node.js 26+): `npm ci` once, `npm run dev` (<http://localhost:5173/>), `npm run check` before pushing (lint, formatting, unit tests, build, Playwright; on Windows without a downloaded browser set `PLAYWRIGHT_CHANNEL=msedge`), `npm run build`, `npm run preview`.
+- **Commands** (in the repository folder, Node.js 22.22 or newer): `npm ci` once, `npm run dev` (<http://localhost:5173/>), `npm run check` before pushing (lint, formatting, unit tests, build, Playwright; on Windows without a downloaded browser set `PLAYWRIGHT_CHANNEL=msedge`), `npm run build`, `npm run preview`.
 - **Behaviour changes:** every place where the React site works differently from the old site is listed in [Changes in behaviour](#changes-in-behaviour) below. Add to that list whenever you change behaviour on purpose.
 
 ## Changes in behaviour

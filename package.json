@@ -5,7 +5,7 @@
   "description": "The Dragonkins OSRS clan website (dragonkinsosrs.com), built with React and Vite.",
   "type": "module",
   "engines": {
-    "node": ">=26"
+    "node": ">=22.22"
   },
   "scripts": {
     "dev": "vite",
