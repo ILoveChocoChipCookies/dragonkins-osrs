@@ -97,7 +97,7 @@ describe('local Billionaire (the twin of supabase/billionaire.sql)', () => {
     d = games.bil_question(turn())
     clock.now += (15 + BIL_GRACE_SECONDS) * 1000 + 1
     expect(games.bil_answer(turn({ k: right(d) }))).toMatchObject({ ok: false, late: true })
-    d = games.bil_question(turn())
+    games.bil_question(turn())
     expect(games.bil_answer(turn({ k: -1 }))).toMatchObject({ status: 'timeout', late: true })
   })
 
