@@ -33,6 +33,15 @@ export function isUnlocked(game, index, hash, storage = globalThis.localStorage)
   }
 }
 
+/** The password hash this device remembers for team or player `index`, or "". */
+export function unlockedHash(game, index, storage = globalThis.localStorage) {
+  try {
+    return storage.getItem(PASSWORD_GAMES[game] + index) || ''
+  } catch {
+    return ''
+  }
+}
+
 /** Remembers on this device that the visitor knows the password. */
 export function rememberUnlock(game, index, hash, storage = globalThis.localStorage) {
   try {

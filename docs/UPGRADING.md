@@ -53,7 +53,7 @@ Keep each message short, and stop after each step to check they're following. Do
 | `helm-eyes.png`, `helm-mask.png`, `helm-shade.png` | `public/images/helm/` |
 | `nella-*.png` (7 files) | `public/images/nella/` |
 | `bil-*.png`, `bil-bg.jpg`, `bil-coins.svg` | `public/images/bil/` |
-| `bil-bank.json` | `public/data/bil-bank.json` |
+| `bil-bank.json` | `public/data/bil-bank.json`, then (December 2026) the database table `game.bil_bank` |
 | Other backgrounds and artwork (`bg2.jpg`, `*-bg*.jpg/png`, `home-*.webp`, `home-bg4.jpg`, `lb-bg2.jpg`, `race-thumb.jpg`, `sup-*.jpg`) | `public/images/` |
 | `about-bg2.jpg`, `home-art.jpg`, `home-bg3.jpg`, `home-bolt.png`, `lb-bg.jpg` | Deleted: nothing used them |
 | `icons/`, `skills/`, `staff/`, `memories/` | `public/icons/`, `public/skills/`, `public/staff/`, `public/memories/` |
@@ -73,7 +73,7 @@ If you edited files and never committed them, or committed them but never pushed
    - **Text, buttons, page layout or code in `index.html`:** find the page in `src/pages/` ([Where things are now](#where-things-are-now)). The code is written differently now, so make the change again rather than pasting old code in.
    - **Styles in a `<style>` block:** the matching file in `public/css/`. Inside CSS files, picture paths become `../images/name.jpg` (or `../images/helm/…`, `../images/bil/…`, `../images/nella/…`).
    - **A changed or new picture:** save it under its new path ([table above](#what-changed-in-short)). Files you added yourself and never committed stay where you left them after the pull; move them into `public/images/`.
-   - **Billionaire questions in `bil-bank.json`:** `public/data/bil-bank.json`.
+   - **Billionaire questions in `bil-bank.json`:** the database table `game.bil_bank` ([OPERATIONS.md](OPERATIONS.md#database-changes)); they're no longer in the repository.
    - **`DK_WOM` or `DK_CHAT` in `supabase-db.js`:** `WOM_GROUP_ID` or `DISCORD_CHAT` in `src/config.js`.
    - **Anything in `local-db.js`:** usually nothing to do; it was only test data.
 5. **Check and push** as in [Making a change](#making-a-change). When everything is redone, you can delete the copy: `git branch -D my-old-changes`.
@@ -122,7 +122,8 @@ What this repository needs when you work on it in a cloud environment:
 | Wise Old Man group, Discord chat, clan birthday | `src/config.js` |
 | Rank rules | `src/game/ranks.js` |
 | Game rules (bingo scoring, race moves, Nella Says tasks, Billionaire prize ladder) | `src/game/` |
-| Billionaire questions | `public/data/bil-bank.json` |
+| Billionaire questions | The database table `game.bil_bank` ([OPERATIONS.md](OPERATIONS.md#database-changes)) |
+| Billionaire game rules on the server | `supabase/billionaire.sql` (and its local twin `src/data/localGames.js`) |
 | Built-in clan photos | `public/memories/` and `BUILT_IN_MEMORIES` in `src/game/clan.js` |
 | What stored data looks like | `src/data/schema.js` ([DATA-MODEL.md](DATA-MODEL.md) explains it) |
 | Supabase address and public key | `src/data/supabaseStore.js` |
@@ -206,5 +207,9 @@ Everything the React site does differently from the old hand-written site on `ma
 | Deleting a document (bingo stamp, Billionaire run reset…) when the database's access rules refuse it | Looks deleted until the next reload, because Supabase reports no error | The document comes back and the page reports the refusal, as it already did for refused saves | Don't show a change that didn't happen |
 | The site can't start (for example, the Supabase library fails to download) | Blank page | A short message asks the visitor to check their connection and reload | A blank page gives no clue |
 | Loading | The Supabase library is always downloaded | Only downloaded for live data, not on the local copy | Smaller download for local testing; nothing visible changes |
+| Billionaire, the game itself | The page picked the questions from `public/data/bil-bank.json`, checked the answers, timed them and saved `bil/p{N}` | The database does all of that (`supabase/billionaire.sql`); the page only shows the show. The questions and answers are no longer downloadable from the site | Results couldn't be trusted: anyone could save a winning run or read the answers |
+| Billionaire, the timer | Only the page's timer counted | The database's clock decides, with 4 seconds' grace for the curtains and a slow connection | A changed page can't stop the clock |
+| Billionaire, on the local copy | The real questions | Made-up sample questions ("Sample easy question 1…"), whose right answer is always "The right answer" | The real questions are only in the database |
+| Billionaire, a run left open | Ended by the page that found it | Ended by the database when the player comes back (`bil_leave`, or `bil_start` returning `ended`) | Only the database writes runs now |
 
 Kept the same on purpose, although they look like bugs: the site never shows the Home page Discord chat, and lookups that accept stored values like `"constructor"`. Both are in [Known issues](ARCHITECTURE.md#known-issues).

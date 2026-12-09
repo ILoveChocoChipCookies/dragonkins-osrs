@@ -9,12 +9,15 @@ All shared data is stored as JSON documents in one Supabase table, `docs`. Each 
 | `docs` | table: `path text` (primary key), `data jsonb`, `updated_at timestamptz` | Every shared document |
 | `admins` | table: `email`, `name`, `role` (`owner` or other) | Staff who can edit. Name and role are shown in the nav when signed in |
 | `is_admin()` | database function (RPC) | Returns `true` when the signed-in user is listed in `admins` |
+| `guard_game_docs()` | trigger on `docs` | Stops non-admins deleting documents, shrinking race and Nella Says logs, changing bingo stamps and changing finished Billionaire runs |
+| `bil_start`, `bil_question`, `bil_lifeline`, `bil_answer`, `bil_leave` | database functions (RPC) | Run Who Wants to Be a Billionaire on the server ([below](#board-bil-and-bil-pn-who-wants-to-be-a-billionaire)). SQL in `supabase/billionaire.sql` |
+| `game` schema: `bil_bank`, `bil_turn` | private tables | The Billionaire questions, and each player's question on screen with its answer. Visitors can't read the `game` schema |
 | `uploads` | public storage bucket | Event pictures and other uploads. Only admins can upload |
 | Realtime on `docs` | publication | Pushes changes to every open page |
 
 `docs.path` must be the primary key: writes are upserts by `path`, and realtime delete events only carry key columns.
 
-> **Not in this repository:** the SQL that creates these objects, and the row-level security (RLS) policies that decide who can write. They exist only in Supabase. The next section is what the site relies on, worked out from `src/data/supabaseStore.js` and `src/auth/`. Don't add tables, columns, database functions or new document paths without knowing the real setup.
+> **Mostly not in this repository:** the SQL for the Billionaire game is in `supabase/` (see [OPERATIONS.md](OPERATIONS.md#database-changes)). The SQL that creates everything else, and the row-level security (RLS) policies that decide who can write, exist only in Supabase. The next section is what the site relies on, checked against an export of the real setup (8 December 2026). Don't add tables, columns, database functions or new document paths without agreeing it first.
 
 ## Who can write what
 
@@ -22,7 +25,9 @@ All shared data is stored as JSON documents in one Supabase table, `docs`. Each 
 |---|---|
 | Reading `docs` | Anyone, signed in or not |
 | `board/*` | Written and deleted by signed-in admins only |
-| `marks/*`, `race/*`, `says/*`, `bil/*`, `teamicons/*` | Written and deleted by any visitor (the clan games are open to players). Admin "reset" buttons delete or overwrite them |
+| `marks/*`, `race/*`, `says/*`, `teamicons/*` | Written by any visitor (the clan games are open to players), within the limits of `guard_game_docs()`. Admin "reset" buttons delete or overwrite them |
+| `bil/*` | Written only by the `bil_*` functions, once `supabase/billionaire-lockdown.sql` has run (before that, any visitor can write them too). Admins reset runs by deleting them |
+| `bil_*` functions | Anyone may call them; each checks the player's password hash against `board/bil` and that the show is live |
 | Other paths in `docs` | Not used. Nobody should be able to write them |
 | `admins` | A signed-in user can read at least their own row (the nav looks up `name, role` by email) |
 | `is_admin()` | No arguments; `true` when the signed-in user's email is in `admins`. Called as `rpc("is_admin")` |
@@ -96,12 +101,22 @@ The calendar also shows entries that are **not stored**: Boss/Skill of the Week 
 
 `bil/p{N}` (one per player: their latest run) = `{status, q, gp, at, end, life, log: [{q, a, ok}]}`.
 
-- `status` is `playing`, `won`, `lost`, `walked`, `timeout` or `left`.
+- `status` is `playing`, `won`, `lost`, `timeout` or `left` (`walked` only on runs from before walking away was removed).
 - `q` is questions answered (0–50) and `gp` is winnings (up to 1,000,000,000).
 - `life` is 1 while the free life is unused.
 - `log` holds the questions asked, the answers given, and whether each was right.
 
-The questions aren't stored in the database. They come from `public/data/bil-bank.json` in the repository. The money ladder (`BIL_LADDER`) and safe points (`BIL_SAFE_POINTS`) are hard-coded in `src/game/billionaire.js`.
+The database runs the game, so a run can't be faked from the browser:
+
+- `bil_start(p, pw)` starts player `p`'s run (only if they have none yet) and returns the first question. A run left `playing` by a closed page is ended as `left` instead, returning `{ended: run}`.
+- `bil_question(p, pw)` returns the question on screen, or picks the next one: `{q, opts, topic, n, removed, ff, tt, life, left_ms}`. The right answer is never sent until the question is answered, and asking again returns the same question with the time left.
+- `bil_answer(p, pw, k)` answers with option `k` (0–3, or −1 when the timer ran out). The database's own clock decides whether the answer was late (the seconds per question, plus 5 for the lifeline, plus 4 seconds' grace). It updates `bil/p{N}` and returns `{ok, late, correct, status, n, gp, life}`.
+- `bil_lifeline(p, pw, kind)`: `kind` is `5050` (returns the two `removed` options) or `time` (5 more seconds). Each once per run.
+- `bil_leave(p, pw)` ends the run as `left` with the safe winnings.
+
+`pw` is the player's password hash, as stored in `board/bil`. A refusal raises an error whose message is a code such as `bil:closed` and whose hint is a sentence for the player.
+
+The questions are in the private table `game.bil_bank` (`id, q, opts[4] with the right answer first, tier 1–3, topic`), not in the repository, which is public. The money ladder and safe points are in both `supabase/billionaire.sql` and `src/game/billionaire.js`; change them in both. The local copy plays with made-up sample questions (`data/localGames.js`).
 
 ### `board/ranks`: rank tracker
 

@@ -108,6 +108,21 @@ export function createSupabaseStore(client, { document = globalThis.document } =
         }
       }
     },
+    /**
+     * Runs a game function in the database (supabase/*.sql). A refusal throws
+     * { code: 'game', reason, message }, where message is written for the player.
+     */
+    async rpc(name, args) {
+      const reply = await client.rpc(name, args)
+      if (reply.error) {
+        throw {
+          code: 'game',
+          reason: reply.error.message,
+          message: reply.error.hint || "That didn't work. Check your connection and try again.",
+        }
+      }
+      return reply.data
+    },
     /** Signed in, and listed in the admins table (the is_admin() database function). */
     async isAdmin() {
       try {

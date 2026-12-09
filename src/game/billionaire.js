@@ -1,5 +1,7 @@
 // Who Wants to Be a Billionaire rules. 50 questions climb a money ladder to 1,000,000,000 gp.
-// Questions come from data/bil-bank.json: [question, [right answer, 3 wrong], id?, tier 1–3, topic].
+// On the live site the database runs the game (supabase/billionaire.sql) from its private question
+// bank; these rules are its JavaScript twin, used by the local copy (data/localGames.js) and the
+// page. A bank is a list of [question, [right answer, 3 wrong], id?, tier 1–3, topic].
 import { secureRandomInt, shuffled } from '../lib/random.js'
 
 export const BIL_LADDER = [
