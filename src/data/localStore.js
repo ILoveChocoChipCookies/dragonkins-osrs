@@ -1,6 +1,7 @@
 // The local data source, for testing: documents live in this browser's localStorage, starting from a
 // snapshot (localSeed.json, taken 5 December 2026). Every visitor counts as an admin. To start again
 // from the snapshot, remove the "dragonkins-local-db-v2" key in the browser (or clear site data).
+import { createLocalGames } from './localGames.js'
 import { cloneJson, createDocCache, mergeInto } from './store.js'
 
 export const LOCAL_STORE_KEY = 'dragonkins-local-db-v2'
@@ -32,6 +33,13 @@ export function createLocalStore({
 
   load()
   cache.setStatus('ready')
+  const games = createLocalGames({
+    get: cache.get,
+    put: (path, data) => {
+      cache.put(path, data)
+      save()
+    },
+  })
   // Another tab changed the local copy.
   events?.addEventListener?.('storage', (e) => {
     if (e.key === key) load()
@@ -58,6 +66,12 @@ export function createLocalStore({
     async remove(path) {
       cache.put(path, undefined)
       save()
+    },
+    /** Runs a game function (see localGames.js, and supabase/*.sql for the live ones). */
+    async rpc(name, args) {
+      const fn = games[name]
+      if (!fn) throw { code: 'game', reason: 'unknown', message: `No game function ${name}.` }
+      return cloneJson(fn(args))
     },
     /** Everyone is an admin on the local copy. */
     isAdmin: async () => true,

@@ -1,19 +1,13 @@
 // The Billionaire game on this device, from the start of a run to its end.
+// The database runs the game (supabase/billionaire.sql): it hands out each question, keeps the
+// answer to itself, times the answer and saves the run. This file asks it for questions, sends the
+// player's answers and plays the show around them.
 // The run lives in a ref and is changed in place; show() copies it into state so the
 // page draws it. The timer, curtains and stage lights are changed on the page directly.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import {
-  BIL_LADDER,
-  BIL_QUESTION_COUNT,
-  banked,
-  newQuestionHistory,
-  pickQuestion,
-  safeWinnings,
-} from '../../game/billionaire.js'
+import { BIL_LADDER, safeWinnings } from '../../game/billionaire.js'
 import { bigCelebration } from '../../lib/bigCelebration.js'
 import { formatGp } from '../../lib/format.js'
-import { shuffled } from '../../lib/random.js'
-import { loadBank, loadedBank } from './questionBank.js'
 
 const reducedMotion = () => {
   try {
@@ -44,8 +38,15 @@ function curtains(root) {
 /** A copy of the run for drawing. */
 const snapshot = (g) => (g ? { ...g, removed: new Set(g.removed), life: { ...g.life } } : null)
 
+/** What to tell the player when the database refuses or can't be reached. */
+const problem = (err) =>
+  err?.code === 'game' && err.message
+    ? err.message
+    : "That didn't work. Check your connection and try again."
+
 /**
- * `ctx` is kept current by the page: { root, stage (refs), bil, me, unlocked(i), runs, save(i, rec) }.
+ * `ctx` is kept current by the page: { root, stage (refs), bil, me, unlocked(i), runs,
+ * call(name, args) } where `call` runs a game function for this player (adding p and pw).
  * Returns { game, note, playing, start, pick, fiftyFifty, moreTime, reset, … }.
  */
 export function useBilGame(ctx) {
@@ -72,27 +73,6 @@ export function useBilGame(ctx) {
       }
     }
     const talk = (on) => scene()?.classList.toggle('talk', !!on)
-
-    const save = (status) => {
-      const g = gameRef.current
-      const { me, save: write } = latest.current
-      if (!g || me < 0) return
-      const rec = {
-        status,
-        q: g.n,
-        life: g.lives,
-        gp: status === 'playing' ? banked(g.n) : g.gp,
-        at: g.at,
-        end: status === 'playing' ? 0 : Date.now(),
-        log: g.log.slice(-60),
-      }
-      write(me, rec).then((ok) => {
-        if (!ok && gameRef.current === g) {
-          g.msg = "Your progress didn't save. Check your connection."
-          show()
-        }
-      })
-    }
 
     const playMode = (on) => {
       setPlaying(!!on)
@@ -125,14 +105,17 @@ export function useBilGame(ctx) {
       g.raf = requestAnimationFrame(tick)
     }
 
-    const next = () => {
-      const g = gameRef.current
+    /** Puts a question from the database on the board, with the time it has left. */
+    const ask = (g, d) => {
       talk(1)
-      g.q = pickQuestion(loadedBank(), g.n, g.used)
-      g.removed = new Set()
+      g.q = { q: d.q, opts: d.opts, topic: d.topic, a: -1 }
+      g.n = d.n
+      g.lives = d.life
+      g.life = { ff: d.ff, tt: d.tt }
+      g.removed = new Set(d.removed)
       g.busy = false
-      g.t0 = performance.now()
       g.extra = 0
+      g.t0 = performance.now() - Math.max(0, latest.current.bil.time * 1000 - d.left_ms)
       g.answer = null
       g.msg = null
       g.heartBreak = false
@@ -144,14 +127,31 @@ export function useBilGame(ctx) {
       g.raf = requestAnimationFrame(tick)
     }
 
+    /** Something went wrong mid-run: end it here and say why (the database has the real result). */
+    const broken = (g, err) => {
+      if (gameRef.current !== g || g.over) return
+      g.gp = safeWinnings(g.n)
+      g.note = problem(err)
+      end('left')
+    }
+
+    const next = () => {
+      const g = gameRef.current
+      g.busy = true
+      latest.current
+        .call('bil_question')
+        .then((d) => {
+          if (gameRef.current === g && !g.over) ask(g, d)
+        })
+        .catch((err) => broken(g, err))
+    }
+
     const end = (status) => {
       const g = gameRef.current
       talk(0)
       playMode(0)
       g.over = true
       g.status = status
-      if (status === 'walked') g.gp = banked(g.n)
-      save(status)
       show()
       if (status === 'won') bigCelebration('BILLION', '1,000,000,000 gp! Legendary!', true)
       else if (status === 'walked' && g.gp >= 32e6)
@@ -207,55 +207,63 @@ export function useBilGame(ctx) {
       if (!g || g.over || g.busy) return
       g.busy = true
       cancelAnimationFrame(g.raf)
-      const ok = k === g.q.a
-      g.answer = { k, ok, reveal: false }
+      g.answer = { k, ok: false, reveal: false }
       if (k < 0) g.msg = "Time's up!"
-      g.log.push({ q: g.q.q, a: g.q.opts[g.q.a], ok })
       show()
-      setTimeout(
-        () => {
-          g.answer = { k, ok, reveal: true }
-          if (ok) {
-            g.n++
-            if (g.n >= BIL_QUESTION_COUNT) {
-              g.gp = 1e9
-              end('won')
-              return
-            }
-            g.msg = { correct: BIL_LADDER[g.n - 1] }
-            save('playing')
-            show()
-            setTimeout(() => {
-              if (gameRef.current === g && !g.over) next()
-            }, 1500)
-          } else if (g.lives > 0) {
-            g.lives--
-            const st = stage()
-            st?.classList.add('bglow-red')
-            sceneFx('red')
-            g.heartBreak = true
-            g.msg = { saved: k < 0 }
-            save('playing')
-            show()
-            setTimeout(() => {
-              st?.classList.remove('bglow-red')
-              sceneFx(null)
-            }, 1500)
-            setTimeout(() => {
-              if (gameRef.current === g && !g.over) next()
-            }, 2600)
-          } else {
-            g.gp = safeWinnings(g.n)
-            g.reveal = g.q.opts[g.q.a]
-            show()
-            gameOver(g, k < 0 ? 'timeout' : 'lost')
-          }
-        },
-        k >= 0 ? 700 : 200,
-      )
+      const asked = Date.now()
+      latest.current
+        .call('bil_answer', { k })
+        .then((r) => {
+          // Keep the suspense: the answer stays orange for a moment before the reveal.
+          const wait = Math.max(0, (k >= 0 ? 700 : 200) - (Date.now() - asked))
+          setTimeout(() => reveal(g, k, r), wait)
+        })
+        .catch((err) => broken(g, err))
     }
 
-    const openCurtains = () => {
+    /** Shows the database's verdict on answer k: { ok, late, correct, status, n, gp, life }. */
+    const reveal = (g, k, r) => {
+      if (gameRef.current !== g || g.over) return
+      g.q.a = r.correct
+      g.answer = { k, ok: r.ok, reveal: true }
+      if (r.late && k >= 0) g.msg = "Time's up!"
+      if (r.ok) {
+        g.n = r.n
+        if (r.status === 'won') {
+          g.gp = r.gp
+          end('won')
+          return
+        }
+        g.msg = { correct: BIL_LADDER[g.n - 1] }
+        show()
+        setTimeout(() => {
+          if (gameRef.current === g && !g.over) next()
+        }, 1500)
+      } else if (r.status === 'playing') {
+        g.lives = r.life
+        const st = stage()
+        st?.classList.add('bglow-red')
+        sceneFx('red')
+        g.heartBreak = true
+        g.msg = { saved: k < 0 || r.late }
+        show()
+        setTimeout(() => {
+          st?.classList.remove('bglow-red')
+          sceneFx(null)
+        }, 1500)
+        setTimeout(() => {
+          if (gameRef.current === g && !g.over) next()
+        }, 2600)
+      } else {
+        g.gp = r.gp
+        g.reveal = g.q.opts[r.correct]
+        show()
+        gameOver(g, r.status)
+      }
+    }
+
+    /** Opens the show on the first question `d` from the database. */
+    const openCurtains = (d) => {
       const c = curtains(latest.current.root.current)
       const st = stage()
       playMode(1)
@@ -266,12 +274,12 @@ export function useBilGame(ctx) {
         setTimeout(() => st.classList.remove('bglow-gold'), 1700)
       }
       sceneFx('gold')
-      if (!c || reducedMotion()) return next()
+      const g = gameRef.current
+      if (!c || reducedMotion()) return ask(g, d)
       c.className = 'bcurt on shut notr'
       c.reflow()
       c.remove('notr')
-      next()
-      const g = gameRef.current
+      ask(g, d)
       g.busy = true
       cancelAnimationFrame(g.raf)
       setTimeout(() => c.remove('shut'), 450)
@@ -286,23 +294,13 @@ export function useBilGame(ctx) {
     }
 
     const start = () => {
-      const { bil, me, unlocked, runs } = latest.current
-      if (!bil.live || me < 0 || !unlocked(me)) return
-      if (!loadedBank()) {
-        setNote('Loading the questions…')
-        loadBank().then((b) => {
-          if (b) {
-            setNote('')
-            start()
-          } else setNote('The questions did not load. Check your connection and reload the page.')
-        })
-        return
-      }
+      const { bil, me, unlocked, runs, call } = latest.current
+      if (!bil.live || me < 0 || !unlocked(me) || gameRef.current?.starting) return
       const r = runs[me]
       if (r && r.status !== 'playing') return
       gameRef.current = {
+        starting: true,
         n: 0,
-        used: newQuestionHistory(),
         q: null,
         life: { ff: true, tt: true },
         lives: 1,
@@ -310,9 +308,7 @@ export function useBilGame(ctx) {
         over: false,
         status: '',
         gp: 0,
-        log: [],
-        at: Date.now(),
-        busy: false,
+        busy: true,
         raf: 0,
         qn: 0,
         shownN: 0,
@@ -320,20 +316,48 @@ export function useBilGame(ctx) {
         extra: 0,
         answer: null,
         msg: null,
+        note: '',
         heartBreak: false,
         reveal: '',
       }
-      save('playing')
-      openCurtains()
+      const g = gameRef.current
+      setNote('')
+      call('bil_start')
+        .then((d) => {
+          g.starting = false
+          if (gameRef.current !== g) return
+          if (d.ended) {
+            // A run left open by a closed page: the database has just ended it.
+            gameRef.current = null
+            setNote('Your last run was left mid-question, so it has ended.')
+            show()
+            return
+          }
+          openCurtains(d)
+        })
+        .catch((err) => {
+          if (gameRef.current === g) gameRef.current = null
+          setNote(problem(err))
+          show()
+        })
     }
 
     const fiftyFifty = () => {
       const g = gameRef.current
       if (!g || g.over || !g.life.ff || g.busy) return
       g.life.ff = false
-      const wrong = shuffled([0, 1, 2, 3].filter((k) => k !== g.q.a)).slice(0, 2)
-      wrong.forEach((k) => g.removed.add(k))
       show()
+      latest.current
+        .call('bil_lifeline', { kind: '5050' })
+        .then((d) => {
+          if (gameRef.current !== g || g.over) return
+          d.removed.forEach((k) => g.removed.add(k))
+          show()
+        })
+        .catch((err) => {
+          g.msg = problem(err)
+          show()
+        })
     }
 
     const moreTime = () => {
@@ -343,6 +367,12 @@ export function useBilGame(ctx) {
       g.extra += 5000
       g.msg = '+5 seconds!'
       show()
+      latest.current.call('bil_lifeline', { kind: 'time' }).catch((err) => {
+        if (gameRef.current !== g || g.over) return
+        g.extra -= 5000
+        g.msg = problem(err)
+        show()
+      })
     }
 
     const pick = (k) => {
@@ -354,11 +384,11 @@ export function useBilGame(ctx) {
     /** Leaving the page mid-question ends the run with the safe winnings. */
     const leave = () => {
       const g = gameRef.current
-      if (g && !g.over && latest.current.me >= 0) {
+      if (g && !g.over && !g.starting && latest.current.me >= 0) {
         g.over = true
         cancelAnimationFrame(g.raf)
         g.gp = safeWinnings(g.n)
-        save('left')
+        latest.current.call('bil_leave').catch(() => {})
       }
     }
 
@@ -368,7 +398,7 @@ export function useBilGame(ctx) {
         g.busy = true
         cancelAnimationFrame(g.raf)
         g.gp = safeWinnings(g.n)
-        g.reveal = g.q.opts[g.q.a]
+        latest.current.call('bil_leave').catch(() => {})
         end('left')
       }
     }
@@ -405,7 +435,6 @@ export function useBilGame(ctx) {
     document.addEventListener('keydown', keys)
     addEventListener('pagehide', leave)
     document.addEventListener('visibilitychange', hidden)
-    loadBank()
     return () => {
       document.removeEventListener('keydown', keys)
       removeEventListener('pagehide', leave)

@@ -73,8 +73,21 @@ Most other content (bingo tiles, teams, staff, events, Boss/Skill of the Week, r
 - **Bingo:** Bingo page → admin tools. Edit tiles and teams, randomise the 5×5 layout, set it live or ended, and reset marks.
 - **Tile Race:** Admin panel on the race page. Live/ended, edit tiles and players, randomise the board from the bingo drops, reset.
 - **Nella Says:** Admin panel on the page. Live/ended, edit players and tasks, deal new tasks, reset scores.
-- **Who Wants to Be a Billionaire:** Admin panel on the page. **Go live** opens the show, **Edit players** sets the players and their passwords, and you choose the seconds per question. Each player's latest run can be reset from the players list. Questions come from `public/data/bil-bank.json` in the repository, so changing them means editing that file.
+- **Who Wants to Be a Billionaire:** Admin panel on the page. **Go live** opens the show, **Edit players** sets the players and their passwords, and you choose the seconds per question. Each player's latest run can be reset from the players list. The database runs the game and keeps the questions in its private `game.bil_bank` table ([Database changes](#database-changes)).
 - **Boss/Skill of the Week:** Leaderboards page. Set the boss or skill and dates, or link a Wise Old Man competition. **Finish** the week to award hiscore points and clear the board.
+
+## Database changes
+
+Some game rules run in the database, so results can't be faked. Their SQL is in `supabase/`; run a file by pasting it into the Supabase dashboard's **SQL Editor** and clicking **Run**. Each file is safe to run again.
+
+**Who Wants to Be a Billionaire**, in this order:
+
+1. `supabase/billionaire.sql`: the private `game` schema and the `bil_*` functions. Nothing changes for players yet.
+2. Load the questions into `game.bil_bank` (below).
+3. Publish the site update that uses the functions, and check a run works on the live site.
+4. `supabase/billionaire-lockdown.sql`: stops visitors writing `bil/*` directly. Running it before step 3 would stop the old site saving runs.
+
+**The questions** aren't in this repository, because it's public and they include the answers. To replace them, build an `insert into game.bil_bank (id, q, opts, tier, topic) values …` script (each `opts` array has the right answer first, `tier` is 1–3) and run it after `truncate game.bil_bank;`. To check what's there: `select tier, count(*) from game.bil_bank group by tier;`. A run needs at least 17 questions in tiers 1 and 2 and 16 in tier 3.
 
 ## Backups
 

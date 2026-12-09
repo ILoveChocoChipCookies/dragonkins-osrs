@@ -35,6 +35,12 @@ function Intro({ game, note, loaded, bil, me, run, isAdmin, onStart }) {
               The answer was <b style={{ color: '#7be08f' }}>{game.reveal}</b>
             </>
           )}
+          {game.note && (
+            <>
+              <br />
+              {game.note}
+            </>
+          )}
         </div>
       </div>
     )

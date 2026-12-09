@@ -24,6 +24,7 @@ index.html              entry page: SEO and Open Graph tags, fonts, <div id="roo
 vite.config.js          Vite and Vitest settings (base "/", ports 5173 and 4173)
 playwright.config.js    end-to-end tests, run against the production build
 eslint.config.js  .prettierrc.json  .prettierignore
+supabase/               SQL to run in the Supabase SQL editor (the database's game functions)
 public/                 copied to the site as it is
   CNAME  .nojekyll  og-image.jpg
   css/                  the site's styles, one file per page (loaded in this order):
@@ -35,7 +36,6 @@ public/                 copied to the site as it is
     dialogs.css           every pop-up dialog and form control
   images/               backgrounds and artwork; images/helm/, images/nella/ and images/bil/
   icons/ skills/ staff/ memories/   boss icons, skill icons, staff portraits, slideshow photos
-  data/bil-bank.json    the Billionaire question bank (2,600+ questions from the OSRS Wiki)
 src/
   main.jsx              start-up (above)
   App.jsx               nav, page titles, one <Route> per page
@@ -59,6 +59,7 @@ src/
     store.js            the document cache both data sources share
     supabaseStore.js    live data: loads the docs table, realtime updates, writes, picture uploads
     localStore.js       local test data in localStorage
+    localGames.js       the local copy's stand-in for the database's game functions (supabase/)
     localSeed.json      the snapshot the local copy starts from (5 December 2026)
     hooks.js            useDoc(path, clean), useCollection(name, clean), useStore(), useStoreStatus()
                         and useDataSource() (SourceContext: { kind, client }, for picture uploads
@@ -85,7 +86,7 @@ docs/                   this documentation
 
 ## The data layer
 
-A store has `get(path)`, `list(collection)`, `subscribe()`, `status` (`loading`, `ready` or `error`), `set()`, `update()` and `remove()`. Pages read through `useDoc('board/config', cleanBoardConfig)` and `useCollection('marks', cleanMarks)`, and write with `store.set()` or `saveDoc()`.
+A store has `get(path)`, `list(collection)`, `subscribe()`, `status` (`loading`, `ready` or `error`), `set()`, `update()`, `remove()` and `rpc(name, args)`, which runs a game function in the database (on the local copy, its stand-in in `localGames.js`). A refused `rpc()` throws `{ code: 'game', reason, message }`, with `message` written for the player. Pages read through `useDoc('board/config', cleanBoardConfig)` and `useCollection('marks', cleanMarks)`, and write with `store.set()` or `saveDoc()`.
 
 | Piece | How it works |
 |---|---|
@@ -132,7 +133,8 @@ A store has `get(path)`, `list(collection)`, `subscribe()`, `status` (`loading`,
 
 Open problems and ideas, none of them urgent:
 
-- **Rules enforced only in the browser.** Removing bingo stamps, team and player passwords, and "event ended" locks are checked by the page, not by the database. Anyone using the public key directly can get round them; moving them into Supabase access rules or database functions would fix that.
+- **Rules enforced only in the browser.** Bingo stamps, Tile Race moves, Nella Says scores, team and player passwords, and "event ended" locks are checked by the page, not by the database. Anyone using the public key directly can get round them. Who Wants to Be a Billionaire is run by database functions instead (`supabase/billionaire.sql`); the other games are to follow the same way.
+- **The Billionaire answers are in this repository's history.** They were in `public/data/bil-bank.json` until December 2026, so anyone can still find them on GitHub. Replacing or rewording the questions in `game.bil_bank` is the only full fix.
 - **Team and player passwords are honour-system locks.** Their SHA-256 hashes are in public data, and the page unlocks a team by storing that same hash, so they stop mistakes, not cheating. Players shouldn't reuse real passwords.
 - **The whole `docs` table is loaded on every visit,** and again whenever the tab regains focus. Loading per page would scale better.
 - **Memories can be stored as inline base64 images** of up to about 900 KB each in `board/memories`. Moving them into the `uploads` bucket would shrink every page load.

@@ -12,11 +12,10 @@ import {
   BIL_QUESTION_COUNT,
   BIL_SAFE_POINTS,
   BIL_TIMES,
-  abandonRun,
   bilPlayerColor,
 } from '../../game/billionaire.js'
 import { formatGp } from '../../lib/format.js'
-import { isUnlocked } from '../../lib/passwords.js'
+import { isUnlocked, unlockedHash } from '../../lib/passwords.js'
 import BilPlayersDialog from './BilPlayersDialog.jsx'
 import { StageContent } from './BilStage.jsx'
 import { SCENE_HTML } from './scene.js'
@@ -65,6 +64,9 @@ export default function BilPage() {
   const ladderRef = useRef(null)
   const me = chosen < P.length ? chosen : -1
   const unlocked = (i) => isUnlocked('bil', i, P[i]?.pw)
+  /** Runs a game function in the database as the chosen player. */
+  const call = (name, args = {}) => store.rpc(name, { p: me, pw: unlockedHash('bil', me), ...args })
+  const ending = useRef(-1)
 
   const game = useBilGame({
     root: rootRef,
@@ -73,7 +75,7 @@ export default function BilPage() {
     me,
     unlocked,
     runs,
-    save: (i, rec) => saveDoc(store, 'bil/p' + i, rec),
+    call,
   })
   const g = game.game
   const inGame = !!g && !g.over
@@ -108,7 +110,13 @@ export default function BilPage() {
   useEffect(() => {
     const r = runs[me]
     if (me >= 0 && r?.status === 'playing' && !game.inProgress() && P[me] && unlocked(me)) {
-      saveDoc(store, 'bil/p' + me, abandonRun(r))
+      if (ending.current === me) return
+      ending.current = me
+      call('bil_leave')
+        .catch(() => {})
+        .finally(() => {
+          ending.current = -1
+        })
     }
   })
 
